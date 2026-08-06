@@ -513,7 +513,8 @@ function Index() {
       {/* Sentinel observed by Nav to toggle compact header — placed at the very top of scroll content */}
       <div id="header-sentinel" aria-hidden className="h-20 w-full pointer-events-none absolute top-0 left-0 -z-10" />
       <div className={`${headerStuck ? "sticky top-0" : "relative"} z-50`}>
-        <div className={headerStuck ? "header-swipe-down" : ""}>
+        <div className={headerExiting ? "header-swipe-up" : headerStuck ? "header-swipe-down" : ""}>
+
         {!user && !authLoading && (
           <Link
             to="/auth"
