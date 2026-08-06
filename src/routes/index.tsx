@@ -556,6 +556,7 @@ function Index() {
           }}
           authLoading={authLoading}
           onCompactChange={setHeaderCompact}
+          onExitingChange={setHeaderExiting}
         />
         </div>
       </div>
