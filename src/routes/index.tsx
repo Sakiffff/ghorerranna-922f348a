@@ -498,6 +498,17 @@ function Index() {
   // Show marketing landing page to unauthenticated visitors,
   // unless they explicitly chose "Visit as a guest" from /auth.
   const [headerCompact, setHeaderCompact] = useState(false);
+  // Keep the compact bar mounted in its sticky slot a moment longer so it can
+  // slide back up out of view instead of vanishing.
+  const [headerStuck, setHeaderStuck] = useState(false);
+  useEffect(() => {
+    if (headerCompact) {
+      setHeaderStuck(true);
+      return;
+    }
+    const t = setTimeout(() => setHeaderStuck(false), 300);
+    return () => clearTimeout(t);
+  }, [headerCompact]);
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
@@ -508,7 +519,8 @@ function Index() {
       <ChefSignupDialog open={chefSignupOpenGlobal} onOpenChange={setChefSignupOpenGlobal} />
       {/* Sentinel observed by Nav to toggle compact header — placed at the very top of scroll content */}
       <div id="header-sentinel" aria-hidden className="h-20 w-full pointer-events-none absolute top-0 left-0 -z-10" />
-      <div className={`${headerCompact ? "sticky top-0" : "relative"} z-50`}>
+      <div className={`${headerStuck ? "sticky top-0" : "relative"} z-50`}>
+        <div className={headerStuck ? (headerCompact ? "header-swipe-down" : "header-swipe-up") : ""}>
         {!user && !authLoading && (
           <Link
             to="/auth"
@@ -551,6 +563,7 @@ function Index() {
           authLoading={authLoading}
           onCompactChange={setHeaderCompact}
         />
+        </div>
       </div>
       <Hero onOrder={() => (document.getElementById("dishes") ?? document.getElementById("chefs"))?.scrollIntoView({ behavior: "smooth", block: "start" })} chefCount={allChefs.length} dishCount={dishes.length} />
       <MealCollections

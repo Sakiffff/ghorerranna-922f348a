@@ -963,3 +963,21 @@ html[data-lang="bn"] .wordmark-stack .wordmark-en {
 .admin-shell table tbody tr:hover {
   background: color-mix(in oklab, var(--accent) 55%, transparent);
 }
+
+/* Compact (white) top bar: swipes down when entering, swipes up when leaving. */
+@keyframes header-swipe-down {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+@keyframes header-swipe-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+.header-swipe-down {
+  animation: header-swipe-down 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+.header-swipe-up {
+  animation: header-swipe-up 260ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform;
+}
