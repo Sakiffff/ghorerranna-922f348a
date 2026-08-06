@@ -2412,9 +2412,6 @@ function ChefsGrid({
                 decoding="async"
                 className="h-[124px] xs:h-[140px] sm:h-[170px] w-auto object-contain drop-shadow-[0_12px_20px_rgba(90,45,0,0.14)]"
               />
-              <p className="-mt-1 font-rounded font-bold text-cocoa whitespace-nowrap text-[clamp(15px,4.4vw,26px)] leading-[1.15] tracking-tight">
-                Even great food has a finish line.
-              </p>
             </div>
           </div>
 
