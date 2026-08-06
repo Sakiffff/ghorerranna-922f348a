@@ -78,6 +78,19 @@ function TrackOrdersLink() {
 
 function CateringPage() {
   const [tab, setTab] = useState<Tab>("plans");
+  const [shown, setShown] = useState<Tab>("plans");
+  const [anim, setAnim] = useState<"in" | "out">("in");
+
+  const switchTab = (next: Tab) => {
+    if (next === tab) return;
+    setTab(next);
+    setAnim("out");
+    window.setTimeout(() => {
+      setShown(next);
+      setAnim("in");
+    }, 140);
+  };
+
   return (
     <div className="min-h-screen bg-cream">
       <header className="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-cocoa/10">
@@ -86,24 +99,40 @@ function CateringPage() {
             <ChefHat className="w-5 h-5 text-turmeric" />
             <h1 className="text-xl font-black tracking-tight">Catering</h1>
           </div>
-          <div className="mt-3 grid grid-cols-2 bg-cocoa/5 rounded-full p-1">
+          <div className="relative mt-3 grid grid-cols-2 bg-cocoa/5 rounded-full p-1">
+            <span
+              aria-hidden
+              className="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-turmeric shadow transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: tab === "plans" ? "translateX(0%)" : "translateX(100%)" }}
+            />
             <button
-              onClick={() => setTab("plans")}
-              className={`text-sm font-semibold py-2 rounded-full transition ${tab === "plans" ? "bg-turmeric text-cocoa shadow" : "text-cocoa/70"}`}
+              onClick={() => switchTab("plans")}
+              aria-pressed={tab === "plans"}
+              className={`relative z-10 text-sm font-semibold py-2 rounded-full transition-all duration-300 active:scale-95 ${tab === "plans" ? "text-cocoa" : "text-cocoa/60"}`}
             >
               Daily Meals
             </button>
             <button
-              onClick={() => setTab("catering")}
-              className={`text-sm font-semibold py-2 rounded-full transition ${tab === "catering" ? "bg-turmeric text-cocoa shadow" : "text-cocoa/70"}`}
+              onClick={() => switchTab("catering")}
+              aria-pressed={tab === "catering"}
+              className={`relative z-10 text-sm font-semibold py-2 rounded-full transition-all duration-300 active:scale-95 ${tab === "catering" ? "text-cocoa" : "text-cocoa/60"}`}
             >
-              Catering & Bulk
+              Events
             </button>
           </div>
         </div>
       </header>
-      <main className="max-w-3xl mx-auto px-4 py-6 pb-32">
-        {tab === "plans" ? <PlansTab /> : <CateringTab />}
+      <main className="max-w-3xl mx-auto px-4 py-6 pb-32 overflow-x-hidden">
+        <div
+          key={shown}
+          className={
+            anim === "in"
+              ? "animate-fade-in"
+              : "opacity-0 translate-y-2 transition-all duration-150 ease-in"
+          }
+        >
+          {shown === "plans" ? <PlansTab /> : <CateringTab />}
+        </div>
       </main>
     </div>
   );
