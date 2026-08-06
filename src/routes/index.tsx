@@ -497,6 +497,7 @@ function Index() {
 
   // Show marketing landing page to unauthenticated visitors,
   // unless they explicitly chose "Visit as a guest" from /auth.
+  const [headerCompact, setHeaderCompact] = useState(false);
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
@@ -507,7 +508,7 @@ function Index() {
       <ChefSignupDialog open={chefSignupOpenGlobal} onOpenChange={setChefSignupOpenGlobal} />
       {/* Sentinel observed by Nav to toggle compact header — placed at the very top of scroll content */}
       <div id="header-sentinel" aria-hidden className="h-20 w-full pointer-events-none absolute top-0 left-0 -z-10" />
-      <div className="sticky top-0 z-50">
+      <div className={`${headerCompact ? "sticky top-0" : "relative"} z-50`}>
         {!user && !authLoading && (
           <Link
             to="/auth"
@@ -548,6 +549,7 @@ function Index() {
             toast("Signed out");
           }}
           authLoading={authLoading}
+          onCompactChange={setHeaderCompact}
         />
       </div>
       <Hero onOrder={() => (document.getElementById("dishes") ?? document.getElementById("chefs"))?.scrollIntoView({ behavior: "smooth", block: "start" })} chefCount={allChefs.length} dishCount={dishes.length} />
@@ -786,6 +788,7 @@ function Nav({
   isChef,
   onSignOut,
   authLoading,
+  onCompactChange,
 }: {
   location: string;
   locating?: boolean;
@@ -804,6 +807,7 @@ function Nav({
   isChef: boolean;
   onSignOut: () => void;
   authLoading: boolean;
+  onCompactChange?: (compact: boolean) => void;
 }) {
   const [draft, setDraft] = useState(location);
   const [open, setOpen] = useState(false);
@@ -836,6 +840,7 @@ function Nav({
       setAnimate(v);
       setScrolled(v);
       setPastOrange(v);
+      onCompactChange?.(v);
     };
 
 
@@ -873,6 +878,7 @@ function Nav({
       if (settleTimer) clearTimeout(settleTimer);
       if (raf) cancelAnimationFrame(raf);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
 
