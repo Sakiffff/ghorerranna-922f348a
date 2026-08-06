@@ -817,8 +817,12 @@ function Nav({
   const headerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const COLLAPSE_AT = 90;
-    const EXPAND_AT = 30;
+    // Expanding the header grows the sticky bar and pushes the page content
+    // down, which reads as a "jump" mid-scroll. So only expand once the user is
+    // essentially back at the very top, where the growth is natural.
+    const EXPAND_AT = 6;
     const SETTLE_MS = 90;
+
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
     let committed = window.scrollY > COLLAPSE_AT;
     let raf = 0;
