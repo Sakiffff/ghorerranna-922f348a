@@ -306,7 +306,7 @@ export function WelcomeLanding() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <div className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-turmeric mb-3">Join the family</div>
-            <h2 className="font-black text-3xl sm:text-5xl tracking-tight">Cook with us. Eat with us</h2>
+            <h2 className="font-black text-3xl sm:text-5xl tracking-tight">Cook with us. Eat with us.</h2>
             <p className="mt-3 text-cocoa/65 max-w-xl mx-auto">forever and eeevveeerrr...</p>
           </div>
 
