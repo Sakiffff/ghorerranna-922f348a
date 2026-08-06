@@ -208,6 +208,7 @@ export function useCatalog() {
       if (!chefRes.error && chefRes.data) {
         // founding_rank now lives on the chefs row (assigned by claim_founding_rank).
         setChefs(chefList);
+        catalogSnapshot = { dishes: catalogSnapshot?.dishes ?? [], chefs: chefList };
       }
       if (!dishRes.error && dishRes.data) {
         // Join chef client-side from chefs_public — the chefs base table is
@@ -221,7 +222,9 @@ export function useCatalog() {
           })
           .filter((d): d is DishWithChef => d !== null);
         setDishes(withOffers);
+        catalogSnapshot = { dishes: withOffers, chefs: catalogSnapshot?.chefs ?? chefList };
       }
+
     } catch (error) {
       console.error("[catalog] failed to load", error);
     } finally {
