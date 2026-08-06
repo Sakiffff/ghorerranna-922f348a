@@ -148,30 +148,26 @@ function PlansTab() {
 
   return (
     <div className="space-y-6">
-      <section aria-label="30 Day Meal Plans" className="-mt-2">
+      <section aria-label="30 Day Meal Plans" className="-mt-4 -mx-4">
         <button
           type="button"
           onClick={() => scrollToId("plans-list")}
-          className="group relative block w-full overflow-hidden rounded-[1.75rem] border border-turmeric/30 bg-gradient-to-br from-cream via-turmeric/10 to-mango/15 shadow-[0_10px_30px_-12px_rgba(180,120,20,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-turmeric"
+          className="group relative block w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-turmeric"
           aria-label="Scroll to available 30 day meal plans"
         >
           <img
             src={MEAL_PLANS_HERO_URL}
             alt="Thirty day home-cooked meal plans delivered daily"
-            width={1600}
-            height={704}
+            width={1536}
+            height={1024}
             fetchPriority="high"
             decoding="async"
             data-testid="meal-plans-hero-image"
-            className="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
+            className="block w-full h-auto"
           />
-          <div className="absolute inset-x-0 bottom-0 px-5 pt-10 pb-4 bg-gradient-to-t from-cocoa/70 via-cocoa/25 to-transparent text-cream">
-            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-turmeric">Daily Meal Plans</div>
-            <div className="text-lg font-black leading-tight">30 days of home-cooked meals</div>
-            <div className="text-[11px] text-cream/85">Pick a chef's plan · Tap to see plans ↓</div>
-          </div>
         </button>
       </section>
+
 
       <div className="h-px bg-gradient-to-r from-transparent via-turmeric/40 to-transparent" />
 
