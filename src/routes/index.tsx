@@ -1624,8 +1624,9 @@ function Hero({ onOrder, chefCount = 0, dishCount = 0 }: { onOrder: () => void; 
             className="h-full w-[42%] max-w-[220px] object-contain object-center -ml-2 drop-shadow-[0_10px_18px_rgba(90,45,0,0.18)]"
           />
           <span
-            className="min-w-0 flex-1 block font-rounded font-bold text-cream text-[20px] xs:text-[23px] sm:text-[30px] leading-[1.12] tracking-tight"
+            className="min-w-0 flex-1 block -mt-3 sm:-mt-4 font-rounded font-bold text-cream text-[20px] xs:text-[23px] sm:text-[30px] leading-[1.12] tracking-tight"
           >
+
             Discover &amp; order from local home chefs
           </span>
 
