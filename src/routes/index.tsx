@@ -815,21 +815,7 @@ function Nav({
   // Header only turns white once the orange hero band has fully scrolled past it
   const [pastOrange, setPastOrange] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
-  // One-shot scroll compensation: the header's layout height changes instantly
-  // when it flips state, so we correct scrollTop exactly once in the same paint
-  // instead of chasing an animation frame-by-frame (which caused jitter).
-  const preFlipHeight = useRef<number | null>(null);
-  useLayoutEffect(() => {
-    const before = preFlipHeight.current;
-    preFlipHeight.current = null;
-    const el = headerRef.current;
-    if (before == null || !el) return;
-    const delta = el.offsetHeight - before;
-    if (!delta) return;
-    const doc = document.scrollingElement ?? document.documentElement;
-    const next = doc.scrollTop + delta;
-    if (next > 0) doc.scrollTop = next;
-  }, [scrolled]);
+
 
   useEffect(() => {
     // Wide hysteresis so the header can never bounce between states.
