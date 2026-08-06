@@ -24,23 +24,24 @@ export type ChefDish = { id: string; name: string; description: string | null; p
 
 
 export function ChefCateringPlans({ chefId }: { chefId: string }) {
-  const [tab, setTab] = useState<"catering" | "plans">("catering");
+  const [tab, setTab] = useState<"catering" | "plans">("plans");
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 bg-cocoa/5 rounded-full p-1">
         <button
-          onClick={() => setTab("catering")}
-          className={`text-xs font-semibold py-2 rounded-full transition ${tab === "catering" ? "bg-turmeric text-cocoa shadow" : "text-cocoa/60"}`}
-        >
-          Catering & Bulk
-        </button>
-        <button
           onClick={() => setTab("plans")}
           className={`text-xs font-semibold py-2 rounded-full transition ${tab === "plans" ? "bg-turmeric text-cocoa shadow" : "text-cocoa/60"}`}
         >
-          30 Day Planner
+          Daily Meals
+        </button>
+        <button
+          onClick={() => setTab("catering")}
+          className={`text-xs font-semibold py-2 rounded-full transition ${tab === "catering" ? "bg-turmeric text-cocoa shadow" : "text-cocoa/60"}`}
+        >
+          Events
         </button>
       </div>
+
       {tab === "catering" ? <CateringItems chefId={chefId} /> : <MealPlans chefId={chefId} />}
     </div>
   );
