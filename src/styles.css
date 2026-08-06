@@ -412,6 +412,12 @@
 body { top: 0 !important; }
 #google_translate_element { display: none !important; }
 
+/* The sticky home header grows when it expands. Browser scroll anchoring would
+   compensate by yanking the page upward; disable it so the header simply drops
+   down over the content instead. */
+html, body { overflow-anchor: none; }
+
+
 /* Both languages share the same modern font stack — no swap on toggle. */
 
 /* Wordmark swap animation: EN-on-top by default, BN-on-top when Bangla active */
