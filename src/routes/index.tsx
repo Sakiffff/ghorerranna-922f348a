@@ -958,7 +958,7 @@ function Nav({
               alt="GhorerRanna logo"
               width={44}
               height={44}
-              className={`rounded-2xl shadow-md object-contain transition-all duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${scrolled ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}
+              className={`rounded-2xl shadow-md object-contain ${scrolled ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}
             />
           </Link>
 
