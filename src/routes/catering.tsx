@@ -210,7 +210,7 @@ function PlansTab() {
         ) : plans.length === 0 ? (
           <p className="text-sm text-cocoa/60">No 30 day plans available yet. Check back soon.</p>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {plans.map(p => {
               const photo = p.photo_url;
               const chef = p.chefs;
@@ -226,20 +226,20 @@ function PlansTab() {
                       <img src={photo} alt={p.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
                     ) : (
                       <div className="w-full h-full grid place-items-center bg-turmeric/20">
-                        <Utensils className="w-10 h-10 text-cream" />
+                        <Utensils className="w-8 h-8 text-cream" />
                       </div>
                     )}
-                    <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-cocoa/90 text-cream text-[10px] font-black uppercase tracking-wider px-2.5 py-1 shadow">
-                      <Calendar className="w-3 h-3" /> {p.duration_days} day plan
+                    <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-cocoa/90 text-cream text-[8px] font-black uppercase tracking-wide px-1.5 py-0.5 shadow">
+                      <Calendar className="w-2.5 h-2.5" /> {p.duration_days}d plan
                     </span>
                     {chef && (
-                      <div className="absolute bottom-2 left-2 right-2 flex items-center gap-2 rounded-full bg-cream/95 backdrop-blur px-2 py-1 shadow">
-                        <div className="w-7 h-7 rounded-full bg-cocoa/10 overflow-hidden flex-shrink-0">
+                      <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center gap-1.5 rounded-full bg-cream/95 backdrop-blur px-1.5 py-1 shadow">
+                        <div className="w-5 h-5 rounded-full bg-cocoa/10 overflow-hidden flex-shrink-0">
                           <img src={getChefAvatarUrl(chef.photo_url)} alt="" className="w-full h-full object-cover" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-[11px] font-bold text-cocoa truncate leading-tight">{chef.name}</div>
-                          <div className="text-[10px] text-cocoa/60 flex items-center gap-1 leading-tight">
+                          <div className="text-[10px] font-bold text-cocoa truncate leading-tight">{chef.name}</div>
+                          <div className="text-[9px] text-cocoa/60 flex items-center gap-1 leading-tight">
                             <span className="truncate">{chef.area ?? "—"}</span>
                             {chef.rating != null && chef.rating > 0 && (
                               <span className="flex items-center gap-0.5"><Star className="w-2.5 h-2.5 fill-turmeric text-turmeric" />{chef.rating.toFixed(1)}</span>
@@ -252,7 +252,7 @@ function PlansTab() {
                             tabIndex={0}
                             onClick={(e) => { e.stopPropagation(); window.location.href = `tel:${chef.bkash_number}`; }}
                             onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); window.location.href = `tel:${chef.bkash_number}`; } }}
-                            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-2 py-1 text-[10px] font-bold hover:bg-leaf/25"
+                            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-1.5 py-1 text-[9px] font-bold hover:bg-leaf/25"
                             aria-label={`Call ${chef.name}`}
                           >
                             <Phone className="w-3 h-3" />
@@ -261,19 +261,19 @@ function PlansTab() {
                       </div>
                     )}
                   </div>
-                  <div className="p-4 flex-1 flex flex-col">
-                    <h4 className="font-black text-cocoa text-lg leading-tight line-clamp-2">{p.title}</h4>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-turmeric">Daily meals · {p.duration_days} day plan</p>
-                    <div className="mt-3 flex items-baseline gap-1">
-                      <span className="text-xl font-black text-cocoa">৳{p.price_total.toLocaleString()}</span>
-                      <span className="text-xs text-cocoa/60">/{p.duration_days} days</span>
+                  <div className="p-2.5 flex-1 flex flex-col">
+                    <h4 className="font-black text-cocoa text-[13px] leading-tight line-clamp-2">{p.title}</h4>
+                    <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-turmeric">Daily · {p.duration_days} day plan</p>
+                    <div className="mt-1.5 flex items-baseline gap-1 flex-wrap">
+                      <span className="text-base font-black text-cocoa">৳{p.price_total.toLocaleString()}</span>
+                      <span className="text-[10px] text-cocoa/60">/{p.duration_days}d</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-cocoa/60">
+                    <p className="mt-0.5 text-[10px] text-cocoa/60">
                       {itemCount > 0 ? `${itemCount} item${itemCount === 1 ? "" : "s"} included` : "Home-cooked daily delivery"}
                       {p.cuisine ? ` · ${p.cuisine}` : ""}
                     </p>
                     {p.description && (
-                      <p className="mt-1 text-[11px] text-cocoa/50 line-clamp-1">{p.description}</p>
+                      <p className="mt-0.5 text-[9px] text-cocoa/50 line-clamp-1">{p.description}</p>
                     )}
                   </div>
                 </button>
@@ -550,7 +550,7 @@ function CateringTab() {
       ) : items.length === 0 ? (
         <p className="text-sm text-cocoa/60">No catering items listed yet.</p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {items.map(i => {
             const photo = i.dish?.photo_url;
             const chef = i.chefs;
@@ -565,22 +565,22 @@ function CateringTab() {
                     <img src={photo} alt={i.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
                   ) : (
                     <div className="w-full h-full grid place-items-center bg-turmeric/20">
-                      <Utensils className="w-10 h-10 text-cream" />
+                      <Utensils className="w-8 h-8 text-cream" />
                     </div>
                   )}
                   {/* Event / Bulk badge */}
-                  <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-cocoa/90 text-cream text-[10px] font-black uppercase tracking-wider px-2.5 py-1 shadow">
+                  <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-cocoa/90 text-cream text-[8px] font-black uppercase tracking-wide px-1.5 py-0.5 shadow">
                     <Utensils className="w-3 h-3" /> Bulk · For events
                   </span>
                   {/* Chef avatar chip */}
                   {chef && (
-                    <div className="absolute bottom-2 left-2 right-2 flex items-center gap-2 rounded-full bg-cream/95 backdrop-blur px-2 py-1 shadow">
-                      <div className="w-7 h-7 rounded-full bg-cocoa/10 overflow-hidden flex-shrink-0">
+                    <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center gap-1.5 rounded-full bg-cream/95 backdrop-blur px-1.5 py-1 shadow">
+                      <div className="w-5 h-5 rounded-full bg-cocoa/10 overflow-hidden flex-shrink-0">
                         <img src={getChefAvatarUrl(chef.photo_url)} alt="" className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[11px] font-bold text-cocoa truncate leading-tight">{chef.name}</div>
-                        <div className="text-[10px] text-cocoa/60 flex items-center gap-1 leading-tight">
+                        <div className="text-[10px] font-bold text-cocoa truncate leading-tight">{chef.name}</div>
+                        <div className="text-[9px] text-cocoa/60 flex items-center gap-1 leading-tight">
                           <span className="truncate">{chef.area ?? "—"}</span>
                           {chef.rating != null && chef.rating > 0 && (
                             <span className="flex items-center gap-0.5"><Star className="w-2.5 h-2.5 fill-turmeric text-turmeric" />{chef.rating.toFixed(1)}</span>
@@ -593,7 +593,7 @@ function CateringTab() {
                           tabIndex={0}
                           onClick={(e) => { e.stopPropagation(); window.location.href = `tel:${chef.bkash_number}`; }}
                           onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); window.location.href = `tel:${chef.bkash_number}`; } }}
-                          className="shrink-0 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-2 py-1 text-[10px] font-bold hover:bg-leaf/25"
+                          className="shrink-0 inline-flex items-center gap-1 rounded-full bg-leaf/15 text-leaf px-1.5 py-1 text-[9px] font-bold hover:bg-leaf/25"
                           aria-label={`Call ${chef.name}`}
                         >
                           <Phone className="w-3 h-3" />
@@ -602,18 +602,18 @@ function CateringTab() {
                     </div>
                   )}
                 </div>
-                <div className="p-4 flex-1 flex flex-col">
-                  <h4 className="font-black text-cocoa text-lg leading-tight line-clamp-2">{i.title}</h4>
-                  <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-turmeric">Catering for events & big orders</p>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-xl font-black text-cocoa">৳{(i.price_per_person ?? 0).toLocaleString()}</span>
-                    <span className="text-xs text-cocoa/60">/person</span>
+                <div className="p-2.5 flex-1 flex flex-col">
+                  <h4 className="font-black text-cocoa text-[13px] leading-tight line-clamp-2">{i.title}</h4>
+                  <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-turmeric">For events & big orders</p>
+                  <div className="mt-1.5 flex items-baseline gap-1 flex-wrap">
+                    <span className="text-base font-black text-cocoa">৳{(i.price_per_person ?? 0).toLocaleString()}</span>
+                    <span className="text-[10px] text-cocoa/60">/person</span>
                   </div>
-                  <p className="mt-1 text-[11px] text-cocoa/60">
+                  <p className="mt-0.5 text-[10px] text-cocoa/60">
                     Min {i.min_people} people · {i.min_days_notice}d notice
                   </p>
                   {i.side_items.length > 0 && (
-                    <p className="mt-1 text-[11px] text-cocoa/50 line-clamp-1">+ sides: {i.side_items.map(s => s.name).join(", ")}</p>
+                    <p className="mt-0.5 text-[9px] text-cocoa/50 line-clamp-1">+ sides: {i.side_items.map(s => s.name).join(", ")}</p>
                   )}
                 </div>
               </button>
