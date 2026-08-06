@@ -498,10 +498,10 @@ function Index() {
   // Show marketing landing page to unauthenticated visitors,
   // unless they explicitly chose "Visit as a guest" from /auth.
   const [headerCompact, setHeaderCompact] = useState(false);
-  // The compact bar only exists while scrolled into the white zone: it swipes
-  // down on entry and is gone instantly on the way back up, so the orange
-  // in-flow header is never doubled.
-  const headerStuck = headerCompact;
+  const [headerExiting, setHeaderExiting] = useState(false);
+  // The compact bar swipes down on entry and swipes back up on exit, staying
+  // pinned until its exit animation finishes so it never doubles the hero bar.
+  const headerStuck = headerCompact || headerExiting;
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
@@ -513,7 +513,8 @@ function Index() {
       {/* Sentinel observed by Nav to toggle compact header — placed at the very top of scroll content */}
       <div id="header-sentinel" aria-hidden className="h-20 w-full pointer-events-none absolute top-0 left-0 -z-10" />
       <div className={`${headerStuck ? "sticky top-0" : "relative"} z-50`}>
-        <div className={headerStuck ? "header-swipe-down" : ""}>
+        <div className={headerExiting ? "header-swipe-up" : headerStuck ? "header-swipe-down" : ""}>
+
         {!user && !authLoading && (
           <Link
             to="/auth"
@@ -555,6 +556,7 @@ function Index() {
           }}
           authLoading={authLoading}
           onCompactChange={setHeaderCompact}
+          onExitingChange={setHeaderExiting}
         />
         </div>
       </div>
@@ -795,6 +797,7 @@ function Nav({
   onSignOut,
   authLoading,
   onCompactChange,
+  onExitingChange,
 }: {
   location: string;
   locating?: boolean;
@@ -814,6 +817,7 @@ function Nav({
   onSignOut: () => void;
   authLoading: boolean;
   onCompactChange?: (compact: boolean) => void;
+  onExitingChange?: (exiting: boolean) => void;
 }) {
   const [draft, setDraft] = useState(location);
   const [open, setOpen] = useState(false);
@@ -841,12 +845,32 @@ function Nav({
     let committed = window.scrollY > COLLAPSE_AT;
     let raf = 0;
 
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
     const commit = (v: boolean) => {
       committed = v;
-      setAnimate(v);
-      setScrolled(v);
-      setPastOrange(v);
-      onCompactChange?.(v);
+      if (exitTimer) {
+        clearTimeout(exitTimer);
+        exitTimer = undefined;
+      }
+      if (v) {
+        onExitingChange?.(false);
+        setAnimate(true);
+        setScrolled(true);
+        setPastOrange(true);
+        onCompactChange?.(true);
+        return;
+      }
+      // Keep the compact bar looking compact while it swipes up out of view,
+      // then hand back to the in-flow orange header.
+      onExitingChange?.(true);
+      exitTimer = setTimeout(() => {
+        exitTimer = undefined;
+        onExitingChange?.(false);
+        setAnimate(false);
+        setScrolled(false);
+        setPastOrange(false);
+        onCompactChange?.(false);
+      }, 240);
     };
 
 
@@ -876,12 +900,13 @@ function Nav({
       raf = requestAnimationFrame(read);
     };
 
-    commit(committed);
+    if (committed) commit(true);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (settleTimer) clearTimeout(settleTimer);
+      if (exitTimer) clearTimeout(exitTimer);
       if (raf) cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
