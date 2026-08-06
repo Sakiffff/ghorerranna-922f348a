@@ -1630,7 +1630,7 @@ function Hero({ onOrder, chefCount = 0, dishCount = 0 }: { onOrder: () => void; 
         onClick={onOrder}
         aria-label="Browse today's home kitchens"
         data-testid="hero-image-scroll"
-        className="block w-full text-left focus:outline-none bg-[#f09602]"
+        className="block w-full text-left focus:outline-none bg-[#f09602] pt-[52px]"
       >
         {(chefCount > 0 || dishCount > 0) && (
           <span className="pointer-events-none flex items-center justify-center gap-2 px-3 pt-2 pb-0.5 font-rounded text-[11px] xs:text-[12px] font-semibold uppercase tracking-[0.14em] text-cream/90">
