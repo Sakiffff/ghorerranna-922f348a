@@ -21,8 +21,8 @@ import {
 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { InstallAppButton } from "@/components/install-app-button";
-import cookHeroAsset from "@/assets/cook-hero-v2.jpg.asset.json";
-import userHeroAsset from "@/assets/user-hero-v2.jpg.asset.json";
+import cookHeroAsset from "@/assets/mascot-cooking-pan.png.asset.json";
+import userHeroAsset from "@/assets/mascot-burger.png.asset.json";
 import iconStep1 from "@/assets/icon-step-1.png.asset.json";
 import iconStep2 from "@/assets/icon-step-2.png.asset.json";
 import iconStep3 from "@/assets/icon-step-3.png.asset.json";
@@ -306,8 +306,8 @@ export function WelcomeLanding() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <div className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-turmeric mb-3">Join the family</div>
-            <h2 className="font-black text-3xl sm:text-5xl tracking-tight">Cook with us. Ride with us.</h2>
-            <p className="mt-3 text-cocoa/65 max-w-xl mx-auto">Two ways to earn with GhorerRanna — both built around your schedule.</p>
+            <h2 className="font-black text-3xl sm:text-5xl tracking-tight">Cook with us. Eat with us</h2>
+            <p className="mt-3 text-cocoa/65 max-w-xl mx-auto">forever and eeevveeerrr...</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5 sm:gap-7 items-stretch">
@@ -328,7 +328,7 @@ export function WelcomeLanding() {
                     <h3 className="font-black text-lg sm:text-xl">List your home kitchen</h3>
                   </div>
                   <p className="text-xs sm:text-sm text-cocoa/65 mb-4 leading-relaxed flex-1">
-                    Turn your ammar haath into income. Set your menu, your hours, your prices — we handle delivery & payments.
+                    Interested in selling on GhorerRanna? Just fill up some basic information and boom you're in! — no registration or listing fees, no hassle, takes 10 minutes.
                   </p>
                   <div className="inline-flex items-center gap-1.5 text-cocoa font-bold text-sm group-hover:gap-3 transition-all mt-auto">
                     Become a chef <ArrowRight className="w-4 h-4" />
@@ -354,7 +354,7 @@ export function WelcomeLanding() {
                     <h3 className="font-black text-lg sm:text-xl">Order from GhorerRanna</h3>
                   </div>
                   <p className="text-xs sm:text-sm text-cocoa/65 mb-4 leading-relaxed flex-1">
-                    Real home-cooked food from talented local chefs across Dhaka. No restaurants. Just GhorerRanna.
+                    Sign up in 5 minutes and you're all set to discover & order from home chefs near you!
                   </p>
                   <div className="inline-flex items-center gap-1.5 text-cocoa font-bold text-sm group-hover:gap-3 transition-all mt-auto">
                     Start ordering <ArrowRight className="w-4 h-4" />
@@ -372,7 +372,7 @@ export function WelcomeLanding() {
           <div className="text-center mb-12 sm:mb-16">
             <div className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-turmeric mb-3">Why us</div>
             <h2 className="font-black text-3xl sm:text-5xl tracking-tight max-w-2xl mx-auto leading-tight">
-              Not another restaurant app. <span className="bg-gradient-to-r from-turmeric to-mango bg-clip-text text-transparent">A home kitchen platform.</span>
+              Tired of restaurant food? <span className="bg-gradient-to-r from-turmeric to-mango bg-clip-text text-transparent">Order some GhorerRanna.</span>
             </h2>
           </div>
 

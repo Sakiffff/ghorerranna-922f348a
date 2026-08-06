@@ -110,14 +110,17 @@ function FaqPage() {
             <div className="mt-2 font-display font-bold text-cocoa text-sm">Become a chef</div>
             <div className="text-[11px] text-muted-foreground">Earn from your kitchen</div>
           </Link>
-          <Link
-            to="/rider"
-            className="group rounded-2xl border border-cocoa/10 bg-background p-4 hover:border-turmeric hover:shadow-lg transition-all"
+          <div
+            aria-disabled="true"
+            className="rounded-2xl border border-cocoa/10 bg-background p-4 opacity-50 cursor-not-allowed select-none"
           >
             <Bike className="w-5 h-5 text-turmeric" />
-            <div className="mt-2 font-display font-bold text-cocoa text-sm">Become a rider</div>
+            <div className="mt-2 font-display font-bold text-cocoa text-sm flex items-center gap-1.5 flex-wrap">
+              Become a rider
+              <span className="text-[9px] font-black uppercase tracking-wide bg-cocoa/10 text-cocoa/70 px-1.5 py-0.5 rounded-full">Coming soon</span>
+            </div>
             <div className="text-[11px] text-muted-foreground">৳40 per delivery</div>
-          </Link>
+          </div>
         </div>
       </main>
     </div>
