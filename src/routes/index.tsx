@@ -499,21 +499,6 @@ function Index() {
   // unless they explicitly chose "Visit as a guest" from /auth.
   const [headerCompact, setHeaderCompact] = useState(false);
   const [headerExiting, setHeaderExiting] = useState(false);
-  // After the white bar swipes away, the fixed orange header (logo, location,
-  // search, cart) fades in so a fast scroll-up never shows both at once.
-  const [headerReveal, setHeaderReveal] = useState(false);
-  const wasExitingRef = useRef(false);
-  useEffect(() => {
-    if (headerExiting) {
-      wasExitingRef.current = true;
-      return;
-    }
-    if (!wasExitingRef.current) return;
-    wasExitingRef.current = false;
-    setHeaderReveal(true);
-    const t = setTimeout(() => setHeaderReveal(false), 300);
-    return () => clearTimeout(t);
-  }, [headerExiting]);
   // The compact bar swipes down on entry and swipes back up on exit, staying
   // pinned until its exit animation finishes so it never doubles the hero bar.
   const headerStuck = headerCompact || headerExiting;
@@ -528,7 +513,7 @@ function Index() {
       {/* Sentinel observed by Nav to toggle compact header — placed at the very top of scroll content */}
       <div id="header-sentinel" aria-hidden className="h-20 w-full pointer-events-none absolute top-0 left-0 -z-10" />
       <div className={`${headerStuck ? "sticky top-0" : "relative"} z-50`}>
-        <div className={`${headerStuck ? "bg-background" : ""} ${headerExiting ? "header-swipe-up" : headerStuck ? "header-swipe-down" : headerReveal ? "header-reveal" : ""}`}>
+        <div className={`${headerStuck ? "bg-background" : ""} ${headerExiting ? "header-swipe-up" : headerStuck ? "header-swipe-down" : ""}`}>
 
 
         {!user && !authLoading && (
@@ -889,7 +874,7 @@ function Nav({
         setScrolled(false);
         setPastOrange(false);
         onCompactChange?.(false);
-      }, 170);
+      }, 120);
     };
 
 
