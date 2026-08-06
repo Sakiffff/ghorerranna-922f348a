@@ -607,7 +607,7 @@ function CateringTab() {
                   <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-turmeric">For events & big orders</p>
                   <div className="mt-1.5 flex items-baseline gap-1 flex-wrap">
                     <span className="text-base font-black text-cocoa">৳{(i.price_per_person ?? 0).toLocaleString()}</span>
-                    <span className="text-xs text-cocoa/60">/person</span>
+                    <span className="text-[10px] text-cocoa/60">/person</span>
                   </div>
                   <p className="mt-0.5 text-[10px] text-cocoa/60">
                     Min {i.min_people} people · {i.min_days_notice}d notice
