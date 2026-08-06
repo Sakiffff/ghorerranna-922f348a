@@ -550,7 +550,7 @@ function Index() {
           authLoading={authLoading}
         />
       </div>
-      <Hero onOrder={() => (document.getElementById("dishes") ?? document.getElementById("chefs"))?.scrollIntoView({ behavior: "smooth", block: "start" })} />
+      <Hero onOrder={() => (document.getElementById("dishes") ?? document.getElementById("chefs"))?.scrollIntoView({ behavior: "smooth", block: "start" })} chefCount={chefs.length} dishCount={dishes.length} />
       <MealCollections
         dishes={dishes}
         onSelect={setSelected}
