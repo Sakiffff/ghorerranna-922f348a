@@ -22,33 +22,67 @@ function AuthCallback() {
     (async () => {
       try {
         const url = new URL(window.location.href);
+        const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
         const code = url.searchParams.get("code");
-        const errDesc = url.searchParams.get("error_description") || url.searchParams.get("error");
+        const tokenHash = url.searchParams.get("token_hash") || hash.get("token_hash");
+        const otpType = (url.searchParams.get("type") || hash.get("type") || "signup") as
+          | "signup"
+          | "magiclink"
+          | "recovery"
+          | "invite"
+          | "email_change";
+        const errDesc =
+          url.searchParams.get("error_description") ||
+          url.searchParams.get("error") ||
+          hash.get("error_description") ||
+          hash.get("error");
 
-        if (errDesc) {
-          setError(errDesc);
-          return;
+        const hasSession = async () => (await supabase.auth.getSession()).data.session ?? null;
+
+        // Already signed in (e.g. link opened in the same browser that
+        // already got the session) — just go home, never error out.
+        let session = await hasSession();
+
+        if (!session && tokenHash) {
+          // Most reliable path: works in ANY browser, no PKCE verifier needed.
+          await supabase.auth.verifyOtp({ token_hash: tokenHash, type: otpType });
+          session = await hasSession();
         }
 
-        // PKCE flow: ?code=... → exchange for session
-        if (code) {
+        if (!session && code) {
           const { error } = await supabase.auth.exchangeCodeForSession(code);
           if (error) {
-            setError(error.message);
+            // Missing/mismatched PKCE verifier (link opened in another
+            // browser or after clearing storage). Not a hard failure —
+            // the email IS verified at this point, so send them to log in.
+            navigate({ to: "/auth", replace: true });
+            toast.success("Email verified! Please log in to continue.");
             return;
           }
-        } else {
-          // Implicit flow: tokens in URL hash — supabase-js parses them automatically
-          // (detectSessionInUrl defaults to true). Give it a tick to settle.
-          await new Promise((r) => setTimeout(r, 50));
+          session = await hasSession();
         }
 
-        // Confirm we actually have a session before bouncing to home
-        const { data } = await supabase.auth.getSession();
-        if (!data.session) {
-          setError("We couldn't confirm your email. Please try logging in.");
+        if (!session) {
+          // Implicit flow: tokens in URL hash — supabase-js parses them
+          // automatically (detectSessionInUrl). Give it a moment to settle.
+          for (let i = 0; i < 10 && !session; i++) {
+            await new Promise((r) => setTimeout(r, 120));
+            session = await hasSession();
+          }
+        }
+
+        if (!session) {
+          if (errDesc && /expired|invalid/i.test(errDesc)) {
+            setError("This confirmation link has expired. Please log in or request a new one.");
+            return;
+          }
+          navigate({ to: "/auth", replace: true });
+          toast.success("Email verified! Please log in to continue.");
           return;
         }
+
+        const data = { session };
+
 
         try { sessionStorage.removeItem("gr_guest"); } catch {}
 
