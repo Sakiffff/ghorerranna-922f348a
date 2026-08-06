@@ -815,6 +815,8 @@ function Nav({
   // Header only turns white once the orange hero band has fully scrolled past it
   const [pastOrange, setPastOrange] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  // Animate only when folding up (scrolling down); dropping back down is instant.
+  const [animate, setAnimate] = useState(false);
 
 
   useEffect(() => {
@@ -831,6 +833,7 @@ function Nav({
 
     const commit = (v: boolean) => {
       committed = v;
+      setAnimate(v);
       setScrolled(v);
       setPastOrange(v);
     };
@@ -929,7 +932,7 @@ function Nav({
     <header
       ref={headerRef}
       data-testid="home-header"
-      className={`${
+      className={`${animate ? "transition-colors duration-300 ease-out" : ""} ${
         pastOrange
           ? "backdrop-blur-md bg-background/90 border-b border-border/60 shadow-sm"
           : "bg-[#f09602]"
@@ -952,7 +955,7 @@ function Nav({
           <div className="relative min-w-0 flex-1 h-10">
             <div
               data-testid="header-location"
-              className={`absolute inset-0 flex items-center ${
+              className={`absolute inset-0 flex items-center ${animate ? "transition-opacity duration-300 ease-out" : ""} ${
                 scrolled ? "opacity-0 pointer-events-none" : "opacity-100"
               }`}
               aria-hidden={scrolled}
@@ -970,7 +973,7 @@ function Nav({
 
             <div
               data-testid="inline-search-mobile"
-              className={`absolute inset-0 flex items-center ml-1 ${
+              className={`absolute inset-0 flex items-center ml-1 ${animate ? "transition-opacity duration-300 ease-out" : ""} ${
                 scrolled ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
               aria-hidden={!scrolled}
@@ -997,7 +1000,7 @@ function Nav({
             className="flex items-center gap-1 sm:gap-2 shrink-0 min-w-0"
           >
             <div
-              className={`flex items-center gap-1 sm:gap-2 overflow-hidden ${
+              className={`flex items-center gap-1 sm:gap-2 overflow-hidden ${animate ? "transition-all duration-300 ease-out" : ""} ${
                 scrolled ? "max-w-0 opacity-0" : "max-w-[120px] opacity-100"
               }`}
             >
@@ -1035,8 +1038,8 @@ function Nav({
             page never jitters; only the fade animates. */}
         <div
           data-testid="mobile-search-row"
-          className={`overflow-hidden ${
-            scrolled ? "h-0 opacity-0 mt-0" : "opacity-100 mt-2.5"
+          className={`overflow-hidden ${animate ? "transition-all duration-300 ease-out" : ""} ${
+            scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"
           }`}
           aria-hidden={scrolled}
         >
