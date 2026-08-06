@@ -978,7 +978,7 @@ html[data-lang="bn"] .wordmark-stack .wordmark-en {
   will-change: transform;
 }
 .header-swipe-up {
-  animation: header-swipe-up 170ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: header-swipe-up 120ms cubic-bezier(0.4, 0, 1, 1) both;
   will-change: transform;
 }
 
