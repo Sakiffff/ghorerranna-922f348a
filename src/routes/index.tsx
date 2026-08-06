@@ -1596,7 +1596,7 @@ function HeroShortcuts() {
   );
 }
 
-function Hero({ onOrder }: { onOrder: () => void }) {
+function Hero({ onOrder, chefCount = 0, dishCount = 0 }: { onOrder: () => void; chefCount?: number; dishCount?: number }) {
   return (
     <section className="relative">
       <button
@@ -1606,7 +1606,15 @@ function Hero({ onOrder }: { onOrder: () => void }) {
         data-testid="hero-image-scroll"
         className="block w-full text-left focus:outline-none bg-[#f09602]"
       >
+        {(chefCount > 0 || dishCount > 0) && (
+          <span className="pointer-events-none flex items-center justify-center gap-2 px-3 pt-2 pb-0.5 font-rounded text-[11px] xs:text-[12px] font-semibold uppercase tracking-[0.14em] text-cream/90">
+            <span className="tabular-nums">{chefCount} home chefs</span>
+            <span aria-hidden className="h-3 w-px bg-cream/45" />
+            <span className="tabular-nums">{dishCount} dishes</span>
+          </span>
+        )}
         <span className="pointer-events-none flex items-center gap-2 sm:gap-3 h-[104px] xs:h-[116px] sm:h-[144px] px-3 sm:px-5 py-1.5">
+
           <img
             src={heroChefMascot.url}
             alt=""
