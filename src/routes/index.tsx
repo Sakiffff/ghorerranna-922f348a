@@ -898,12 +898,13 @@ function Nav({
       raf = requestAnimationFrame(read);
     };
 
-    commit(committed);
+    if (committed) commit(true);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (settleTimer) clearTimeout(settleTimer);
+      if (exitTimer) clearTimeout(exitTimer);
       if (raf) cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
