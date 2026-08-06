@@ -54,7 +54,7 @@ const TAGLINES = [
   "TASTE LIKE HOME",
   "HOMEMADE WITH CARE",
   "DELIVERED WITH LOVE",
-  "REAL BANGLA RECIPES",
+  "LOVED RECIPES",
 ];
 
 function RotatingTagline() {
