@@ -198,7 +198,7 @@ export function WelcomeLanding() {
             </h1>
 
             <p className="mt-6 sm:mt-7 text-base sm:text-lg text-cocoa/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              A delivery app for only <span className="font-semibold text-cocoa">home-made food</span>.
+              Discover & Order from <span className="font-semibold text-cocoa">Local Home Chefs</span>
             </p>
 
             {/* Get Started CTA */}
