@@ -925,7 +925,7 @@ function Nav({
     <header
       ref={headerRef}
       data-testid="home-header"
-      className={`transition-colors duration-300 ease-out ${
+      className={`transition-colors duration-[600ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${
         pastOrange
           ? "backdrop-blur-md bg-background/90 border-b border-border/60 shadow-sm"
           : "bg-[#f09602]"
@@ -940,7 +940,7 @@ function Nav({
               alt="GhorerRanna logo"
               width={44}
               height={44}
-              className={`rounded-2xl shadow-md object-contain transition-all duration-300 ease-out ${scrolled ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}
+              className={`rounded-2xl shadow-md object-contain transition-all duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${scrolled ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}
             />
           </Link>
 
@@ -948,7 +948,7 @@ function Nav({
           <div className="relative min-w-0 flex-1 h-10">
             <div
               data-testid="header-location"
-              className={`absolute inset-0 flex items-center transition-[opacity,transform] duration-[220ms] ease-out will-change-[opacity,transform] ${
+              className={`absolute inset-0 flex items-center transition-[opacity,transform] duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] will-change-[opacity,transform] ${
                 scrolled ? "opacity-0 -translate-y-1 pointer-events-none" : "opacity-100 translate-y-0"
               }`}
               aria-hidden={scrolled}
@@ -966,7 +966,7 @@ function Nav({
 
             <div
               data-testid="inline-search-mobile"
-              className={`absolute inset-0 flex items-center ml-1 transition-[opacity,transform] duration-[220ms] ease-out will-change-[opacity,transform] ${
+              className={`absolute inset-0 flex items-center ml-1 transition-[opacity,transform] duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] will-change-[opacity,transform] ${
                 scrolled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1 pointer-events-none"
               }`}
               aria-hidden={!scrolled}
@@ -993,7 +993,7 @@ function Nav({
             className="flex items-center gap-1 sm:gap-2 shrink-0 min-w-0"
           >
             <div
-              className={`flex items-center gap-1 sm:gap-2 overflow-hidden transition-all duration-300 ease-out ${
+              className={`flex items-center gap-1 sm:gap-2 overflow-hidden transition-all duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${
                 scrolled ? "max-w-0 opacity-0" : "max-w-[120px] opacity-100"
               }`}
             >
@@ -1001,7 +1001,7 @@ function Nav({
             </div>
             <Link
               to="/cart"
-              className={`relative w-10 h-10 grid place-items-center rounded-full transition active:scale-95 ${
+              className={`relative w-10 h-10 grid place-items-center rounded-full transition-colors duration-[600ms] active:scale-95 ${
                 pastOrange ? "text-cocoa hover:text-leaf" : "text-cream hover:text-cream/85"
               }`}
               aria-label="Cart"
@@ -1030,7 +1030,7 @@ function Nav({
         {/* Search row — collapses smoothly on scroll (max-height + opacity keeps it GPU-cheap) */}
         <div
           data-testid="mobile-search-row"
-          className={`overflow-hidden transition-[max-height,opacity,margin-top] duration-[220ms] ease-out will-change-[max-height,opacity] ${
+          className={`overflow-hidden transition-[max-height,opacity,margin-top] duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] will-change-[max-height,opacity] ${
             scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"
           }`}
           aria-hidden={scrolled}
