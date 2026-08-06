@@ -125,7 +125,7 @@ export function WelcomeLanding() {
     <div className="min-h-screen bg-cream font-display text-cocoa overflow-x-hidden notranslate" translate="no">
       {/* Top business banner */}
       <div className="bg-cocoa text-cream text-center text-xs sm:text-sm py-2.5 px-4 flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
-        <span className="opacity-90">Are you a home chef or a rider?</span>
+        <span className="opacity-90">Are you a home chef?</span>
         <Link
           to="/cooks"
           className="inline-flex items-center gap-1 rounded-full bg-mango px-3 py-1 text-cocoa font-bold hover:bg-turmeric transition-colors"
