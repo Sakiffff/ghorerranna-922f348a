@@ -1045,10 +1045,11 @@ function Nav({
           </div>
         </div>
 
-        {/* Search row — collapses smoothly on scroll (max-height + opacity keeps it GPU-cheap) */}
+        {/* Search row — height flips instantly (compensated in one paint) so the
+            page never jitters; only the fade animates. */}
         <div
           data-testid="mobile-search-row"
-          className={`overflow-hidden transition-[max-height,opacity,margin-top] duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] will-change-[max-height,opacity] ${
+          className={`overflow-hidden transition-opacity duration-300 ease-out ${
             scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"
           }`}
           aria-hidden={scrolled}
