@@ -843,12 +843,32 @@ function Nav({
     let committed = window.scrollY > COLLAPSE_AT;
     let raf = 0;
 
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
     const commit = (v: boolean) => {
       committed = v;
-      setAnimate(v);
-      setScrolled(v);
-      setPastOrange(v);
-      onCompactChange?.(v);
+      if (exitTimer) {
+        clearTimeout(exitTimer);
+        exitTimer = undefined;
+      }
+      if (v) {
+        onExitingChange?.(false);
+        setAnimate(true);
+        setScrolled(true);
+        setPastOrange(true);
+        onCompactChange?.(true);
+        return;
+      }
+      // Keep the compact bar looking compact while it swipes up out of view,
+      // then hand back to the in-flow orange header.
+      onExitingChange?.(true);
+      exitTimer = setTimeout(() => {
+        exitTimer = undefined;
+        onExitingChange?.(false);
+        setAnimate(false);
+        setScrolled(false);
+        setPastOrange(false);
+        onCompactChange?.(false);
+      }, 240);
     };
 
 
