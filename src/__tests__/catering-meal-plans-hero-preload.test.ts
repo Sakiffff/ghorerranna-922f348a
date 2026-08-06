@@ -10,7 +10,7 @@ const routeFile = readFileSync(
 
 describe("Catering · 30 Day Meal Plans hero", () => {
   it("uses the new 3D meal plans hero asset", () => {
-    expect(routeFile).toMatch(/meal-plans-hero-3d\.jpg/);
+    expect(routeFile).toMatch(/meal-plans-hero-cal\.png/);
     expect(routeFile).toMatch(/MEAL_PLANS_HERO_URL/);
     expect(routeFile).toMatch(/data-testid="meal-plans-hero-image"/);
   });
