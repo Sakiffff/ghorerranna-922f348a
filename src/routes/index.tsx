@@ -795,6 +795,7 @@ function Nav({
   onSignOut,
   authLoading,
   onCompactChange,
+  onExitingChange,
 }: {
   location: string;
   locating?: boolean;
