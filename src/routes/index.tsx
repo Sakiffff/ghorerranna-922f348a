@@ -1551,8 +1551,22 @@ const HERO_SHORTCUTS: { label: string; short: string; img: string; target: strin
 ];
 
 function HeroShortcuts() {
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  // Centre the tapped collection just under the sticky header. The header
+  // collapses while scrolling, so we re-run the scroll once it settles.
+  const scrollTo = (id: string) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const banner = (section.querySelector("button") as HTMLElement | null) ?? section;
+    const headerOffset = 72;
+    const go = () =>
+      window.scrollTo({
+        top: Math.max(0, banner.getBoundingClientRect().top + window.scrollY - headerOffset),
+        behavior: "smooth",
+      });
+    go();
+    window.setTimeout(go, 450);
+  };
+
   return (
     <div className="relative -mt-5 rounded-t-[1.5rem] bg-background pt-3 pb-1" data-testid="hero-shortcuts">
       <div className="grid grid-cols-5 gap-1 px-2">
