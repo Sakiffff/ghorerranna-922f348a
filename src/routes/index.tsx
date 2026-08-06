@@ -1039,7 +1039,7 @@ function Nav({
         <div
           data-testid="mobile-search-row"
           className={`overflow-hidden ${animate ? "transition-all duration-300 ease-out" : ""} ${
-            scrolled ? "h-0 opacity-0 mt-0" : "opacity-100 mt-2.5"
+            scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"
           }`}
           aria-hidden={scrolled}
         >
