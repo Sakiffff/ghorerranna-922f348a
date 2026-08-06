@@ -816,12 +816,11 @@ function Nav({
   const [pastOrange, setPastOrange] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    const COLLAPSE_AT = 90;
-    // Expanding the header grows the sticky bar and pushes the page content
-    // down, which reads as a "jump" mid-scroll. So only expand once the user is
-    // essentially back at the very top, where the growth is natural.
-    const EXPAND_AT = 6;
-    const SETTLE_MS = 90;
+    const COLLAPSE_AT = 120;
+    // Expand while there is still white space left to scroll, so the header is
+    // already fully open (and orange) by the time the user reaches the top.
+    const EXPAND_AT = 72;
+    const SETTLE_MS = 80;
 
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
     let committed = window.scrollY > COLLAPSE_AT;
