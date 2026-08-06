@@ -451,7 +451,7 @@ export function WelcomeLanding() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <div className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-turmeric mb-3">How it works</div>
-            <h2 className="font-black text-3xl sm:text-5xl tracking-tight">Three steps to ghorer khabar</h2>
+            <h2 className="font-black text-3xl sm:text-5xl tracking-tight">Three steps to GhorerRanna</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8 relative">
