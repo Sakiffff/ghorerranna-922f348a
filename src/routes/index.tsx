@@ -832,9 +832,9 @@ function Nav({
   useEffect(() => {
     // Wide hysteresis so the header can never bounce between states.
     const COLLAPSE_AT = 220;
-    // Expand while there is still white space left to scroll, so the header is
-    // already fully open (and orange) by the time the user reaches the top.
-    const EXPAND_AT = 72;
+    // Drop the compact bar as soon as the orange hero (slogan) comes back into
+    // view while scrolling up, so it's gone before it can overlap the hero.
+    const EXPAND_AT = 170;
     const SETTLE_MS = 80;
 
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
