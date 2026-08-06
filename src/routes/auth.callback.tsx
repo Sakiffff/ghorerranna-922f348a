@@ -55,7 +55,7 @@ function AuthCallback() {
             // Missing/mismatched PKCE verifier (link opened in another
             // browser or after clearing storage). Not a hard failure —
             // the email IS verified at this point, so send them to log in.
-            navigate({ to: "/auth", replace: true, search: { verified: "1" } as never });
+            navigate({ to: "/auth", replace: true });
             toast.success("Email verified! Please log in to continue.");
             return;
           }
