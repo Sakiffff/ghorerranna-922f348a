@@ -17,9 +17,9 @@ import { getVisiblePlanItems, normalizePlanItems, type PlanItem } from "@/lib/me
 
 
 import mealPlansHeroCal from "@/assets/meal-plans-hero-cal.png.asset.json";
-import cateringBulkHero3d from "@/assets/catering-bulk-hero-3d.jpg";
+import cateringBulkHeroTray from "@/assets/catering-bulk-hero-tray.png.asset.json";
 const MEAL_PLANS_HERO_URL = mealPlansHeroCal.url;
-const CATERING_BULK_HERO_URL = cateringBulkHero3d;
+const CATERING_BULK_HERO_URL = cateringBulkHeroTray.url;
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
