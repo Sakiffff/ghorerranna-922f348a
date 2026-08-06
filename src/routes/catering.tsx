@@ -127,7 +127,7 @@ function CateringPage() {
           key={shown}
           className={
             anim === "in"
-              ? "opacity-100 translate-y-0 transition-all duration-300 ease-out"
+              ? "animate-fade-in"
               : "opacity-0 translate-y-2 transition-all duration-150 ease-in"
           }
         >
