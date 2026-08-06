@@ -27,7 +27,7 @@ describe("Catering · 30 Day Meal Plans hero", () => {
 
 describe("Catering · Bulk Orders hero", () => {
   it("uses the new 3D catering bulk hero asset", () => {
-    expect(routeFile).toMatch(/catering-bulk-hero-3d\.jpg/);
+    expect(routeFile).toMatch(/catering-bulk-hero-tray\.png/);
     expect(routeFile).toMatch(/CATERING_BULK_HERO_URL/);
     expect(routeFile).toMatch(/data-testid="catering-bulk-hero-image"/);
   });
