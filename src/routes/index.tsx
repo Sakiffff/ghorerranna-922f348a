@@ -816,7 +816,9 @@ function Nav({
   const [pastOrange, setPastOrange] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    const COLLAPSE_AT = 120;
+    // Wide hysteresis so the scroll compensation below can never bounce the
+    // header back into the opposite state.
+    const COLLAPSE_AT = 220;
     // Expand while there is still white space left to scroll, so the header is
     // already fully open (and orange) by the time the user reaches the top.
     const EXPAND_AT = 72;
@@ -825,15 +827,50 @@ function Nav({
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
     let committed = window.scrollY > COLLAPSE_AT;
     let raf = 0;
+    let compRaf = 0;
+    let suppressUntil = 0;
 
-    const commit = (v: boolean) => {
+    // The sticky header changes height as it opens/closes, which pushes page
+    // content and reads as "the page scrolled me". Keep the content visually
+    // pinned by absorbing the height delta into scrollTop each frame.
+    const compensate = () => {
+      const el = headerRef.current;
+      if (!el) return;
+      let last = el.offsetHeight;
+      const start = performance.now();
+      suppressUntil = start + 800;
+      if (compRaf) cancelAnimationFrame(compRaf);
+      const loop = () => {
+        const node = headerRef.current;
+        if (!node) return;
+        const h = node.offsetHeight;
+        const d = h - last;
+        if (d !== 0) {
+          last = h;
+          const doc = document.scrollingElement ?? document.documentElement;
+          const next = doc.scrollTop + d;
+          if (next > 0) doc.scrollTop = next;
+        }
+        if (performance.now() - start < 780) {
+          compRaf = requestAnimationFrame(loop);
+        } else {
+          compRaf = 0;
+          suppressUntil = 0;
+        }
+      };
+      compRaf = requestAnimationFrame(loop);
+    };
+
+    const commit = (v: boolean, animateShift = true) => {
       committed = v;
       setScrolled(v);
       setPastOrange(v);
+      if (animateShift) compensate();
     };
 
     const read = () => {
       raf = 0;
+      if (suppressUntil && performance.now() < suppressUntil) return;
       const y = window.scrollY;
       const desired = committed ? y >= EXPAND_AT : y > COLLAPSE_AT;
       if (desired === committed) {
@@ -859,13 +896,14 @@ function Nav({
       raf = requestAnimationFrame(read);
     };
 
-    commit(committed);
+    commit(committed, false);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (settleTimer) clearTimeout(settleTimer);
       if (raf) cancelAnimationFrame(raf);
+      if (compRaf) cancelAnimationFrame(compRaf);
     };
   }, []);
 
