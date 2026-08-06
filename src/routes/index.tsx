@@ -499,21 +499,6 @@ function Index() {
   // unless they explicitly chose "Visit as a guest" from /auth.
   const [headerCompact, setHeaderCompact] = useState(false);
   const [headerExiting, setHeaderExiting] = useState(false);
-  // After the white bar swipes away, the fixed orange header (logo, location,
-  // search, cart) fades in so a fast scroll-up never shows both at once.
-  const [headerReveal, setHeaderReveal] = useState(false);
-  const wasExitingRef = useRef(false);
-  useEffect(() => {
-    if (headerExiting) {
-      wasExitingRef.current = true;
-      return;
-    }
-    if (!wasExitingRef.current) return;
-    wasExitingRef.current = false;
-    setHeaderReveal(true);
-    const t = setTimeout(() => setHeaderReveal(false), 300);
-    return () => clearTimeout(t);
-  }, [headerExiting]);
   // The compact bar swipes down on entry and swipes back up on exit, staying
   // pinned until its exit animation finishes so it never doubles the hero bar.
   const headerStuck = headerCompact || headerExiting;
@@ -889,7 +874,7 @@ function Nav({
         setScrolled(false);
         setPastOrange(false);
         onCompactChange?.(false);
-      }, 170);
+      }, 120);
     };
 
 
