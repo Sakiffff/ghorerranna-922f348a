@@ -836,9 +836,9 @@ function Nav({
   useEffect(() => {
     // Wide hysteresis so the header can never bounce between states.
     const COLLAPSE_AT = 220;
-    // Drop the compact bar as soon as the orange hero (slogan) comes back into
-    // view while scrolling up, so it's gone before it can overlap the hero.
-    const EXPAND_AT = 170;
+    // Start dismissing the compact bar well before the top so it is fully gone
+    // by the time the orange hero header is on screen.
+    const EXPAND_AT = 200;
     const SETTLE_MS = 80;
 
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -873,7 +873,7 @@ function Nav({
         setScrolled(false);
         setPastOrange(false);
         onCompactChange?.(false);
-      }, 240);
+      }, 170);
     };
 
 
@@ -889,6 +889,16 @@ function Nav({
         }
         return;
       }
+      // Scrolling up: dismiss immediately so the white bar is never seen
+      // sitting over the orange hero near the top of the page.
+      if (committed && !desired) {
+        if (settleTimer) {
+          clearTimeout(settleTimer);
+          settleTimer = undefined;
+        }
+        commit(false);
+        return;
+      }
       // Short delay so quick up/down flicks don't thrash the header.
       if (settleTimer) return;
       settleTimer = setTimeout(() => {
@@ -897,6 +907,7 @@ function Nav({
         commit(committed ? yy >= EXPAND_AT : yy > COLLAPSE_AT);
       }, SETTLE_MS);
     };
+
 
     const onScroll = () => {
       if (raf) return;
