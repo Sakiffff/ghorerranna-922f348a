@@ -159,13 +159,21 @@ async function withCatalogTimeout(query: PromiseLike<CatalogQueryResult>, fallba
   }
 }
 
+/**
+ * Module-level snapshot of the last successful catalog load. Keeps the home
+ * grid painted instantly when a tab is revisited (no loader flash) while a
+ * silent background refresh runs.
+ */
+let catalogSnapshot: { dishes: DishWithChef[]; chefs: ChefRow[] } | null = null;
+
 export function useCatalog() {
-  const [dishes, setDishes] = useState<DishWithChef[]>([]);
-  const [chefs, setChefs] = useState<ChefRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [dishes, setDishes] = useState<DishWithChef[]>(() => catalogSnapshot?.dishes ?? []);
+  const [chefs, setChefs] = useState<ChefRow[]>(() => catalogSnapshot?.chefs ?? []);
+  const [loading, setLoading] = useState(() => catalogSnapshot === null);
 
   const load = useCallback(async () => {
-    setLoading(true);
+    if (catalogSnapshot === null) setLoading(true);
+
     try {
       const emptyRes = { data: [], error: null, count: null, status: 200, statusText: "OK", success: true };
       const [dishRes, chefRes, offersRes] = await Promise.all([
@@ -200,6 +208,7 @@ export function useCatalog() {
       if (!chefRes.error && chefRes.data) {
         // founding_rank now lives on the chefs row (assigned by claim_founding_rank).
         setChefs(chefList);
+        catalogSnapshot = { dishes: catalogSnapshot?.dishes ?? [], chefs: chefList };
       }
       if (!dishRes.error && dishRes.data) {
         // Join chef client-side from chefs_public — the chefs base table is
@@ -213,7 +222,9 @@ export function useCatalog() {
           })
           .filter((d): d is DishWithChef => d !== null);
         setDishes(withOffers);
+        catalogSnapshot = { dishes: withOffers, chefs: catalogSnapshot?.chefs ?? chefList };
       }
+
     } catch (error) {
       console.error("[catalog] failed to load", error);
     } finally {

@@ -1606,22 +1606,23 @@ function Hero({ onOrder }: { onOrder: () => void }) {
         data-testid="hero-image-scroll"
         className="block w-full text-left focus:outline-none bg-[#f09602]"
       >
-        <span className="pointer-events-none flex items-start gap-1 h-[124px] xs:h-[140px] sm:h-[176px] px-3 sm:px-5 pt-3 sm:pt-4">
+        <span className="pointer-events-none flex items-center gap-2 sm:gap-3 h-[104px] xs:h-[116px] sm:h-[144px] px-3 sm:px-5 py-1.5">
           <img
             src={heroChefMascot.url}
             alt=""
             aria-hidden
             width={1536}
             height={1024}
-            className="h-[calc(100%-0.75rem)] sm:h-[calc(100%-1rem)] w-[46%] max-w-[230px] object-contain object-center -ml-2 drop-shadow-[0_10px_18px_rgba(90,45,0,0.18)]"
+            className="h-full w-[42%] max-w-[220px] object-contain object-center -ml-2 drop-shadow-[0_10px_18px_rgba(90,45,0,0.18)]"
           />
           <span
-            className="min-w-0 flex-1 block font-rounded font-bold text-cream text-[18px] xs:text-[20px] sm:text-[26px] leading-[1.15] tracking-tight"
+            className="min-w-0 flex-1 block font-rounded font-bold text-cream text-[20px] xs:text-[23px] sm:text-[30px] leading-[1.12] tracking-tight"
           >
             Discover &amp; order from local home chefs
           </span>
 
         </span>
+
 
       </button>
 
@@ -2411,9 +2412,6 @@ function ChefsGrid({
                 decoding="async"
                 className="h-[124px] xs:h-[140px] sm:h-[170px] w-auto object-contain drop-shadow-[0_12px_20px_rgba(90,45,0,0.14)]"
               />
-              <p className="-mt-1 font-rounded font-bold text-cocoa whitespace-nowrap text-[clamp(15px,4.4vw,26px)] leading-[1.15] tracking-tight">
-                Even great food has a finish line.
-              </p>
             </div>
           </div>
 
