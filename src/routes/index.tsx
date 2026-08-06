@@ -498,10 +498,10 @@ function Index() {
   // Show marketing landing page to unauthenticated visitors,
   // unless they explicitly chose "Visit as a guest" from /auth.
   const [headerCompact, setHeaderCompact] = useState(false);
-  // The compact bar only exists while scrolled into the white zone: it swipes
-  // down on entry and is gone instantly on the way back up, so the orange
-  // in-flow header is never doubled.
-  const headerStuck = headerCompact;
+  const [headerExiting, setHeaderExiting] = useState(false);
+  // The compact bar swipes down on entry and swipes back up on exit, staying
+  // pinned until its exit animation finishes so it never doubles the hero bar.
+  const headerStuck = headerCompact || headerExiting;
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
