@@ -513,7 +513,7 @@ function Index() {
       {/* Sentinel observed by Nav to toggle compact header — placed at the very top of scroll content */}
       <div id="header-sentinel" aria-hidden className="h-20 w-full pointer-events-none absolute top-0 left-0 -z-10" />
       <div className={`${headerStuck ? "sticky top-0" : "relative"} z-50`}>
-        <div className={headerExiting ? "header-swipe-up" : headerStuck ? "header-swipe-down" : ""}>
+        <div className={`${headerStuck ? "bg-background" : ""} ${headerExiting ? "header-swipe-up" : headerStuck ? "header-swipe-down" : ""}`}>
 
         {!user && !authLoading && (
           <Link
@@ -854,12 +854,15 @@ function Nav({
       }
       if (v) {
         onExitingChange?.(false);
-        setAnimate(true);
+        // No color/size crossfade: the bar slides in already in its final
+        // compact white state so nothing shows through mid-animation.
+        setAnimate(false);
         setScrolled(true);
         setPastOrange(true);
         onCompactChange?.(true);
         return;
       }
+
       // Keep the compact bar looking compact while it swipes up out of view,
       // then hand back to the in-flow orange header.
       onExitingChange?.(true);
@@ -969,11 +972,12 @@ function Nav({
     <header
       ref={headerRef}
       data-testid="home-header"
-      className={`${animate ? "transition-[background-color,border-color,box-shadow,margin] duration-300 ease-out" : ""} ${
+      className={`${animate ? "transition-[background-color,border-color,box-shadow] duration-300 ease-out" : ""} ${
         pastOrange
-          ? "mb-0 backdrop-blur-md bg-background/90 border-b border-border/60 shadow-sm"
+          ? "mb-0 bg-background border-b border-border/60 shadow-sm"
           : "-mb-[52px] bg-[#f09602]"
       }`}
+
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3">
         {/* Top row: logo + location (crossfades into inline search when scrolled) */}
