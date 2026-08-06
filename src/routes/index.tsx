@@ -932,10 +932,10 @@ function Nav({
     <header
       ref={headerRef}
       data-testid="home-header"
-      className={`${animate ? "transition-colors duration-300 ease-out" : ""} ${
+      className={`${animate ? "transition-[background-color,border-color,box-shadow,margin] duration-300 ease-out" : ""} ${
         pastOrange
-          ? "backdrop-blur-md bg-background/90 border-b border-border/60 shadow-sm"
-          : "bg-[#f09602]"
+          ? "mb-0 backdrop-blur-md bg-background/90 border-b border-border/60 shadow-sm"
+          : "-mb-[52px] bg-[#f09602]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3">
@@ -1034,8 +1034,9 @@ function Nav({
           </div>
         </div>
 
-        {/* Search row — height flips instantly (compensated in one paint) so the
-            page never jitters; only the fade animates. */}
+        {/* The expanded search adds 52px while the matching negative margin keeps
+            the sticky layout height unchanged. It therefore drops over the orange
+            hero instead of moving the page or pulling the scroll position. */}
         <div
           data-testid="mobile-search-row"
           className={`overflow-hidden ${animate ? "transition-all duration-300 ease-out" : ""} ${
