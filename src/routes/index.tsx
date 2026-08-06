@@ -829,12 +829,12 @@ function Nav({
     let committed = window.scrollY > COLLAPSE_AT;
     let raf = 0;
 
-    const commit = (v: boolean, compensate = true) => {
+    const commit = (v: boolean) => {
       committed = v;
-      preFlipHeight.current = compensate ? (headerRef.current?.offsetHeight ?? null) : null;
       setScrolled(v);
       setPastOrange(v);
     };
+
 
     const read = () => {
       raf = 0;
