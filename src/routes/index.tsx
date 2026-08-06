@@ -814,6 +814,7 @@ function Nav({
   onSignOut: () => void;
   authLoading: boolean;
   onCompactChange?: (compact: boolean) => void;
+  onExitingChange?: (exiting: boolean) => void;
 }) {
   const [draft, setDraft] = useState(location);
   const [open, setOpen] = useState(false);
