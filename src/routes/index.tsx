@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState, memo, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, memo, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
 import {
@@ -815,9 +815,24 @@ function Nav({
   // Header only turns white once the orange hero band has fully scrolled past it
   const [pastOrange, setPastOrange] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  // One-shot scroll compensation: the header's layout height changes instantly
+  // when it flips state, so we correct scrollTop exactly once in the same paint
+  // instead of chasing an animation frame-by-frame (which caused jitter).
+  const preFlipHeight = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const before = preFlipHeight.current;
+    preFlipHeight.current = null;
+    const el = headerRef.current;
+    if (before == null || !el) return;
+    const delta = el.offsetHeight - before;
+    if (!delta) return;
+    const doc = document.scrollingElement ?? document.documentElement;
+    const next = doc.scrollTop + delta;
+    if (next > 0) doc.scrollTop = next;
+  }, [scrolled]);
+
   useEffect(() => {
-    // Wide hysteresis so the scroll compensation below can never bounce the
-    // header back into the opposite state.
+    // Wide hysteresis so the header can never bounce between states.
     const COLLAPSE_AT = 220;
     // Expand while there is still white space left to scroll, so the header is
     // already fully open (and orange) by the time the user reaches the top.
@@ -827,50 +842,16 @@ function Nav({
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
     let committed = window.scrollY > COLLAPSE_AT;
     let raf = 0;
-    let compRaf = 0;
-    let suppressUntil = 0;
 
-    // The sticky header changes height as it opens/closes, which pushes page
-    // content and reads as "the page scrolled me". Keep the content visually
-    // pinned by absorbing the height delta into scrollTop each frame.
-    const compensate = () => {
-      const el = headerRef.current;
-      if (!el) return;
-      let last = el.offsetHeight;
-      const start = performance.now();
-      suppressUntil = start + 800;
-      if (compRaf) cancelAnimationFrame(compRaf);
-      const loop = () => {
-        const node = headerRef.current;
-        if (!node) return;
-        const h = node.offsetHeight;
-        const d = h - last;
-        if (d !== 0) {
-          last = h;
-          const doc = document.scrollingElement ?? document.documentElement;
-          const next = doc.scrollTop + d;
-          if (next > 0) doc.scrollTop = next;
-        }
-        if (performance.now() - start < 780) {
-          compRaf = requestAnimationFrame(loop);
-        } else {
-          compRaf = 0;
-          suppressUntil = 0;
-        }
-      };
-      compRaf = requestAnimationFrame(loop);
-    };
-
-    const commit = (v: boolean, animateShift = true) => {
+    const commit = (v: boolean, compensate = true) => {
       committed = v;
+      preFlipHeight.current = compensate ? (headerRef.current?.offsetHeight ?? null) : null;
       setScrolled(v);
       setPastOrange(v);
-      if (animateShift) compensate();
     };
 
     const read = () => {
       raf = 0;
-      if (suppressUntil && performance.now() < suppressUntil) return;
       const y = window.scrollY;
       const desired = committed ? y >= EXPAND_AT : y > COLLAPSE_AT;
       if (desired === committed) {
@@ -881,8 +862,7 @@ function Nav({
         }
         return;
       }
-      // Short delay so quick up/down flicks don't thrash the header, but a real
-      // scroll commits almost immediately instead of waiting for scroll to stop.
+      // Short delay so quick up/down flicks don't thrash the header.
       if (settleTimer) return;
       settleTimer = setTimeout(() => {
         settleTimer = undefined;
@@ -903,9 +883,9 @@ function Nav({
       window.removeEventListener("scroll", onScroll);
       if (settleTimer) clearTimeout(settleTimer);
       if (raf) cancelAnimationFrame(raf);
-      if (compRaf) cancelAnimationFrame(compRaf);
     };
   }, []);
+
 
 
 
@@ -978,7 +958,7 @@ function Nav({
               alt="GhorerRanna logo"
               width={44}
               height={44}
-              className={`rounded-2xl shadow-md object-contain transition-all duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${scrolled ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}
+              className={`rounded-2xl shadow-md object-contain ${scrolled ? "w-9 h-9" : "w-9 h-9 sm:w-11 sm:h-11"}`}
             />
           </Link>
 
@@ -1065,10 +1045,11 @@ function Nav({
           </div>
         </div>
 
-        {/* Search row — collapses smoothly on scroll (max-height + opacity keeps it GPU-cheap) */}
+        {/* Search row — height flips instantly (compensated in one paint) so the
+            page never jitters; only the fade animates. */}
         <div
           data-testid="mobile-search-row"
-          className={`overflow-hidden transition-[max-height,opacity,margin-top] duration-[520ms] ease-[cubic-bezier(0.33,1,0.68,1)] will-change-[max-height,opacity] ${
+          className={`overflow-hidden transition-opacity duration-300 ease-out ${
             scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"
           }`}
           aria-hidden={scrolled}
