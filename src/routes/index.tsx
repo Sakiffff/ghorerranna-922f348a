@@ -854,12 +854,15 @@ function Nav({
       }
       if (v) {
         onExitingChange?.(false);
-        setAnimate(true);
+        // No color/size crossfade: the bar slides in already in its final
+        // compact white state so nothing shows through mid-animation.
+        setAnimate(false);
         setScrolled(true);
         setPastOrange(true);
         onCompactChange?.(true);
         return;
       }
+
       // Keep the compact bar looking compact while it swipes up out of view,
       // then hand back to the in-flow orange header.
       onExitingChange?.(true);
