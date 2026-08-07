@@ -208,11 +208,16 @@ function DiscoverReviewDialog({
 function DiscoverOrderCard({
   order,
   chefName,
+  reviewed,
+  onRate,
   onReorder,
 }: {
   order: DiscoverOrderRow;
   chefName: string;
+  reviewed: boolean;
+  onRate: () => void;
   onReorder: () => void;
+
 }) {
   const priced = isDiscoverPriced(order);
   const grand = discoverGrandTotal(order);
