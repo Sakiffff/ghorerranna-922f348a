@@ -200,196 +200,207 @@ export function OrdersPanel() {
     (!!user && !reviewedLoaded);
 
   return (
-    <div className="px-5 pt-6 pb-24">
-      <h1 className="font-display text-3xl font-black text-cocoa flex items-center gap-2 mb-5">
-        <ClipboardList className="w-6 h-6" /> My orders
-      </h1>
+    <div className="pb-28">
+      {/* Homepage-style orange header */}
+      <header className="bg-primary px-5 pt-6 pb-7 rounded-b-[2rem]">
+        <h1 className="font-display text-[26px] font-black text-cream flex items-center gap-2 leading-none">
+          <ClipboardList className="w-6 h-6" /> My orders
+        </h1>
+        <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-cream/80">
+          Track · re-order · rate
+        </p>
+      </header>
 
-      <MyDiscoverOrders />
+      <div className="px-5 pt-5">
+        <MyDiscoverOrders />
 
-      <MyPlanOrders />
+        <MyPlanOrders />
 
-      {showSkeleton ? (
-        <OrdersSkeleton />
-      ) : orders.length === 0 ? (
-        <div className="mt-10 text-center text-muted-foreground rounded-3xl bg-cream border border-border py-16 px-4">
-          <div className="mx-auto mb-3 w-16 h-16 rounded-2xl bg-gradient-to-br from-mango/30 to-turmeric/20 grid place-items-center">
-            <ClipboardList className="w-8 h-8 text-primary" strokeWidth={2.2} />
+        {showSkeleton ? (
+          <OrdersSkeleton />
+        ) : orders.length === 0 ? (
+          <div className="mt-6 text-center rounded-3xl bg-cream border border-cocoa/10 py-16 px-4">
+            <div className="mx-auto mb-3 w-16 h-16 rounded-2xl bg-gradient-to-br from-mango/30 to-turmeric/20 grid place-items-center">
+              <ClipboardList className="w-8 h-8 text-primary" strokeWidth={2.2} />
+            </div>
+            <div className="font-display font-black text-cocoa">No orders yet</div>
+            <p className="text-sm mt-1 text-cocoa/60">Place your first order to track it live here.</p>
+            <Button
+              onClick={() => navigate({ to: "/" })}
+              className="mt-5 rounded-full bg-cocoa text-cream hover:bg-cocoa/90"
+            >
+              Browse home chefs
+            </Button>
           </div>
-          <div className="font-semibold text-cocoa">No orders yet</div>
-          <p className="text-sm mt-1">Place your first order to track it live here.</p>
-          <Button
-            onClick={() => navigate({ to: "/" })}
-            className="mt-5 rounded-full bg-cocoa text-cream hover:bg-leaf"
-          >
-            Browse home chefs
-          </Button>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {orders.map((o) => {
-            const allDelivered = o.order_groups.length > 0 && o.order_groups.every((g) => normalizeOrderStatus(g.status) === "Delivered");
-            if (allDelivered) {
-              const primary = o.order_groups[0];
-              const canReviewPrimary = primary && !reviewedGroups.has(primary.id);
-              return (
-                <DeliveredOrderCard
-                  key={o.id}
-                  order={o}
-                  canReview={!!canReviewPrimary}
-                  onView={(g) => setDetails({ order: o, group: g })}
-                  onReorder={() => handleReorder(o)}
-                  onDelete={() => setDeleting(o)}
-                  onRate={() => primary && setReviewing({ order: o, group: primary })}
-                />
-              );
-            }
-            return (
-              <div key={o.id} className="rounded-2xl border border-border bg-cream p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                      ORD-{o.id.slice(0, 6).toUpperCase()}
-                    </div>
-                    <div className="font-display font-bold text-cocoa">{o.customer_name}</div>
-                    <div className="text-xs text-muted-foreground flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {o.location}
-                    </div>
-                  </div>
-                  <div className="text-right flex flex-col items-end gap-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleBill(o.id)}
-                      className="font-display font-black text-cocoa hover:text-leaf inline-flex items-center gap-1"
-                      aria-expanded={expandedBill.has(o.id)}
-                      aria-label="Show payment breakdown"
-                      data-testid={`bill-toggle-${o.id}`}
-                    >
-                      ৳{o.total + (o.platform_fee ?? 0)}
-                      <span className="text-[10px] font-bold text-muted-foreground">{expandedBill.has(o.id) ? "▲" : "▼"}</span>
-                    </button>
-                    <div className="text-[10px] text-muted-foreground">
-                      {new Date(o.created_at).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
+        ) : (
+          <section>
+            <OrderSectionHeading icon={<ShoppingBag className="w-3.5 h-3.5" />} title="Instant delivery" />
+            <div className="space-y-3">
+              {orders.map((o) => {
+                const allDelivered = o.order_groups.length > 0 && o.order_groups.every((g) => normalizeOrderStatus(g.status) === "Delivered");
+                if (allDelivered) {
+                  const primary = o.order_groups[0];
+                  const canReviewPrimary = primary && !reviewedGroups.has(primary.id);
+                  return (
+                    <DeliveredOrderCard
+                      key={o.id}
+                      order={o}
+                      canReview={!!canReviewPrimary}
+                      onView={(g) => setDetails({ order: o, group: g })}
+                      onReorder={() => handleReorder(o)}
+                      onDelete={() => setDeleting(o)}
+                      onRate={() => primary && setReviewing({ order: o, group: primary })}
+                    />
+                  );
+                }
+                const liveTone: OrderTone = o.order_groups.some((g) => normalizeOrderStatus(g.status) === "Cancelled")
+                  ? "bad"
+                  : "live";
+                const grandTotal = o.total + (o.platform_fee ?? 0) - (o.discount || 0);
+                return (
+                  <OrderCard
+                    key={o.id}
+                    tone={liveTone}
+                    code={`ORD-${o.id.slice(0, 6).toUpperCase()}`}
+                    title={o.customer_name}
+                    subtitle={
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3 h-3" /> {o.location}
+                      </span>
+                    }
+                    status={
+                      <button
+                        type="button"
+                        onClick={() => toggleBill(o.id)}
+                        className="font-display font-black text-cocoa hover:text-leaf inline-flex items-center gap-1"
+                        aria-expanded={expandedBill.has(o.id)}
+                        aria-label="Show payment breakdown"
+                        data-testid={`bill-toggle-${o.id}`}
+                      >
+                        ৳{o.total + (o.platform_fee ?? 0)}
+                        <span className="text-[10px] font-bold text-cocoa/40">{expandedBill.has(o.id) ? "▲" : "▼"}</span>
+                      </button>
+                    }
+                    aside={
+                      <OrderMeta>
+                        {new Date(o.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      </OrderMeta>
+                    }
+                    footer={
+                      <button
+                        type="button"
+                        onClick={() => setDeleting(o)}
+                        className={orderActionClass.danger}
+                        aria-label="Delete order"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Delete
+                      </button>
+                    }
+                  >
+                    {expandedBill.has(o.id) && (
+                      <OrderPanel testId={`bill-breakdown-${o.id}`} className="mb-3">
+                        <div className="text-xs space-y-1">
+                          <div className="flex justify-between text-cocoa/60">
+                            <span>Food subtotal</span>
+                            <span data-testid={`bill-food-${o.id}`}>৳{o.total}</span>
+                          </div>
+                          <div className="flex justify-between text-cocoa/60">
+                            <span>Platform fee</span>
+                            <span data-testid={`bill-platform-${o.id}`}>৳{o.platform_fee ?? 0}</span>
+                          </div>
+                          {o.discount > 0 && (
+                            <div className="flex justify-between text-leaf">
+                              <span>Discount</span>
+                              <span>−৳{o.discount}</span>
+                            </div>
+                          )}
+                          <div className="flex justify-between font-display font-black text-cocoa pt-1.5 border-t border-cocoa/10">
+                            <span>You paid us</span>
+                            <span data-testid={`bill-total-${o.id}`}>৳{grandTotal}</span>
+                          </div>
+                          <div className="text-[10px] text-cocoa/45 pt-1">
+                            Delivery is arranged directly with the chef and not included here.
+                          </div>
+                        </div>
+                      </OrderPanel>
+                    )}
+
+                    <div className="space-y-3">
+                      {o.order_groups.map((g) => {
+                        const status = normalizeOrderStatus(g.status);
+                        const canReview = status === "Delivered" && !reviewedGroups.has(g.id);
+                        const isLive = status !== "Delivered" && status !== "Cancelled";
+                        const isCancelled = status === "Cancelled";
+                        const statusMeta = getStatusMeta(status);
+                        return (
+                          <OrderPanel key={g.id} testId={`customer-group-${g.id}`}>
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="font-display font-bold text-cocoa text-sm flex items-center gap-1.5">
+                                <ChefHat className="w-3.5 h-3.5" /> {g.chef.name}
+                              </div>
+                              <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${statusMeta.tone}`}>
+                                {status}
+                              </span>
+                            </div>
+                            <ul className="text-xs text-cocoa/60 mt-1.5 space-y-0.5">
+                              {g.order_items.map((i) => (
+                                <li key={i.id}>
+                                  {i.qty}× {i.dish_name}
+                                </li>
+                              ))}
+                            </ul>
+                            {isCancelled ? (
+                              <div
+                                data-testid="customer-cancellation-message"
+                                className="mt-2 rounded-xl bg-destructive/10 border border-destructive/25 px-3 py-2 text-[12px] text-cocoa"
+                              >
+                                <div className="font-bold text-destructive">Your order has been cancelled by the chef.</div>
+                                {g.cancellation_reason && (
+                                  <div className="mt-1">They left a message: <span className="italic">"{g.cancellation_reason}"</span></div>
+                                )}
+                              </div>
+                            ) : (
+                              <StatusTimeline status={status} />
+                            )}
+                            <div className="flex gap-2 mt-3">
+                              {isLive && (
+                                <button
+                                  onClick={() => setTracking({ order: o, group: g })}
+                                  className={`${orderActionClass.primary} flex-1`}
+                                >
+                                  <Navigation className="w-4 h-4" /> Live track
+                                </button>
+                              )}
+                              {status === "On the way" && (
+                                <button
+                                  onClick={() => markGroupReceived(g.id, reload)}
+                                  data-testid={`customer-received-${g.id}`}
+                                  className={`${orderActionClass.success} flex-1`}
+                                >
+                                  I have received ✓
+                                </button>
+                              )}
+                              {canReview && (
+                                <button
+                                  onClick={() => setReviewing({ order: o, group: g })}
+                                  className={`${orderActionClass.accent} flex-1`}
+                                >
+                                  <Star className="w-4 h-4 fill-cocoa" /> Rate
+                                </button>
+                              )}
+                            </div>
+                          </OrderPanel>
+                        );
                       })}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setDeleting(o)}
-                      className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-destructive hover:underline"
-                      aria-label="Delete order"
-                    >
-                      <Trash2 className="w-3 h-3" /> Delete
-                    </button>
-                  </div>
-                </div>
-                {expandedBill.has(o.id) && (
-                  <div
-                    className="mt-3 rounded-xl bg-background border border-border p-3 text-xs space-y-1"
-                    data-testid={`bill-breakdown-${o.id}`}
-                  >
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Food subtotal</span>
-                      <span data-testid={`bill-food-${o.id}`}>৳{o.total}</span>
-                    </div>
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Platform fee</span>
-                      <span data-testid={`bill-platform-${o.id}`}>৳{o.platform_fee ?? 0}</span>
-                    </div>
-                    {o.discount > 0 && (
-                      <div className="flex justify-between text-leaf">
-                        <span>Discount</span>
-                        <span>−৳{o.discount}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between font-display font-black text-cocoa pt-1.5 border-t border-border">
-                      <span>You paid us</span>
-                      <span data-testid={`bill-total-${o.id}`}>
-                        ৳{o.total + (o.platform_fee ?? 0) - (o.discount || 0)}
-                      </span>
-                    </div>
-                    <div className="text-[10px] text-muted-foreground pt-1">
-                      Delivery is arranged directly with the chef and not included here.
-                    </div>
-                  </div>
-                )}
+                  </OrderCard>
+                );
+              })}
+            </div>
+          </section>
+        )}
+      </div>
 
-
-                <div className="mt-3 space-y-3">
-                  {o.order_groups.map((g) => {
-                    const status = normalizeOrderStatus(g.status);
-                    const canReview = status === "Delivered" && !reviewedGroups.has(g.id);
-                    const isLive = status !== "Delivered" && status !== "Cancelled";
-                    const isCancelled = status === "Cancelled";
-                    const statusMeta = getStatusMeta(status);
-                    return (
-                      <div key={g.id} className="rounded-xl bg-background border border-border p-3" data-testid={`customer-group-${g.id}`}>
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="font-semibold text-cocoa text-sm">{g.chef.name}</div>
-                          <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${statusMeta.tone}`}
-                          >
-                            {status}
-                          </span>
-                        </div>
-                        <ul className="text-xs text-muted-foreground mt-1 space-y-0.5">
-                          {g.order_items.map((i) => (
-                            <li key={i.id}>
-                              {i.qty}× {i.dish_name}
-                            </li>
-                          ))}
-                        </ul>
-                        {isCancelled ? (
-                          <div
-                            data-testid="customer-cancellation-message"
-                            className="mt-2 rounded-lg bg-destructive/10 border border-destructive/30 px-3 py-2 text-[12px] text-cocoa"
-                          >
-                            <div className="font-bold text-destructive">Your order has been cancelled by the chef.</div>
-                            {g.cancellation_reason && (
-                              <div className="mt-1">They left a message: <span className="italic">"{g.cancellation_reason}"</span></div>
-                            )}
-                          </div>
-                        ) : (
-                          <StatusTimeline status={status} />
-                        )}
-                        <div className="flex gap-2 mt-3">
-                          {isLive && (
-                            <Button
-                              onClick={() => setTracking({ order: o, group: g })}
-                              className="flex-1 h-10 rounded-full bg-cocoa text-cream hover:bg-leaf font-bold text-sm"
-                            >
-                              <Navigation className="w-4 h-4 mr-1.5" /> Live track
-                            </Button>
-                          )}
-                          {status === "On the way" && (
-                            <Button
-                              onClick={() => markGroupReceived(g.id, reload)}
-                              data-testid={`customer-received-${g.id}`}
-                              className="flex-1 h-10 rounded-full bg-leaf hover:bg-cocoa text-cream font-bold text-sm"
-                            >
-                              I have received ✓
-                            </Button>
-                          )}
-                          {canReview && (
-                            <Button
-                              onClick={() => setReviewing({ order: o, group: g })}
-                              className="flex-1 h-10 rounded-full bg-gradient-to-r from-mango to-turmeric text-cocoa font-bold text-sm"
-                            >
-                              <Star className="w-4 h-4 mr-1.5 fill-cocoa" /> Rate
-                            </Button>
-                          )}
-                        </div>
-
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
 
       {tracking && (
         <LiveTrackingSheet
