@@ -1105,6 +1105,58 @@ export type Database = {
           },
         ]
       }
+      discover_reviews: {
+        Row: {
+          chef_id: string
+          comment: string | null
+          created_at: string
+          customer_id: string
+          id: string
+          order_id: string
+          rating: number
+        }
+        Insert: {
+          chef_id: string
+          comment?: string | null
+          created_at?: string
+          customer_id: string
+          id?: string
+          order_id: string
+          rating: number
+        }
+        Update: {
+          chef_id?: string
+          comment?: string | null
+          created_at?: string
+          customer_id?: string
+          id?: string
+          order_id?: string
+          rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discover_reviews_chef_id_fkey"
+            columns: ["chef_id"]
+            isOneToOne: false
+            referencedRelation: "chefs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discover_reviews_chef_id_fkey"
+            columns: ["chef_id"]
+            isOneToOne: false
+            referencedRelation: "chefs_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discover_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "discover_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dish_messages: {
         Row: {
           body: string
