@@ -30,11 +30,25 @@ export function ExitConfirmDialog() {
     return true;
   };
 
-  // Intercept browser back button only on the home page
+  // Intercept browser back button only on the home page.
+  //
+  // IMPORTANT: pushing a raw history entry while the router still has a
+  // navigation in flight makes TanStack Router see an "external" history
+  // change and roll back to its previous location — which silently cancelled
+  // taps on the Home tab. So the sentinel is only pushed once the router has
+  // settled on "/" (and it keeps the exact same URL).
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!shouldGuardExit()) return;
-    window.history.pushState({ __exitGuard: true }, "");
+
+    let disposed = false;
+    const pushSentinel = () => {
+      if (disposed || !shouldGuardExit()) return;
+      if (window.history.state?.__exitGuard) return;
+      window.history.pushState({ __exitGuard: true }, "", window.location.href);
+    };
+    // Wait a couple of frames so the router has committed this navigation.
+    const raf = requestAnimationFrame(() => requestAnimationFrame(pushSentinel));
 
     const onPop = () => {
       if (!shouldGuardExit()) return;
@@ -42,11 +56,15 @@ export function ExitConfirmDialog() {
         skipNext.current = false;
         return;
       }
-      window.history.pushState({ __exitGuard: true }, "");
+      window.history.pushState({ __exitGuard: true }, "", window.location.href);
       setOpen(true);
     };
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("popstate", onPop);
+    };
   }, [isHome]);
 
 
