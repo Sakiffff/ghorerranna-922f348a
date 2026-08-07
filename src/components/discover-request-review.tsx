@@ -168,53 +168,62 @@ export function DiscoverRequestsTable({ chefId }: { chefId?: string }) {
         const chef = chefs[head.chef_id];
         const total = g.items.reduce((s, i) => s + (i.food_total ?? 0) + (i.delivery_charge ?? 0), 0);
         return (
-          <button
+          <div
             key={g.key}
-            type="button"
-            onClick={() => setOpenKey(g.key)}
-            data-testid={`admin-discover-group-${g.key}`}
-            className="w-full text-left rounded-2xl border border-border bg-card hover:border-primary/50 transition p-3 flex items-center gap-3"
+            className="relative rounded-2xl border border-border bg-card hover:border-primary/50 transition"
           >
-            <div className="flex -space-x-3 shrink-0">
-              {g.items.slice(0, 3).map((it) => (
-                <img
-                  key={it.id}
-                  src={it.photo_url || FALLBACK_DISH_IMG}
-                  alt={it.dish_name}
-                  className="w-14 h-14 rounded-xl object-cover border-2 border-card"
-                  loading="lazy"
-                />
-              ))}
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                DSC-{head.id.slice(0, 6).toUpperCase()} ·{" "}
-                {new Date(head.created_at).toLocaleString([], {
-                  day: "numeric",
-                  month: "short",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
+            <button
+              type="button"
+              onClick={() => setOpenKey(g.key)}
+              data-testid={`admin-discover-group-${g.key}`}
+              className="w-full text-left p-3 pr-11 flex items-center gap-3"
+            >
+              <div className="flex -space-x-3 shrink-0">
+                {g.items.slice(0, 3).map((it) => (
+                  <img
+                    key={it.id}
+                    src={it.photo_url || FALLBACK_DISH_IMG}
+                    alt={it.dish_name}
+                    className="w-14 h-14 rounded-xl object-cover border-2 border-card"
+                    loading="lazy"
+                  />
+                ))}
               </div>
-              <div className="font-semibold truncate">
-                {head.dish_name}
-                {g.items.length > 1 ? ` +${g.items.length - 1} more` : ` × ${head.qty}`}
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                  DSC-{head.id.slice(0, 6).toUpperCase()} ·{" "}
+                  {new Date(head.created_at).toLocaleString([], {
+                    day: "numeric",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </div>
+                <div className="font-semibold truncate">
+                  {head.dish_name}
+                  {g.items.length > 1 ? ` +${g.items.length - 1} more` : ` × ${head.qty}`}
+                </div>
+                <div className="text-xs text-muted-foreground truncate">
+                  {chef?.name ?? "Discover kitchen"} · {head.customer_name}
+                </div>
               </div>
-              <div className="text-xs text-muted-foreground truncate">
-                {chef?.name ?? "Discover kitchen"} · {head.customer_name}
+              <div className="shrink-0 text-right space-y-1">
+                <span
+                  className={`inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${STATUS_TONE[head.status]}`}
+                  data-testid={`group-status-${g.key}`}
+                >
+                  {head.status}
+                </span>
+                <div className="text-xs font-bold text-cocoa">{total > 0 ? `৳${total}` : "No bill yet"}</div>
               </div>
-            </div>
-            <div className="shrink-0 text-right space-y-1">
-              <span
-                className={`inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${STATUS_TONE[head.status]}`}
-                data-testid={`group-status-${g.key}`}
-              >
-                {head.status}
-              </span>
-              <div className="text-xs font-bold text-cocoa">{total > 0 ? `৳${total}` : "No bill yet"}</div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
-          </button>
+              <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+            </button>
+            <DeleteRequestButton
+              group={g}
+              onDeleted={load}
+              className="absolute top-1.5 right-1.5"
+            />
+          </div>
         );
       })}
 
@@ -227,6 +236,91 @@ export function DiscoverRequestsTable({ chefId }: { chefId?: string }) {
     </div>
   );
 }
+
+/** Hard-delete a Discover request (and its reviews/notifications) with a confirm step. */
+function DeleteRequestButton({
+  group,
+  onDeleted,
+  onDone,
+  className,
+  label,
+}: {
+  group: Group;
+  onDeleted: () => void;
+  onDone?: () => void;
+  className?: string;
+  label?: string;
+}) {
+  const del = useServerFn(adminDeleteDiscoverRequestFn);
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+
+  const run = async () => {
+    setBusy(true);
+    try {
+      const head = group.items[0];
+      await del({
+        data: head.request_group_id
+          ? { groupId: head.request_group_id }
+          : { orderId: head.id },
+      });
+      toast.success("Request deleted");
+      setConfirm(false);
+      onDeleted();
+      onDone?.();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not delete");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <Button
+        size="sm"
+        variant="ghost"
+        disabled={busy}
+        onClick={(e) => {
+          e.stopPropagation();
+          setConfirm(true);
+        }}
+        data-testid={`delete-discover-${group.key}`}
+        className={`text-destructive hover:bg-destructive/10 ${label ? "" : "h-8 w-8 p-0"} ${className ?? ""}`}
+      >
+        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+        {label ? <span className="ml-1.5">{label}</span> : null}
+      </Button>
+
+      <Dialog open={confirm} onOpenChange={(o) => !o && setConfirm(false)}>
+        <DialogContent className="rounded-3xl max-w-[92vw] sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Delete this request?</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            Everything goes: the order rows, any rating or comment the customer left, and its
+            notifications. It will look like it was never placed. This can’t be undone.
+          </p>
+          <div className="flex gap-2 pt-1">
+            <Button variant="outline" className="flex-1" onClick={() => setConfirm(false)}>
+              Keep it
+            </Button>
+            <Button
+              variant="destructive"
+              className="flex-1"
+              disabled={busy}
+              onClick={run}
+              data-testid="confirm-delete-discover"
+            >
+              {busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />} Delete
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
 
 function RequestDetailDialog({
   group,
