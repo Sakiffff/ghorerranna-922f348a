@@ -107,6 +107,8 @@ import { CateringItemDialog, MealPlanDialog, type ChefDish } from "@/components/
 import { getOptimizedImageSrcSet, getOptimizedImageUrl } from "@/lib/image";
 import { MealCollections } from "@/components/meal-collections";
 import { collectionOf, type MealCollection } from "@/lib/meal-collection";
+import { resolveAreaQuery, chefDistanceFrom } from "@/lib/area-search";
+
 import { categorizePendingDishes } from "@/lib/categorize.functions";
 import { useCart } from "@/lib/cart";
 import { supabase } from "@/integrations/supabase/client";
