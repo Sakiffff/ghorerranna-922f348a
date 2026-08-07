@@ -288,6 +288,8 @@ function ChefTableStep({
   onCreateAll: () => void;
 }) {
   const [bulkText, setBulkText] = useState("");
+  const [bulkCount, setBulkCount] = useState("10");
+
 
   return (
     <Card className="p-4 space-y-4">
