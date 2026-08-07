@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bell, ChevronRight, Clock, Facebook, Loader2, MapPin, Phone, Wallet } from "lucide-react";
+import { Bell, ChevronRight, Clock, Facebook, Loader2, MapPin, Phone, Trash2, Wallet } from "lucide-react";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +13,8 @@ import { FALLBACK_DISH_IMG } from "@/components/chef-profile";
 import { supabase } from "@/integrations/supabase/client";
 import { DISCOVER_STATUSES, type DiscoverOrderRow, type DiscoverStatus } from "@/lib/discover";
 import { notifyCustomerDiscoverUpdate } from "@/lib/discover.functions";
+import { adminDeleteDiscoverRequestFn } from "@/lib/admin-delete-discover.functions";
+
 
 export type DiscoverChefContact = {
   id: string;
