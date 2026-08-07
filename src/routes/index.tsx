@@ -559,7 +559,7 @@ function Index() {
   // mascot + loading animation instead of a half-rendered screen. Cached
   // session + catalog usually make this instant, and a short grace period
   // keeps very quick loads from flashing the splash at all.
-  const booting = authLoading || (catalogLoading && dishes.length === 0);
+  const booting = !hydrated || authLoading || (catalogLoading && dishes.length === 0);
   const showSplash = useDelayedTrue(booting, 220);
   if (booting) {
     return showSplash ? <AppSplash /> : <div className="min-h-screen bg-background" />;
