@@ -386,10 +386,39 @@ function ChefTableStep({
         </table>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button variant="outline" onClick={() => setRows((rs) => [...rs, newRow()])} data-testid="bulk-add-row">
           <Plus className="w-4 h-4 mr-2" /> Add row
         </Button>
+        <div className="flex items-center gap-1">
+          <Input
+            className="h-9 w-20"
+            type="number"
+            min={1}
+            max={500}
+            value={bulkCount}
+            onChange={(e) => setBulkCount(e.target.value)}
+            placeholder="50"
+            data-testid="bulk-add-count"
+          />
+          <Button
+            variant="outline"
+            onClick={() => {
+              const n = Math.floor(Number(bulkCount));
+              if (!Number.isFinite(n) || n < 1) {
+                toast.error("Enter how many rows to add");
+                return;
+              }
+              const count = Math.min(n, 500);
+              setRows((rs) => [...rs, ...Array.from({ length: count }, () => newRow())]);
+              toast.success(`${count} row${count > 1 ? "s" : ""} added`);
+            }}
+            data-testid="bulk-add-many"
+          >
+            <Plus className="w-4 h-4 mr-2" /> Add rows
+          </Button>
+        </div>
+
         <Button onClick={onCreateAll} disabled={creating} data-testid="bulk-create-all">
           {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Rocket className="w-4 h-4 mr-2" />}
           Create all
