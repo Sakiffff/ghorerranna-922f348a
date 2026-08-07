@@ -492,87 +492,62 @@ function DeliveredOrderCard({
   const dt = new Date(order.created_at);
   const dateLabel = dt.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
   const timeLabel = dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-  const stop = (e: React.SyntheticEvent) => e.stopPropagation();
+  const stop = (e: React.MouseEvent) => e.stopPropagation();
 
   return (
-    <button
-      type="button"
+    <OrderCard
+      tone="good"
+      code={`ORD-${order.id.slice(0, 6).toUpperCase()}`}
+      title={primary?.chef.name ?? "Kitchen"}
+      subtitle={
+        <span className="inline-flex items-center gap-1">
+          <Calendar className="w-3 h-3" /> {dateLabel} · {timeLabel}
+        </span>
+      }
+      status={<OrderStatusPill tone="good">Delivered</OrderStatusPill>}
+      aside={<OrderMeta>৳{order.total + (order.platform_fee ?? 0) - (order.discount || 0)}</OrderMeta>}
       onClick={() => onView(primary)}
-      className="w-full text-left rounded-2xl border border-turmeric/40 bg-gradient-to-br from-turmeric/15 via-mango/10 to-cream p-4 active:scale-[0.99] transition-transform"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-turmeric text-cocoa">
-            <span className="w-1.5 h-1.5 rounded-full bg-cocoa" /> Delivered
-          </span>
-          <div className="mt-2 font-display font-bold text-cocoa truncate flex items-center gap-1.5">
-            <ChefHat className="w-4 h-4 shrink-0" /> {primary?.chef.name ?? "Kitchen"}
-          </div>
-          <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
-            <Calendar className="w-3 h-3" /> {dateLabel} · {timeLabel}
-          </div>
-        </div>
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={(e) => {
-            e.stopPropagation();
-            onReorder();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.stopPropagation();
-              onReorder();
-            }
-          }}
-          className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-cocoa text-cream text-xs font-bold hover:bg-leaf transition-colors cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" /> Re-order
-        </div>
-      </div>
-      <div className="mt-3 flex gap-2" onClick={stop}>
-        {canReview && (
-          <div
-            role="button"
-            tabIndex={0}
+      footer={
+        <>
+          <button
+            type="button"
             onClick={(e) => {
-              e.stopPropagation();
-              onRate();
+              stop(e);
+              onReorder();
             }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.stopPropagation();
-                onRate();
-              }
-            }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-full bg-gradient-to-r from-mango to-turmeric text-cocoa text-xs font-bold cursor-pointer"
+            className={orderActionClass.primary}
           >
-            <Star className="w-3.5 h-3.5 fill-cocoa" /> Rate the chef
-          </div>
-        )}
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.stopPropagation();
+            <RotateCcw className="w-3.5 h-3.5" /> Re-order
+          </button>
+          {canReview && (
+            <button
+              type="button"
+              onClick={(e) => {
+                stop(e);
+                onRate();
+              }}
+              className={orderActionClass.accent}
+            >
+              <Star className="w-3.5 h-3.5 fill-cocoa" /> Rate the chef
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={(e) => {
+              stop(e);
               onDelete();
-            }
-          }}
-          className="shrink-0 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-full bg-background border border-border text-destructive text-xs font-bold hover:bg-destructive/10 cursor-pointer"
-          aria-label="Delete order"
-        >
-          <Trash2 className="w-3.5 h-3.5" /> Delete
-        </div>
-      </div>
-    </button>
+            }}
+            className={orderActionClass.danger}
+            aria-label="Delete order"
+          >
+            <Trash2 className="w-3.5 h-3.5" /> Delete
+          </button>
+        </>
+      }
+    />
   );
 }
+
 
 function DeliveredDetailsSheet({
   order,
