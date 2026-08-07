@@ -20,22 +20,26 @@ const titleCase = (s: string) =>
  * Decide whether a search string is really a location query.
  * Returns the display label + centroid coords, or null for normal searches.
  */
-export function resolveAreaQuery(query: string, dishes: DishLike[]): AreaMatch | null {
+export function resolveAreaQuery(
+  query: string,
+  dishes: DishLike[],
+  geocoded?: [number, number] | null,
+): AreaMatch | null {
   const q = query.trim().toLowerCase();
   if (q.length < 3) return null;
+
+  // Known Dhaka neighbourhood? (checked first so "khilgaon" always means a place)
+  const knownName = Object.keys(ZONE_COORDS).find((name) => {
+    const key = name.toLowerCase();
+    return key === q || key.startsWith(q) || q.startsWith(key);
+  });
+  if (knownName) return { label: knownName, coords: ZONE_COORDS[knownName] };
 
   // If it looks like a dish or cuisine the user typed, keep the normal search.
   const looksLikeFood = dishes.some(
     (d) => (d.name ?? "").toLowerCase().includes(q) || (d.cuisine ?? "").toLowerCase().includes(q),
   );
   if (looksLikeFood) return null;
-
-  // Known Dhaka neighbourhood?
-  const knownName = Object.keys(ZONE_COORDS).find((name) => {
-    const key = name.toLowerCase();
-    return key === q || key.startsWith(q) || q.startsWith(key);
-  });
-  if (knownName) return { label: knownName, coords: ZONE_COORDS[knownName] };
 
   // Or an area/address a listed kitchen actually sits in?
   const chef = dishes.find(
@@ -46,13 +50,16 @@ export function resolveAreaQuery(query: string, dishes: DishLike[]): AreaMatch |
     const lng = Number(chef.lng);
     const coords: [number, number] | null =
       Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 ? [lat, lng] : coordsForArea(chef.area);
-    return { label: titleCase(chef.area || query), coords };
+    return { label: titleCase(chef.area || query), coords: coords ?? geocoded ?? null };
   }
 
   const guessed = coordsForArea(q);
   if (guessed) return { label: titleCase(query), coords: guessed };
+  // Anything else the geocoder managed to resolve (Puran Dhaka, Banasree block C…)
+  if (geocoded) return { label: titleCase(query), coords: geocoded };
   return null;
 }
+
 
 const km = (a: [number, number], b: [number, number]) => {
   const R = 6371;
