@@ -533,10 +533,15 @@ function Index() {
   const headerStuck = headerCompact || headerExiting;
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
   // While the app is still booting (auth or first catalog load) show only the
-  // mascot + loading animation instead of a half-rendered screen.
-  if (authLoading || (catalogLoading && dishes.length === 0)) {
-    return <AppSplash />;
+  // mascot + loading animation instead of a half-rendered screen. Cached
+  // session + catalog usually make this instant, and a short grace period
+  // keeps very quick loads from flashing the splash at all.
+  const booting = authLoading || (catalogLoading && dishes.length === 0);
+  const showSplash = useDelayedTrue(booting, 220);
+  if (booting) {
+    return showSplash ? <AppSplash /> : <div className="min-h-screen bg-background" />;
   }
+
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
   }
