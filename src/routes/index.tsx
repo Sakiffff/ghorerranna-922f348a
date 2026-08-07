@@ -217,6 +217,8 @@ const CUISINE_PHOTOS: Record<string, string> = {
 };
 import logoUrl from "@/assets/logo.png";
 import { WelcomeLanding } from "@/components/welcome-landing";
+import { AppSplash } from "@/components/app-splash";
+
 import { KitchenLocationPicker } from "@/components/kitchen-location-picker";
 
 export const Route = createFileRoute("/")({
