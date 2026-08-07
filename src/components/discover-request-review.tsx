@@ -593,6 +593,17 @@ function RequestDetailDialog({
                 </Button>
               ))}
             </div>
+
+            <div className="pt-1 border-t border-border">
+              <DeleteRequestButton
+                group={group}
+                onDeleted={onSaved}
+                onDone={onClose}
+                label="Delete request permanently"
+                className="w-full justify-center h-9"
+              />
+            </div>
+
           </div>
         )}
       </DialogContent>
