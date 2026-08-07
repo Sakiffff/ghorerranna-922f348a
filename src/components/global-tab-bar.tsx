@@ -104,8 +104,13 @@ export function GlobalTabBar() {
     return true;
   };
 
+  // Always read the live pathname at tap time — the closure's `loc` can lag a
+  // frame behind during tab transitions, which made the first tap a no-op.
+  const currentPath = () =>
+    typeof window !== "undefined" ? window.location.pathname : loc.pathname;
+
   const go = (to: string) => {
-    if (loc.pathname === to) return;
+    if (currentPath() === to) return;
     // Jump to top instantly before the route swaps so scroll restoration
     // can't animate/lurch the outgoing page while the new tab mounts.
     window.scrollTo({ top: 0, behavior: "auto" });
