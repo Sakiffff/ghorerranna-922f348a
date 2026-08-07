@@ -100,6 +100,27 @@ async function restoreSessionIfMissing(): Promise<Session | null> {
   } catch { return null; }
 }
 
+/**
+ * Synchronous read of the persisted Supabase session. Lets the app paint the
+ * signed-in UI on the very first frame instead of showing the loading splash
+ * while getSession() resolves. Validated a moment later by getSession().
+ */
+let cachedSeed: Session | null | undefined;
+function seedSession(): Session | null {
+  if (cachedSeed !== undefined) return cachedSeed;
+  cachedSeed = null;
+  if (typeof window !== "undefined") {
+    try {
+      const raw = localStorage.getItem(SB_STORAGE_KEY) ?? cookieGet();
+      if (raw) {
+        const parsed = JSON.parse(raw) as Session | null;
+        if (parsed?.access_token && parsed?.user) cachedSeed = parsed;
+      }
+    } catch { /* ignore */ }
+  }
+  return cachedSeed;
+}
+
 
 type AuthCtx = {
   session: Session | null;
@@ -111,13 +132,14 @@ type AuthCtx = {
 const Ctx = createContext<AuthCtx>({ session: null, user: null, loading: true, signOut: async () => {} });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [session, setSession] = useState<Session | null>(() => seedSession());
+  const [loading, setLoading] = useState(() => seedSession() === null);
   // Tracks whether the user explicitly signed out. Used to ignore transient
   // null sessions emitted during token refresh hiccups so users don't get
   // bounced to /auth in the middle of a form submission.
   const explicitlySignedOutRef = useRef(false);
-  const lastUserIdRef = useRef<string | null>(null);
+  const lastUserIdRef = useRef<string | null>(seedSession()?.user?.id ?? null);
+
 
   useEffect(() => {
     let mounted = true;
