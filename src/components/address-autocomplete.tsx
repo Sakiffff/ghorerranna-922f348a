@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, MapPin, Search } from "lucide-react";
+import { searchPlaces, type PlaceHit } from "@/lib/geo-lookup";
 
 export type PlacePick = { area: string; address: string; lat: number; lng: number };
 
-type NominatimHit = {
-  display_name: string;
-  lat: string;
-  lon: string;
-  address?: Record<string, string>;
-};
+type NominatimHit = PlaceHit;
+
 
 function areaOf(hit: NominatimHit): string {
   const a = hit.address ?? {};
@@ -58,19 +55,16 @@ export function AddressAutocomplete({
     timer.current = setTimeout(async () => {
       setBusy(true);
       try {
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&countrycodes=bd&q=${encodeURIComponent(q)}`,
-          { headers: { Accept: "application/json" } },
-        );
-        const data = (await res.json()) as NominatimHit[];
-        setHits(Array.isArray(data) ? data : []);
-        setOpen(true);
+        const found = await searchPlaces(q, 6);
+        setHits(found);
+        setOpen(found.length > 0);
       } catch {
         setHits([]);
       } finally {
         setBusy(false);
       }
     }, 350);
+
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
