@@ -254,7 +254,9 @@ export function useCatalog() {
           .filter((d): d is DishWithChef => d !== null);
         setDishes(withOffers);
         catalogSnapshot = { dishes: withOffers, chefs: catalogSnapshot?.chefs ?? chefList };
+        writeCatalogCache(catalogSnapshot);
       }
+
 
     } catch (error) {
       console.error("[catalog] failed to load", error);
