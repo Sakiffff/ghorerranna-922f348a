@@ -29,6 +29,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { deleteMyOrderFn } from "@/lib/orders-delete.functions";
 import { customerMarkReceivedFn } from "@/lib/orders-receive.functions";
 import {
+  OrderCard,
+  OrderMeta,
+  OrderPanel,
+  OrderSectionHeading,
+  OrderStatusPill,
+  orderActionClass,
+  type OrderTone,
+} from "@/components/order-card";
+
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
