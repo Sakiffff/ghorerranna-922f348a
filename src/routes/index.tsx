@@ -987,12 +987,19 @@ function Nav({
       seenDish.add(k);
       return true;
     });
+    // Known neighbourhood with no listed kitchen yet — still offer it, the grid
+    // falls back to the nearest kitchens for that area.
+    if (areasMap.size === 0) {
+      const m = resolveAreaQuery(search, searchPool);
+      if (m) areasMap.set(m.label.toLowerCase(), { kind: "area", label: m.label, sub: "nearest kitchens" });
+    }
     return [
       ...uniqDishes.slice(0, 5),
       ...Array.from(chefsMap.values()).slice(0, 3),
       ...Array.from(areasMap.values()).slice(0, 3),
     ];
   }, [search, searchPool]);
+
 
   const pickSuggestion = (s: Suggestion) => {
     if (s.kind === "dish" && s.dish) {
