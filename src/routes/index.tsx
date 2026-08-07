@@ -530,9 +530,15 @@ function Index() {
   // pinned until its exit animation finishes so it never doubles the hero bar.
   const headerStuck = headerCompact || headerExiting;
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
+  // While the app is still booting (auth or first catalog load) show only the
+  // mascot + loading animation instead of a half-rendered screen.
+  if (authLoading || (catalogLoading && dishes.length === 0)) {
+    return <AppSplash />;
+  }
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
   }
+
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
