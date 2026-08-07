@@ -246,6 +246,21 @@ export type MealType = (typeof MEAL_TYPES)[number];
 // real listed home kitchens. While the catalog is loading, the grid shows a
 // bouncing-dots "Loading items" indicator instead of placeholder demos.
 
+/** True only once `value` has stayed true for `delay` ms (avoids splash flashes). */
+function useDelayedTrue(value: boolean, delay: number) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!value) {
+      setOn(false);
+      return;
+    }
+    const id = window.setTimeout(() => setOn(true), delay);
+    return () => window.clearTimeout(id);
+  }, [value, delay]);
+  return on;
+}
+
+
 function Index() {
   const { user, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
