@@ -2422,6 +2422,8 @@ function ChefsGrid({
   allChefs,
   loading,
   search,
+  areaLabel,
+
   setSearch,
   filter,
   setFilter,
