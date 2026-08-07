@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, MapPin, Search } from "lucide-react";
+import { searchPlaces, type PlaceHit } from "@/lib/geo-lookup";
 
 export type PlacePick = { area: string; address: string; lat: number; lng: number };
 
-type NominatimHit = {
-  display_name: string;
-  lat: string;
-  lon: string;
-  address?: Record<string, string>;
-};
+type NominatimHit = PlaceHit;
+
 
 function areaOf(hit: NominatimHit): string {
   const a = hit.address ?? {};
