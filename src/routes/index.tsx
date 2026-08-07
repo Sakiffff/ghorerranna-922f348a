@@ -546,12 +546,20 @@ function Index() {
   // The compact bar swipes down on entry and swipes back up on exit, staying
   // pinned until its exit animation finishes so it never doubles the hero bar.
   const headerStuck = headerCompact || headerExiting;
-  const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
+  // Read sessionStorage after hydration only — reading it during render made
+  // the SSR HTML (no storage) disagree with the client and threw a hydration
+  // mismatch that re-rendered the whole tree.
+  const [isGuest, setIsGuest] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    try { setIsGuest(sessionStorage.getItem("gr_guest") === "1"); } catch { /* ignore */ }
+    setHydrated(true);
+  }, []);
   // While the app is still booting (auth or first catalog load) show only the
   // mascot + loading animation instead of a half-rendered screen. Cached
   // session + catalog usually make this instant, and a short grace period
   // keeps very quick loads from flashing the splash at all.
-  const booting = authLoading || (catalogLoading && dishes.length === 0);
+  const booting = !hydrated || authLoading || (catalogLoading && dishes.length === 0);
   const showSplash = useDelayedTrue(booting, 220);
   if (booting) {
     return showSplash ? <AppSplash /> : <div className="min-h-screen bg-background" />;
