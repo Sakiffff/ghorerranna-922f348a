@@ -2538,10 +2538,17 @@ function ChefsGrid({
 
           {search && (
             <div className="mt-2 text-sm text-muted-foreground animate-fade-in">
-              Showing results for <span className="font-semibold text-cocoa">"{search}"</span>
-              <button onClick={() => setSearch("")} className="ml-2 underline hover:text-leaf">clear</button>
+              {areaLabel ? (
+                <span data-testid="area-search-note" className="text-[11px]">
+                  All items near <span className="font-semibold text-cocoa">{areaLabel}</span> are being shown — nearest kitchens first
+                </span>
+              ) : (
+                <>Showing results for <span className="font-semibold text-cocoa">"{search}"</span></>
+              )}
+              <button onClick={() => setSearch("")} className="ml-2 underline hover:text-leaf text-xs">clear</button>
             </div>
           )}
+
         </div>
 
 
