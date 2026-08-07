@@ -2,6 +2,8 @@ import { createRouter, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { routeTree } from "./routeTree.gen";
 import logo from "@/assets/logo.png";
+import { AppSplash } from "@/components/app-splash";
+
 
 export function isRecoverableStartupError(error: unknown) {
   const message = error instanceof Error ? error.message : String(error ?? "");
@@ -41,20 +43,9 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
   }, [error]);
 
   if (recovering) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <div className="text-center">
-          <img src={logo} alt="Ghorer Ranna" className="mx-auto h-20 w-20 rounded-2xl object-contain shadow-md" />
-          <div className="mt-6 flex justify-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-primary" />
-            <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-primary [animation-delay:120ms]" />
-            <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-primary [animation-delay:240ms]" />
-          </div>
-          <p className="mt-3 text-sm font-medium text-muted-foreground">Loading home…</p>
-        </div>
-      </div>
-    );
+    return <AppSplash />;
   }
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">

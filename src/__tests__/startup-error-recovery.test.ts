@@ -15,7 +15,7 @@ describe("first-load startup recovery", () => {
   it("does not show the dead-end try-again/go-home error page for recoverable startup errors", () => {
     const router = read("src/router.tsx");
     expect(router).toMatch(/isRecoverableStartupError\(error\)/);
-    expect(router).toMatch(/Loading home…/);
+    expect(router).toMatch(/<AppSplash \/>/);
     expect(router).toMatch(/window\.location\.replace\("\/"\)/);
   });
 
