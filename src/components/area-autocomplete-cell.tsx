@@ -53,21 +53,17 @@ export function AreaAutocompleteCell({
       return;
     }
     timer.current = setTimeout(async () => {
-      try {
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&countrycodes=bd&q=${encodeURIComponent(q)}`,
-          { headers: { Accept: "application/json" } },
-        );
-        const data = (await res.json()) as Hit[];
-        setHits(Array.isArray(data) ? data : []);
-        setOpen(true);
-      } catch {
-        setHits([]);
-      }
+      const found = await searchPlaces(q, 6);
+      setHits(found);
+      if (found.length > 0) setOpen(true);
       // Keep coordinates in sync even if no suggestion is picked.
-      const c = await geocodeArea(q);
-      if (c) onChange({ area: q, lat: c[0], lng: c[1] });
+      const first = found[0];
+      const c = first
+        ? ([Number(first.lat), Number(first.lon)] as [number, number])
+        : await geocodeArea(q);
+      if (c && Number.isFinite(c[0])) onChange({ area: q, lat: c[0], lng: c[1] });
     }, 400);
+
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
