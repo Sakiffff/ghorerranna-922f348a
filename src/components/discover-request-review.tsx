@@ -424,7 +424,6 @@ function RequestDetailDialog({
                     ৳{(Number(prices[it.id] || 0) || 0) * it.qty}
                   </div>
                 </div>
-                </div>
               ))}
 
               <div className="grid grid-cols-2 gap-3 pt-1">
