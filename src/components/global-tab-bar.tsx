@@ -131,7 +131,6 @@ export function GlobalTabBar() {
         }
         go("/");
         // Override TanStack scrollRestoration so Home always lands at the top.
-        // Two RAFs ensures we run after the router restores the previous scroll.
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             window.scrollTo({ top: 0, behavior: "auto" });
