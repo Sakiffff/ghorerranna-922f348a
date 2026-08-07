@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
-import { coordsForArea } from "@/lib/zones";
+import { lookupCoords, searchPlaces, type PlaceHit } from "@/lib/geo-lookup";
 
-type Hit = { display_name: string; lat: string; lon: string; address?: Record<string, string> };
+type Hit = PlaceHit;
 
 function shortArea(h: Hit): string {
   const a = h.address ?? {};
@@ -19,25 +19,11 @@ function shortArea(h: Hit): string {
   ).trim();
 }
 
-/** Look up coordinates for a free-typed area name (local zones first, then OSM). */
+/** Look up coordinates for a free-typed area name (local zones first, then OSM + Photon). */
 export async function geocodeArea(area: string): Promise<[number, number] | null> {
-  const local = coordsForArea(area);
-  if (local) return local;
-  const q = area.trim();
-  if (q.length < 3) return null;
-  try {
-    const res = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=bd&q=${encodeURIComponent(q)}`,
-      { headers: { Accept: "application/json" } },
-    );
-    const data = (await res.json()) as Hit[];
-    const first = Array.isArray(data) ? data[0] : undefined;
-    if (!first) return null;
-    return [Number(first.lat), Number(first.lon)];
-  } catch {
-    return null;
-  }
+  return lookupCoords(area);
 }
+
 
 /**
  * Compact area input for table rows: suggests real places while typing and
