@@ -327,7 +327,10 @@ function RequestDetailDialog({
 
   return (
     <Dialog open={!!group} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-lg rounded-3xl max-h-[88vh] overflow-y-auto" data-testid="discover-request-detail">
+      <DialogContent
+        className="w-[calc(100vw-1.5rem)] max-w-lg rounded-3xl max-h-[88vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6"
+        data-testid="discover-request-detail"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             Request {head ? `DSC-${head.id.slice(0, 6).toUpperCase()}` : ""}
