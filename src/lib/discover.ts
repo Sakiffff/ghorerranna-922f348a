@@ -132,6 +132,34 @@ export function discoverGrandTotal(o: Pick<DiscoverOrderRow, "food_total" | "del
   return o.food_total + (o.delivery_charge ?? 0);
 }
 
+/** Largest minute figure inside free-text ETA like "45-60 minutes" or "1 hour". */
+export function parseEtaMinutes(text: string | null | undefined): number | null {
+  if (!text) return null;
+  const nums = (text.match(/\d+(\.\d+)?/g) ?? []).map(Number).filter((n) => Number.isFinite(n) && n > 0);
+  if (nums.length === 0) return null;
+  const biggest = Math.max(...nums);
+  const isHours = /hour|hr|ঘন্টা/i.test(text);
+  return Math.round(isHours ? biggest * 60 : biggest);
+}
+
+/** Millisecond timestamp when the promised ETA runs out (null when unknown). */
+export function etaDeadline(
+  o: Pick<DiscoverOrderRow, "eta_text" | "confirmed_at" | "created_at">,
+): number | null {
+  const mins = parseEtaMinutes(o.eta_text);
+  if (mins == null) return null;
+  const from = new Date(o.confirmed_at ?? o.created_at).getTime();
+  if (!Number.isFinite(from)) return null;
+  return from + mins * 60_000;
+}
+
+export function formatCountdown(msLeft: number): string {
+  const total = Math.max(0, Math.round(msLeft / 1000));
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 export function isDiscoverPriced(o: Pick<DiscoverOrderRow, "status" | "food_total">): boolean {
   return o.status !== "Requested" && o.food_total != null;
 }

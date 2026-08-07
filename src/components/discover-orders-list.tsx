@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Clock, Compass, RotateCcw, Star } from "lucide-react";
+import { CheckCircle2, Clock, Compass, RotateCcw, Star } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import {
   discoverGrandTotal,
+  etaDeadline,
+  formatCountdown,
   isDiscoverPriced,
   useMyDiscoverOrders,
   type DiscoverOrderRow,
@@ -127,14 +129,13 @@ function DiscoverOrderCard({
             <span>Grand total</span>
             <span data-testid={`discover-total-${order.id}`}>৳{grand}</span>
           </div>
-          {order.eta_text && (
-            <div className="flex items-center gap-1.5 pt-1 text-cocoa">
-              <Clock className="w-3 h-3" /> {order.eta_text}
-            </div>
-          )}
           {order.admin_note && <div className="pt-1 text-muted-foreground">{order.admin_note}</div>}
         </div>
       ) : null}
+
+      {!isDone && order.status !== "Cancelled" && priced && (
+        <EtaTracker order={order} />
+      )}
 
       <div className="mt-3 flex items-center justify-between gap-2">
         <span className="text-[10px] text-muted-foreground">
@@ -158,5 +159,54 @@ function DiscoverOrderCard({
         )}
       </div>
     </article>
+  );
+}
+
+/** Live ETA countdown; once it runs out the customer can confirm delivery. */
+function EtaTracker({ order }: { order: DiscoverOrderRow }) {
+  const deadline = etaDeadline(order);
+  const [now, setNow] = useState(() => Date.now());
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (deadline == null) return;
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, [deadline]);
+
+  const left = deadline == null ? 0 : deadline - now;
+  const running = deadline != null && left > 0;
+
+  const markReceived = async () => {
+    setSaving(true);
+    const { error } = await supabase.rpc("discover_customer_mark_received" as never, { _id: order.id } as never);
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success("Thanks! Enjoy your meal 🍽️");
+  };
+
+  if (running) {
+    return (
+      <div
+        className="mt-3 rounded-xl border border-turmeric/50 bg-turmeric/10 px-3 py-2 flex items-center justify-between"
+        data-testid={`discover-eta-timer-${order.id}`}
+      >
+        <span className="text-xs text-cocoa flex items-center gap-1.5">
+          <Clock className="w-3.5 h-3.5" /> Arriving in
+        </span>
+        <span className="font-display font-black text-cocoa tabular-nums">{formatCountdown(left)}</span>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      onClick={markReceived}
+      disabled={saving}
+      data-testid={`discover-received-${order.id}`}
+      className="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-leaf text-cream text-xs font-bold px-3 py-2.5 disabled:opacity-60"
+    >
+      <CheckCircle2 className="w-4 h-4" /> I have received the food
+    </button>
   );
 }
