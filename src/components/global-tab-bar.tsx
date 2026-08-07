@@ -69,6 +69,16 @@ export function GlobalTabBar() {
   }, [user?.id, loc.pathname]);
 
 
+  // Every hook must run before the early return below, otherwise React sees a
+  // different hook count on routes where the bar is hidden and crashes with
+  // "Rendered more hooks than during the previous render".
+  useEffect(() => {
+    if (!pendingAuthPath || authLoading) return;
+    const target = pendingAuthPath;
+    setPendingAuthPath(null);
+    navigate({ to: user ? target : "/auth" });
+  }, [pendingAuthPath, authLoading, user, navigate]);
+
   // Hide on auth & admin & rider routes
   const hidden = ["/auth", "/admin", "/rider", "/chef", "/checkout"].some((p) => loc.pathname.startsWith(p));
   if (hidden) return null;
@@ -83,13 +93,6 @@ export function GlobalTabBar() {
     : isCart ? "cart"
     : path === "/" ? "home"
     : null;
-
-  useEffect(() => {
-    if (!pendingAuthPath || authLoading) return;
-    const target = pendingAuthPath;
-    setPendingAuthPath(null);
-    navigate({ to: user ? target : "/auth" });
-  }, [pendingAuthPath, authLoading, user, navigate]);
 
   const requireAuth = (target: string) => {
     if (authLoading) {
