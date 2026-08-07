@@ -26,10 +26,9 @@ import { FALLBACK_DISH_IMG } from "@/components/chef-profile";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminBulkOnboard } from "@/components/admin-bulk-onboard";
 import { getAvailability, availabilityLabel } from "@/lib/availability";
-import { DISCOVER_STATUSES, type DiscoverOrderRow, type DiscoverStatus } from "@/lib/discover";
-import { notifyCustomerDiscoverUpdate } from "@/lib/discover.functions";
 import { DiscoverChefForm, type DiscoverChefRow } from "@/components/discover-chef-form";
 import { DiscoverChefDishes } from "@/components/discover-chef-dishes";
+import { DiscoverRequestsTable, RequestsTabLabel } from "@/components/discover-request-review";
 
 type ClaimRow = {
   id: string;
@@ -124,7 +123,7 @@ function DiscoverList({ onAdd, onOpen }: { onAdd: () => void; onOpen: (chefId: s
     <Tabs defaultValue="kitchens">
       <TabsList>
         <TabsTrigger value="kitchens">Kitchens</TabsTrigger>
-        <TabsTrigger value="requests">Requests</TabsTrigger>
+        <TabsTrigger value="requests"><RequestsTabLabel /></TabsTrigger>
         <TabsTrigger value="bulk">Bulk add</TabsTrigger>
         <TabsTrigger value="claims">Claims</TabsTrigger>
         <TabsTrigger value="analytics">Analytics</TabsTrigger>
@@ -240,286 +239,6 @@ function DiscoverList({ onAdd, onOpen }: { onAdd: () => void; onOpen: (chefId: s
         <DiscoverAnalytics />
       </TabsContent>
     </Tabs>
-  );
-}
-
-export function DiscoverRequestsTable({ chefId }: { chefId?: string }) {
-  const [rows, setRows] = useState<DiscoverOrderRow[]>([]);
-  const [names, setNames] = useState<Record<string, string>>({});
-  const [loading, setLoading] = useState(true);
-  const [confirming, setConfirming] = useState<DiscoverOrderRow | null>(null);
-  const [preview, setPreview] = useState<DiscoverOrderRow | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    let query = supabase.from("discover_orders").select("*").order("created_at", { ascending: false });
-    if (chefId) query = query.eq("chef_id", chefId);
-    const { data } = await query;
-    const list = (data ?? []) as unknown as DiscoverOrderRow[];
-    setRows(list);
-    const ids = Array.from(new Set(list.map((r) => r.chef_id)));
-    if (ids.length > 0) {
-      const { data: chefRows } = await supabase.from("chefs").select("id, name").in("id", ids);
-      const m: Record<string, string> = {};
-      for (const c of ((chefRows ?? []) as Array<{ id: string; name: string }>)) m[c.id] = c.name;
-      setNames(m);
-    }
-    setLoading(false);
-  }, [chefId]);
-
-  useEffect(() => {
-    load();
-    const ch = supabase
-      .channel(`admin-discover-orders${chefId ?? ""}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "discover_orders" }, () => load())
-      .subscribe();
-    return () => {
-      supabase.removeChannel(ch);
-    };
-  }, [load, chefId]);
-
-  const setStatus = async (row: DiscoverOrderRow, status: DiscoverStatus) => {
-    const patch: { status: DiscoverStatus; delivered_at?: string; cancelled_at?: string } = { status };
-    if (status === "Delivered") patch.delivered_at = new Date().toISOString();
-    if (status === "Cancelled") patch.cancelled_at = new Date().toISOString();
-    const { error } = await supabase.from("discover_orders").update(patch).eq("id", row.id);
-    if (error) return toast.error(error.message);
-    notifyCustomerDiscoverUpdate({
-      data: {
-        requestId: row.id,
-        title: status === "Cancelled" ? "Request cancelled" : `Order ${status.toLowerCase()}`,
-        body:
-          status === "Out for Delivery"
-            ? "Your food is on the way!"
-            : status === "Delivered"
-              ? "Delivered — enjoy your meal!"
-              : `Your Discover order is now ${status}.`,
-      },
-    }).catch(() => {});
-    toast.success(`Marked ${status}`);
-    load();
-  };
-
-  if (loading) {
-    return (
-      <div className="py-10 grid place-items-center">
-        <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-  if (rows.length === 0) {
-    return <Card className="p-8 text-center text-sm text-muted-foreground">No Discover requests yet.</Card>;
-  }
-
-  // Group requests submitted together from the cart so admin sees the full basket.
-  const groups: Array<{ key: string; items: DiscoverOrderRow[] }> = [];
-  for (const r of rows) {
-    const key = r.request_group_id ?? `single-${r.id}`;
-    const g = groups.find((x) => x.key === key);
-    if (g) g.items.push(r);
-    else groups.push({ key, items: [r] });
-  }
-
-  return (
-    <div className="space-y-3">
-      {groups.map((g) => (
-        <div key={g.key} className="space-y-2" data-testid={`admin-discover-group-${g.key}`}>
-          {g.items.length > 1 && (
-            <Card className="p-3 border-primary/40">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
-                Cart request · {g.items.length} items · {g.items[0].customer_name} ·{" "}
-                <a className="underline" href={`tel:${g.items[0].phone}`}>{g.items[0].phone}</a>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {g.items.map((it) => (
-                  <button
-                    key={it.id}
-                    type="button"
-                    onClick={() => setPreview(it)}
-                    data-testid={`request-item-thumb-${it.id}`}
-                    className="w-24 text-left"
-                  >
-                    <img
-                      src={it.photo_url || FALLBACK_DISH_IMG}
-                      alt={it.dish_name}
-                      className="w-24 h-24 rounded-xl object-cover border border-border"
-                      loading="lazy"
-                    />
-                    <div className="text-[11px] font-semibold truncate mt-1">{it.dish_name}</div>
-                    <div className="text-[10px] text-muted-foreground">× {it.qty}</div>
-                  </button>
-                ))}
-              </div>
-            </Card>
-          )}
-          {g.items.map((r) => (
-        <Card key={r.id} className="p-4" data-testid={`admin-discover-request-${r.id}`}>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="min-w-0">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                DSC-{r.id.slice(0, 6).toUpperCase()} · {new Date(r.created_at).toLocaleString()}
-              </div>
-              <div className="font-semibold">
-                {r.dish_name} × {r.qty}
-              </div>
-              <div className="text-xs text-muted-foreground">
-                Kitchen: {names[r.chef_id] ?? r.chef_id.slice(0, 8)}
-              </div>
-              <div className="text-xs mt-1">
-                {r.customer_name} · <a className="underline" href={`tel:${r.phone}`}>{r.phone}</a>
-              </div>
-              <div className="text-xs text-muted-foreground">{r.address}</div>
-              {r.preferred_time && <div className="text-xs text-muted-foreground">Preferred: {r.preferred_time}</div>}
-              {r.notes && <div className="text-xs text-muted-foreground">Notes: {r.notes}</div>}
-              {r.food_total != null && (
-                <div className="text-xs mt-1 font-semibold">
-                  Food ৳{r.food_total} + delivery ৳{r.delivery_charge ?? 0} = ৳{r.food_total + (r.delivery_charge ?? 0)}
-                  {r.eta_text ? ` · ${r.eta_text}` : ""}
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col items-end gap-2">
-              <Badge variant={r.status === "Cancelled" ? "destructive" : "secondary"}>{r.status}</Badge>
-              <div className="flex flex-wrap gap-1.5 justify-end">
-                <Button size="sm" onClick={() => setConfirming(r)} data-testid={`confirm-discover-${r.id}`}>
-                  {r.status === "Requested" ? "Confirm order" : "Edit pricing"}
-                </Button>
-                <select
-                  className="h-8 rounded-lg border border-input bg-background px-2 text-xs"
-                  value={r.status}
-                  onChange={(e) => setStatus(r, e.target.value as DiscoverStatus)}
-                  aria-label="Change status"
-                  data-testid={`status-select-${r.id}`}
-                >
-                  {DISCOVER_STATUSES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-        </Card>
-          ))}
-
-        </div>
-      ))}
-      <ConfirmDiscoverDialog row={confirming} onClose={() => setConfirming(null)} onSaved={load} />
-      <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}>
-        <DialogContent className="max-w-sm rounded-3xl">
-          <DialogHeader>
-            <DialogTitle>{preview?.dish_name}</DialogTitle>
-          </DialogHeader>
-          {preview && (
-            <div className="space-y-2">
-              <img
-                src={preview.photo_url || FALLBACK_DISH_IMG}
-                alt={preview.dish_name}
-                className="w-full aspect-[4/3] object-cover rounded-2xl"
-              />
-              <div className="text-sm font-semibold">Qty × {preview.qty}</div>
-              <div className="text-xs text-muted-foreground">
-                Kitchen: {names[preview.chef_id] ?? preview.chef_id.slice(0, 8)}
-              </div>
-              {preview.unit_price != null && (
-                <div className="text-xs text-muted-foreground">Listed price: ৳{preview.unit_price}</div>
-              )}
-              {preview.notes && <div className="text-xs text-muted-foreground">Notes: {preview.notes}</div>}
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
-}
-
-function ConfirmDiscoverDialog({
-  row,
-  onClose,
-  onSaved,
-}: {
-  row: DiscoverOrderRow | null;
-  onClose: () => void;
-  onSaved: () => void;
-}) {
-  const [food, setFood] = useState("");
-  const [delivery, setDelivery] = useState("");
-  const [eta, setEta] = useState("");
-  const [note, setNote] = useState("");
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (!row) return;
-    setFood(row.food_total != null ? String(row.food_total) : String((row.unit_price ?? 0) * row.qty || ""));
-    setDelivery(row.delivery_charge != null ? String(row.delivery_charge) : "");
-    setEta(row.eta_text ?? "");
-    setNote(row.admin_note ?? "");
-  }, [row?.id]);
-
-  const save = async () => {
-    if (!row) return;
-    const foodTotal = Number(food);
-    const deliveryCharge = Number(delivery || 0);
-    if (!Number.isFinite(foodTotal) || foodTotal <= 0) {
-      toast.error("Enter a valid food total");
-      return;
-    }
-    setSaving(true);
-    const { error } = await supabase
-      .from("discover_orders")
-      .update({
-        food_total: foodTotal,
-        delivery_charge: deliveryCharge,
-        eta_text: eta.trim() || null,
-        admin_note: note.trim() || null,
-        status: row.status === "Requested" ? "Confirmed" : row.status,
-        confirmed_at: new Date().toISOString(),
-      })
-      .eq("id", row.id);
-    setSaving(false);
-    if (error) return toast.error(error.message);
-    notifyCustomerDiscoverUpdate({
-      data: {
-        requestId: row.id,
-        title: "Order confirmed ✅",
-        body: `Food ৳${foodTotal} + delivery ৳${deliveryCharge} = ৳${foodTotal + deliveryCharge}${eta ? ` · ${eta}` : ""}`,
-      },
-    }).catch(() => {});
-    toast.success("Order confirmed");
-    onSaved();
-    onClose();
-  };
-
-  return (
-    <Dialog open={!!row} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>Confirm Discover order</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-3">
-          <div>
-            <Label htmlFor="cd-food">Food total (৳)</Label>
-            <Input id="cd-food" type="number" value={food} onChange={(e) => setFood(e.target.value)} data-testid="cd-food" />
-          </div>
-          <div>
-            <Label htmlFor="cd-delivery">Delivery charge (৳)</Label>
-            <Input id="cd-delivery" type="number" value={delivery} onChange={(e) => setDelivery(e.target.value)} data-testid="cd-delivery" />
-          </div>
-          <div>
-            <Label htmlFor="cd-eta">Estimated delivery time</Label>
-            <Input id="cd-eta" value={eta} onChange={(e) => setEta(e.target.value)} placeholder="e.g. 45–60 minutes" />
-          </div>
-          <div>
-            <Label htmlFor="cd-note">Note to customer (optional)</Label>
-            <Textarea id="cd-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
-          </div>
-          <Button onClick={save} disabled={saving} className="w-full" data-testid="cd-save">
-            {saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />} Confirm Order
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
   );
 }
 
@@ -759,7 +478,7 @@ function DiscoverChefManage({ chefId, onBack }: { chefId: string; onBack: () => 
         <TabsList>
           <TabsTrigger value="profile">Profile</TabsTrigger>
           <TabsTrigger value="dishes">Dishes</TabsTrigger>
-          <TabsTrigger value="requests">Requests</TabsTrigger>
+          <TabsTrigger value="requests"><RequestsTabLabel chefId={chef.id} /></TabsTrigger>
         </TabsList>
         <TabsContent value="profile" className="mt-3">
           <DiscoverChefForm chef={chef} onSaved={load} />
