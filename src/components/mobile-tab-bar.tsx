@@ -50,7 +50,6 @@ export function MobileTabBar({
         <div className="pointer-events-auto max-w-md mx-auto rounded-[34px] bg-card/95 backdrop-blur-xl border border-border/60 shadow-[0_12px_36px_-10px_color-mix(in_oklab,var(--cocoa)_45%,transparent)]">
           <div className="grid grid-cols-5 items-center px-2 py-2">
             <TabBtn label="Home" icon={<Home className="w-[22px] h-[22px]" />} active={active === "home"} onClick={onHome} />
-            <TabBtn label="Offers" icon={<Tag className="w-[22px] h-[22px]" />} active={active === "offers"} onClick={onOffers} />
             <TabBtn label="Catering" icon={<ChefHat className="w-[22px] h-[22px]" />} active={active === "catering"} onClick={onCatering} beta />
             <TabBtn
               label="Orders"
@@ -59,6 +58,7 @@ export function MobileTabBar({
               onClick={onOrders}
               badge={ordersBadge}
             />
+            <TabBtn label="Offers" icon={<Tag className="w-[22px] h-[22px]" />} active={active === "offers"} onClick={onOffers} />
             <TabBtn
               label="Account"
               icon={<UserIcon className="w-[22px] h-[22px]" />}
