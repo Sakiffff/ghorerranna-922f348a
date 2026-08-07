@@ -246,6 +246,21 @@ export type MealType = (typeof MEAL_TYPES)[number];
 // real listed home kitchens. While the catalog is loading, the grid shows a
 // bouncing-dots "Loading items" indicator instead of placeholder demos.
 
+/** True only once `value` has stayed true for `delay` ms (avoids splash flashes). */
+function useDelayedTrue(value: boolean, delay: number) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!value) {
+      setOn(false);
+      return;
+    }
+    const id = window.setTimeout(() => setOn(true), delay);
+    return () => window.clearTimeout(id);
+  }, [value, delay]);
+  return on;
+}
+
+
 function Index() {
   const { user, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
@@ -533,10 +548,15 @@ function Index() {
   const headerStuck = headerCompact || headerExiting;
   const isGuest = typeof window !== "undefined" && sessionStorage.getItem("gr_guest") === "1";
   // While the app is still booting (auth or first catalog load) show only the
-  // mascot + loading animation instead of a half-rendered screen.
-  if (authLoading || (catalogLoading && dishes.length === 0)) {
-    return <AppSplash />;
+  // mascot + loading animation instead of a half-rendered screen. Cached
+  // session + catalog usually make this instant, and a short grace period
+  // keeps very quick loads from flashing the splash at all.
+  const booting = authLoading || (catalogLoading && dishes.length === 0);
+  const showSplash = useDelayedTrue(booting, 220);
+  if (booting) {
+    return showSplash ? <AppSplash /> : <div className="min-h-screen bg-background" />;
   }
+
   if (!authLoading && !user && !isGuest) {
     return <WelcomeLanding />;
   }

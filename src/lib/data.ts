@@ -160,19 +160,50 @@ async function withCatalogTimeout(query: PromiseLike<CatalogQueryResult>, fallba
 }
 
 /**
- * Module-level snapshot of the last successful catalog load. Keeps the home
- * grid painted instantly when a tab is revisited (no loader flash) while a
- * silent background refresh runs.
+ * Snapshot of the last successful catalog load. Kept in memory AND mirrored to
+ * localStorage so the home grid paints instantly on a cold app open / reload
+ * (no loading splash) while a silent background refresh runs.
  */
+const CATALOG_CACHE_KEY = "gr.catalog.cache.v1";
+const CATALOG_CACHE_TTL = 1000 * 60 * 60 * 24; // a day; refresh always runs anyway
+
 let catalogSnapshot: { dishes: DishWithChef[]; chefs: ChefRow[] } | null = null;
 
+function readCatalogCache(): { dishes: DishWithChef[]; chefs: ChefRow[] } | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(CATALOG_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at: number; dishes: DishWithChef[]; chefs: ChefRow[] };
+    if (!parsed?.dishes?.length || Date.now() - parsed.at > CATALOG_CACHE_TTL) return null;
+    return { dishes: parsed.dishes, chefs: parsed.chefs ?? [] };
+  } catch {
+    return null;
+  }
+}
+
+function writeCatalogCache(snap: { dishes: DishWithChef[]; chefs: ChefRow[] }) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ at: Date.now(), ...snap }));
+  } catch {
+    /* quota / private mode — cache is best-effort */
+  }
+}
+
+function ensureSnapshot() {
+  if (catalogSnapshot === null) catalogSnapshot = readCatalogCache();
+  return catalogSnapshot;
+}
+
 export function useCatalog() {
-  const [dishes, setDishes] = useState<DishWithChef[]>(() => catalogSnapshot?.dishes ?? []);
-  const [chefs, setChefs] = useState<ChefRow[]>(() => catalogSnapshot?.chefs ?? []);
-  const [loading, setLoading] = useState(() => catalogSnapshot === null);
+  const [dishes, setDishes] = useState<DishWithChef[]>(() => ensureSnapshot()?.dishes ?? []);
+  const [chefs, setChefs] = useState<ChefRow[]>(() => ensureSnapshot()?.chefs ?? []);
+  const [loading, setLoading] = useState(() => ensureSnapshot() === null);
 
   const load = useCallback(async () => {
     if (catalogSnapshot === null) setLoading(true);
+
 
     try {
       const emptyRes = { data: [], error: null, count: null, status: 200, statusText: "OK", success: true };
@@ -223,7 +254,9 @@ export function useCatalog() {
           .filter((d): d is DishWithChef => d !== null);
         setDishes(withOffers);
         catalogSnapshot = { dishes: withOffers, chefs: catalogSnapshot?.chefs ?? chefList };
+        writeCatalogCache(catalogSnapshot);
       }
+
 
     } catch (error) {
       console.error("[catalog] failed to load", error);
