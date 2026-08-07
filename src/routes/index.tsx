@@ -427,12 +427,36 @@ function Index() {
   };
 
 
+  // Any place name the local zone list doesn't know gets geocoded once and cached,
+  // so searching "Puran Dhaka" or "Banasree Block C" still orders kitchens by distance.
+  const [geoCoords, setGeoCoords] = useState<{ q: string; coords: [number, number] | null }>({ q: "", coords: null });
+  const searchKey = search.trim().toLowerCase();
+  useEffect(() => {
+    if (searchKey.length < 3) return;
+    if (geoCoords.q === searchKey) return;
+    let alive = true;
+    const t = setTimeout(() => {
+      lookupCoords(searchKey)
+        .then((c) => {
+          if (alive) setGeoCoords({ q: searchKey, coords: c });
+        })
+        .catch(() => {
+          if (alive) setGeoCoords({ q: searchKey, coords: null });
+        });
+    }, 250);
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
+  }, [searchKey, geoCoords.q]);
+
   // If the search text is a neighbourhood, we don't hard-filter by text —
   // every category keeps showing food, just ordered by closeness to that area.
   const areaMatch = useMemo(
-    () => (search.trim() ? resolveAreaQuery(search, dishes) : null),
-    [search, dishes],
+    () => (search.trim() ? resolveAreaQuery(search, dishes, geoCoords.q === searchKey ? geoCoords.coords : null) : null),
+    [search, searchKey, dishes, geoCoords],
   );
+
 
   const filtered = useMemo(() => {
     const list = dishes.filter((d) => {
