@@ -2,6 +2,8 @@ import { createRouter, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { routeTree } from "./routeTree.gen";
 import logo from "@/assets/logo.png";
+import { AppSplash } from "@/components/app-splash";
+
 
 export function isRecoverableStartupError(error: unknown) {
   const message = error instanceof Error ? error.message : String(error ?? "");
