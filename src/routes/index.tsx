@@ -408,13 +408,20 @@ function Index() {
   };
 
 
+  // If the search text is a neighbourhood, we don't hard-filter by text —
+  // every category keeps showing food, just ordered by closeness to that area.
+  const areaMatch = useMemo(
+    () => (search.trim() ? resolveAreaQuery(search, dishes) : null),
+    [search, dishes],
+  );
+
   const filtered = useMemo(() => {
     const list = dishes.filter((d) => {
       const type = chefTypeOf(d.chef);
       if (chefTab === "Partners" && type !== "partner") return false;
       if (chefTab === "Discover" && type !== "discover") return false;
       if (showFavsOnly && !favorites.has(d.id)) return false;
-      if (search) {
+      if (search && !areaMatch) {
         const q = search.toLowerCase();
         const hay = `${d.name} ${d.chef.name} ${d.chef.area} ${d.chef.address ?? ""} ${(d.chef.categories ?? []).join(" ")} ${d.cuisine ?? ""} ${d.description ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -432,13 +439,31 @@ function Index() {
       }
       return true;
     });
+    if (areaMatch) {
+      // Nearest to the searched area first, newest first within equal distance.
+      const dist = new Map<string, number>();
+      const distOf = (d: DishWithChef) => {
+        const key = d.chef.id;
+        if (!dist.has(key)) dist.set(key, chefDistanceFrom(d.chef, areaMatch));
+        return dist.get(key)!;
+      };
+      return [...list].sort((a, b) => {
+        const da = distOf(a);
+        const db = distOf(b);
+        if (da !== db) return da - db;
+        const ta = new Date(a.created_at ?? 0).getTime() || 0;
+        const tb = new Date(b.created_at ?? 0).getTime() || 0;
+        return tb - ta;
+      });
+    }
     // Newest dishes first, always — latest added at the top for every user.
     return [...list].sort((a, b) => {
       const ta = new Date(a.created_at ?? 0).getTime() || 0;
       const tb = new Date(b.created_at ?? 0).getTime() || 0;
       return tb - ta;
     });
-  }, [dishes, search, cuisine, collection, filter, dietary, showFavsOnly, favorites, chefTab, userPos]);
+  }, [dishes, search, areaMatch, cuisine, collection, filter, dietary, showFavsOnly, favorites, chefTab, userPos]);
+
 
   // Background AI categorization: tags any new food item with its meal
   // collection (name + description + photo + chef region). Chefs do nothing.
