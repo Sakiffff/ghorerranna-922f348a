@@ -30,8 +30,11 @@ export function MyDiscoverOrders() {
   const { orders } = useMyDiscoverOrders(user?.id ?? null);
   const [chefNames, setChefNames] = useState<Record<string, string>>({});
   const [reorder, setReorder] = useState<RequestTarget | null>(null);
+  const [rateTarget, setRateTarget] = useState<{ order: DiscoverOrderRow; chefName: string } | null>(null);
+  const [reviewed, setReviewed] = useState<Record<string, true>>({});
 
   const chefIds = useMemo(() => Array.from(new Set(orders.map((o) => o.chef_id))), [orders]);
+  const orderIds = useMemo(() => orders.map((o) => o.id), [orders]);
 
   useEffect(() => {
     if (chefIds.length === 0) return;
@@ -49,6 +52,24 @@ export function MyDiscoverOrders() {
     };
   }, [chefIds.join(",")]);
 
+  useEffect(() => {
+    if (orderIds.length === 0) return;
+    let active = true;
+    (async () => {
+      const { data } = await supabase
+        .from("discover_reviews")
+        .select("order_id")
+        .in("order_id", orderIds);
+      if (!active) return;
+      const map: Record<string, true> = {};
+      for (const r of ((data ?? []) as Array<{ order_id: string }>)) map[r.order_id] = true;
+      setReviewed(map);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [orderIds.join(",")]);
+
   if (orders.length === 0) return null;
 
   const active = orders.filter((o) => o.status !== "Delivered" && o.status !== "Cancelled");
@@ -65,6 +86,8 @@ export function MyDiscoverOrders() {
             key={o.id}
             order={o}
             chefName={chefNames[o.chef_id] ?? "Discover kitchen"}
+            reviewed={!!reviewed[o.id]}
+            onRate={() => setRateTarget({ order: o, chefName: chefNames[o.chef_id] ?? "Discover kitchen" })}
             onReorder={() =>
               setReorder({
                 chef: { id: o.chef_id, name: chefNames[o.chef_id] ?? "Discover kitchen", area: "" },
@@ -75,9 +98,112 @@ export function MyDiscoverOrders() {
         ))}
       </div>
       <DiscoverRequestDialog target={reorder} onClose={() => setReorder(null)} />
+      {rateTarget && (
+        <DiscoverReviewDialog
+          order={rateTarget.order}
+          chefName={rateTarget.chefName}
+          onClose={(done) => {
+            if (done) setReviewed((m) => ({ ...m, [rateTarget.order.id]: true }));
+            setRateTarget(null);
+          }}
+        />
+      )}
     </section>
   );
 }
+
+/** Star rating + written comment for a Discover kitchen. */
+function DiscoverReviewDialog({
+  order,
+  chefName,
+  onClose,
+}: {
+  order: DiscoverOrderRow;
+  chefName: string;
+  onClose: (done: boolean) => void;
+}) {
+  const { user } = useAuth();
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    if (!user) return;
+    const body = comment.trim();
+    if (body.length < 3) return toast.error("Please write a few words about your experience");
+    setBusy(true);
+    const { error } = await supabase.from("discover_reviews").insert({
+      order_id: order.id,
+      customer_id: user.id,
+      chef_id: order.chef_id,
+      rating,
+      comment: body.slice(0, 500),
+    });
+    setBusy(false);
+    if (error) {
+      if (/duplicate key|already exists/i.test(error.message)) {
+        toast.error("You've already reviewed this request.");
+        return onClose(true);
+      }
+      return toast.error("Couldn't save your review right now. Please try again.");
+    }
+    toast.success("Thanks for the review! ⭐");
+    onClose(true);
+  };
+
+  return (
+    <div className="fixed inset-0 z-[90] bg-black/60 grid place-items-center p-4" onClick={() => onClose(false)}>
+      <div
+        className="bg-background rounded-3xl p-6 max-w-sm w-full"
+        onClick={(e) => e.stopPropagation()}
+        data-testid="discover-review-dialog"
+      >
+        <h3 className="font-display font-bold text-xl text-cocoa">Rate {chefName}</h3>
+        <p className="text-sm text-muted-foreground mt-1">How was {order.dish_name}?</p>
+        <div className="flex gap-2 my-4 justify-center">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              onClick={() => setRating(n)}
+              aria-label={`${n} star`}
+              className="transition hover:scale-110"
+            >
+              <Star
+                className={`w-8 h-8 ${n <= rating ? "fill-turmeric text-turmeric" : "text-muted-foreground"}`}
+              />
+            </button>
+          ))}
+        </div>
+        <textarea
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+          maxLength={500}
+          rows={3}
+          placeholder="Tell others about the food, packaging and taste…"
+          className="w-full rounded-2xl border border-border bg-cream px-3 py-2 text-sm text-cocoa outline-none focus:border-primary"
+          data-testid="discover-review-comment"
+        />
+        <div className="mt-4 flex gap-2">
+          <button
+            onClick={() => onClose(false)}
+            className="flex-1 rounded-full border border-border px-4 py-2.5 text-sm font-bold text-cocoa"
+          >
+            Later
+          </button>
+          <button
+            onClick={submit}
+            disabled={busy}
+            data-testid="discover-review-submit"
+            className="flex-1 rounded-full bg-cocoa text-cream px-4 py-2.5 text-sm font-bold disabled:opacity-60"
+          >
+            {busy ? "Saving…" : "Submit review"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 function DiscoverOrderCard({
   order,
