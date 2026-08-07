@@ -1164,11 +1164,12 @@ function Nav({
             hero instead of moving the page or pulling the scroll position. */}
         <div
           data-testid="mobile-search-row"
-          className={`overflow-hidden ${animate ? "transition-all duration-300 ease-out" : ""} ${
-            scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"
-          }`}
+          className={`${animate ? "transition-all duration-300 ease-out" : ""} ${
+            !scrolled && showSuggest && search.trim() ? "overflow-visible" : "overflow-hidden"
+          } ${scrolled ? "max-h-0 opacity-0 mt-0" : "max-h-20 opacity-100 mt-2.5"}`}
           aria-hidden={scrolled}
         >
+
           <div className={scrolled ? "pointer-events-none" : ""}>
 
             <div className="flex items-center gap-2">
