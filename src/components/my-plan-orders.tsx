@@ -7,6 +7,16 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { deleteMyPlanOrderFn } from "@/lib/plan-orders-delete.functions";
+import {
+  OrderCard,
+  OrderMeta,
+  OrderPanel,
+  OrderSectionHeading,
+  OrderStatusPill,
+  orderActionClass,
+  type OrderTone,
+} from "@/components/order-card";
+
 
 type PlanOrder = {
   id: string;
@@ -82,9 +92,7 @@ export function MyPlanOrders() {
 
   return (
     <section className="mb-6">
-      <h2 className="text-xs font-bold uppercase tracking-widest text-cocoa/60 mb-2 flex items-center gap-1.5">
-        <Calendar className="w-3.5 h-3.5" /> 30 Day Meal Plans
-      </h2>
+      <OrderSectionHeading icon={<Calendar className="w-3.5 h-3.5" />} title="30 Day Meal Plans" />
       <div className="space-y-3">
         {orders.map((o) => {
           const today = new Date(); today.setHours(0,0,0,0);
@@ -99,92 +107,81 @@ export function MyPlanOrders() {
           const pending = !approved && o.status !== "cancelled" && o.status !== "completed";
           const finished = o.status === "completed" || end.getTime() <= today.getTime();
 
-          const badge =
-            o.status === "cancelled" ? { text: "Cancelled", cls: "bg-red-100 text-red-700" } :
-            finished && approved ? { text: "Completed", cls: "bg-leaf/15 text-leaf" } :
-            approved ? { text: "Approved · Active", cls: "bg-leaf/15 text-leaf" } :
-            o.payment_status === "submitted" ? { text: "Payment under review", cls: "bg-mango/20 text-cocoa" } :
-            o.payment_status === "rejected" ? { text: "Payment rejected", cls: "bg-red-100 text-red-700" } :
-            { text: "Waiting for chef approval", cls: "bg-cocoa/10 text-cocoa/70" };
+          const badge: { text: string; tone: OrderTone } =
+            o.status === "cancelled" ? { text: "Cancelled", tone: "bad" } :
+            finished && approved ? { text: "Completed", tone: "good" } :
+            approved ? { text: "Approved · Active", tone: "good" } :
+            o.payment_status === "submitted" ? { text: "Payment under review", tone: "warn" } :
+            o.payment_status === "rejected" ? { text: "Payment rejected", tone: "bad" } :
+            { text: "Waiting for chef", tone: "muted" };
 
           return (
-            <article key={o.id} className="rounded-2xl border border-turmeric/30 bg-gradient-to-br from-turmeric/10 to-cream p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-[10px] uppercase tracking-widest text-cocoa/50 flex items-center gap-1">
-                    <Calendar className="w-3 h-3" /> 30 Day Plan
-                  </div>
-                  <h3 className="font-display font-black text-cocoa truncate">{o.plan_title}</h3>
-                  <p className="text-xs text-cocoa/60">
-                    {o.chefs?.name ?? "Chef"}{o.preferred_time ? ` · ${o.preferred_time}` : ""}
-                  </p>
+            <OrderCard
+              key={o.id}
+              tone={badge.tone}
+              code="30 Day Plan"
+              title={o.plan_title}
+              subtitle={`${o.chefs?.name ?? "Chef"}${o.preferred_time ? ` · ${o.preferred_time}` : ""}`}
+              status={<OrderStatusPill tone={badge.tone}>{badge.text}</OrderStatusPill>}
+              aside={<OrderMeta>৳{o.price_total.toLocaleString()}</OrderMeta>}
+              footer={
+                <>
                   {o.chefs?.bkash_number && (
-                    <a
-                      href={`tel:${o.chefs.bkash_number}`}
-                      className="mt-1 inline-flex items-center gap-1 text-leaf font-semibold text-xs"
-                    >
-                      <Phone className="w-3 h-3" /> Call {o.chefs.name ?? "chef"} · {o.chefs.bkash_number}
+                    <a href={`tel:${o.chefs.bkash_number}`} className={orderActionClass.ghost}>
+                      <Phone className="w-3.5 h-3.5" /> Call {o.chefs.name ?? "chef"}
                     </a>
                   )}
-                </div>
-                <div className="text-right shrink-0">
-                  <div className="font-display font-black text-cocoa">৳{o.price_total.toLocaleString()}</div>
-                  <span className={`mt-1 inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${badge.cls}`}>
-                    {badge.text}
-                  </span>
                   {o.status !== "cancelled" && o.status !== "completed" && (
                     <button
                       onClick={() => setConfirmId(o.id)}
                       aria-label="Cancel plan order"
-                      className="mt-2 ml-auto flex items-center justify-center w-7 h-7 rounded-full bg-white/70 hover:bg-red-50 text-cocoa/60 hover:text-red-600 transition-colors border border-cocoa/10"
+                      className={orderActionClass.danger}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" /> Cancel
                     </button>
                   )}
-                </div>
-
-              </div>
-
+                </>
+              }
+            >
               {approved && !finished && (
-                <div className="mt-3">
-                  <div className="flex items-center justify-between text-[11px] text-cocoa/70 mb-1">
+                <OrderPanel>
+                  <div className="flex items-center justify-between text-[11px] text-cocoa/60 mb-1.5">
                     <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> Day {elapsed} of {totalDays}</span>
                     <span>{remaining}d left</span>
                   </div>
                   <div className="h-2 rounded-full bg-cocoa/10 overflow-hidden">
                     <div className="h-full bg-turmeric transition-all" style={{ width: `${pct}%` }} />
                   </div>
-                  <div className="mt-1.5 text-[10px] text-cocoa/50">{o.start_date} → {o.end_date}</div>
-                </div>
+                  <div className="mt-2 text-[10px] text-cocoa/45">{o.start_date} → {o.end_date}</div>
+                </OrderPanel>
               )}
 
               {finished && approved && (
-                <div className="mt-3 flex items-center gap-1.5 text-xs text-leaf font-bold">
-                  <CheckCircle2 className="w-4 h-4" /> Month finished{o.auto_renew ? " — auto renew on" : ""}
-                </div>
+                <OrderPanel>
+                  <div className="flex items-center gap-1.5 text-xs text-leaf font-bold">
+                    <CheckCircle2 className="w-4 h-4" /> Month finished{o.auto_renew ? " — auto renew on" : ""}
+                  </div>
+                </OrderPanel>
               )}
 
               {pending && (
-                <p className="mt-3 text-[11px] text-cocoa/60">
-                  The chef will approve your plan soon. You'll get a notification once it's active.
-                </p>
-              )}
-
-              {approved && !finished && (
-                <p className="mt-3 text-[11px] text-cocoa/60">
-                  Your plan is active — message your chef from the home screen anytime.
-                </p>
+                <OrderPanel>
+                  <p className="text-[11px] text-cocoa/60">
+                    The chef will approve your plan soon. You'll get a notification once it's active.
+                  </p>
+                </OrderPanel>
               )}
 
               {o.auto_renew && approved && !finished && (
-                <div className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-cocoa/60">
+                <div className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-cocoa/50">
                   <RefreshCw className="w-3 h-3" /> Auto renew ON
                 </div>
               )}
-            </article>
+            </OrderCard>
           );
         })}
       </div>
+
 
       {confirmId && typeof document !== "undefined" && (() => {
         const order = orders.find((o) => o.id === confirmId);

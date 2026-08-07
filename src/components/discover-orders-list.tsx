@@ -13,16 +13,25 @@ import {
   type DiscoverStatus,
 } from "@/lib/discover";
 import { DiscoverRequestDialog, type RequestTarget } from "@/components/discover-request-dialog";
+import {
+  OrderCard,
+  OrderMeta,
+  OrderPanel,
+  OrderSectionHeading,
+  OrderStatusPill,
+  orderActionClass,
+  type OrderTone,
+} from "@/components/order-card";
 
-
-const STATUS_STYLE: Record<DiscoverStatus, string> = {
-  Requested: "bg-turmeric/20 text-cocoa border-turmeric/50",
-  Confirmed: "bg-leaf/15 text-leaf border-leaf/40",
-  Preparing: "bg-mango/20 text-cocoa border-mango/50",
-  "Out for Delivery": "bg-primary/15 text-primary border-primary/40",
-  Delivered: "bg-leaf/15 text-leaf border-leaf/40",
-  Cancelled: "bg-destructive/10 text-destructive border-destructive/30",
+const STATUS_TONE: Record<DiscoverStatus, OrderTone> = {
+  Requested: "warn",
+  Confirmed: "live",
+  Preparing: "warn",
+  "Out for Delivery": "live",
+  Delivered: "good",
+  Cancelled: "bad",
 };
+
 
 /** Customer-facing Discover requests, shown inside My orders. */
 export function MyDiscoverOrders() {
@@ -77,10 +86,9 @@ export function MyDiscoverOrders() {
 
   return (
     <section className="mb-6" data-testid="my-discover-orders">
-      <h2 className="font-display font-black text-lg text-cocoa flex items-center gap-2 mb-2">
-        <Compass className="w-4 h-4 text-mango" /> Discover requests
-      </h2>
+      <OrderSectionHeading icon={<Compass className="w-3.5 h-3.5" />} title="Discover requests" />
       <div className="space-y-3">
+
         {[...active, ...done].map((o) => (
           <DiscoverOrderCard
             key={o.id}
@@ -222,81 +230,73 @@ function DiscoverOrderCard({
   const priced = isDiscoverPriced(order);
   const grand = discoverGrandTotal(order);
   const isDone = order.status === "Delivered";
+  const tone = STATUS_TONE[order.status];
 
   return (
-    <article className="rounded-2xl border border-border bg-cream p-4" data-testid={`discover-order-${order.id}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-            DSC-{order.id.slice(0, 6).toUpperCase()}
-          </div>
-          <div className="font-display font-bold text-cocoa truncate">
-            {order.dish_name} × {order.qty}
-          </div>
-          <div className="text-xs text-muted-foreground">Requested from {chefName}</div>
-        </div>
-        <span
-          className={`shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${STATUS_STYLE[order.status]}`}
-          data-testid={`discover-status-${order.id}`}
-        >
+    <OrderCard
+      testId={`discover-order-${order.id}`}
+      tone={tone}
+      code={`DSC-${order.id.slice(0, 6).toUpperCase()}`}
+      title={`${order.dish_name} × ${order.qty}`}
+      subtitle={`Requested from ${chefName}`}
+      status={
+        <OrderStatusPill tone={tone} data-testid={`discover-status-${order.id}`}>
           {order.status}
-        </span>
-      </div>
-
-      {order.status === "Requested" ? (
-        <p className="mt-3 text-xs text-muted-foreground rounded-xl bg-background border border-border px-3 py-2">
-          Waiting for confirmation. We usually confirm within 2 minutes.
-        </p>
-      ) : priced ? (
-        <div className="mt-3 rounded-xl bg-background border border-border p-3 text-xs space-y-1">
-          <div className="flex justify-between text-muted-foreground">
-            <span>Food total</span>
-            <span data-testid={`discover-food-${order.id}`}>৳{order.food_total}</span>
-          </div>
-          <div className="flex justify-between text-muted-foreground">
-            <span>Delivery charge</span>
-            <span data-testid={`discover-delivery-${order.id}`}>৳{order.delivery_charge ?? 0}</span>
-          </div>
-          <div className="flex justify-between font-bold text-cocoa pt-1 border-t border-border">
-            <span>Grand total</span>
-            <span data-testid={`discover-total-${order.id}`}>৳{grand}</span>
-          </div>
-          {order.admin_note && <div className="pt-1 text-muted-foreground">{order.admin_note}</div>}
-        </div>
-      ) : null}
-
-      {!isDone && order.status !== "Cancelled" && priced && (
-        <EtaTracker order={order} />
-      )}
-
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="text-[10px] text-muted-foreground">
+        </OrderStatusPill>
+      }
+      aside={
+        <OrderMeta>
           {new Date(order.created_at).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
-        </span>
-        {isDone && (
-          <div className="flex gap-2">
-            <button
-              onClick={onReorder}
-              className="inline-flex items-center gap-1 text-xs font-bold rounded-full bg-cocoa text-cream px-3 py-1.5 hover:bg-leaf transition"
-            >
-              <RotateCcw className="w-3 h-3" /> Reorder
+        </OrderMeta>
+      }
+      footer={
+        isDone ? (
+          <>
+            <button onClick={onReorder} className={orderActionClass.primary}>
+              <RotateCcw className="w-3.5 h-3.5" /> Reorder
             </button>
             <button
               onClick={onRate}
               disabled={reviewed}
               data-testid={`discover-rate-${order.id}`}
-              className="inline-flex items-center gap-1 text-xs font-bold rounded-full border border-border px-3 py-1.5 text-cocoa hover:border-primary transition disabled:opacity-60"
+              className={orderActionClass.ghost}
             >
-              <Star className={`w-3 h-3 ${reviewed ? "fill-turmeric text-turmeric" : ""}`} />{" "}
+              <Star className={`w-3.5 h-3.5 ${reviewed ? "fill-turmeric text-turmeric" : ""}`} />{" "}
               {reviewed ? "Rated" : "Rate order"}
             </button>
-
+          </>
+        ) : null
+      }
+    >
+      {order.status === "Requested" ? (
+        <OrderPanel>
+          <p className="text-xs text-cocoa/60">Waiting for confirmation. We usually confirm within 2 minutes.</p>
+        </OrderPanel>
+      ) : priced ? (
+        <OrderPanel>
+          <div className="text-xs space-y-1">
+            <div className="flex justify-between text-cocoa/60">
+              <span>Food total</span>
+              <span data-testid={`discover-food-${order.id}`}>৳{order.food_total}</span>
+            </div>
+            <div className="flex justify-between text-cocoa/60">
+              <span>Delivery charge</span>
+              <span data-testid={`discover-delivery-${order.id}`}>৳{order.delivery_charge ?? 0}</span>
+            </div>
+            <div className="flex justify-between font-display font-black text-cocoa pt-1.5 border-t border-cocoa/10">
+              <span>Grand total</span>
+              <span data-testid={`discover-total-${order.id}`}>৳{grand}</span>
+            </div>
+            {order.admin_note && <div className="pt-1 text-cocoa/60">{order.admin_note}</div>}
           </div>
-        )}
-      </div>
-    </article>
+        </OrderPanel>
+      ) : null}
+
+      {!isDone && order.status !== "Cancelled" && priced && <EtaTracker order={order} />}
+    </OrderCard>
   );
 }
+
 
 /** Live ETA countdown; once it runs out the customer can confirm delivery. */
 function EtaTracker({ order }: { order: DiscoverOrderRow }) {
