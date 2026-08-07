@@ -71,18 +71,30 @@ const km = (a: [number, number], b: [number, number]) => {
   return 2 * R * Math.asin(Math.sqrt(h));
 };
 
-/** Distance (km) of a kitchen from the searched area; Infinity when unknown. */
+/**
+ * Distance (km) of a kitchen from the searched area.
+ * Real coordinates win, so ordering is truly nearest → farthest; a kitchen whose
+ * area text matches the query is treated as being in the area (0 km) only when
+ * we have no coordinates for it. Unknown kitchens sink to the bottom.
+ */
 export function chefDistanceFrom(chef: ChefLike, match: AreaMatch): number {
   const label = match.label.toLowerCase();
   const area = (chef.area ?? "").toLowerCase();
   const address = (chef.address ?? "").toLowerCase();
   const first = label.split(/\s+/)[0];
-  if (area.includes(first) || address.includes(first)) return 0;
-  if (!match.coords) return Number.POSITIVE_INFINITY;
+  const nameMatch = first.length >= 3 && (area.includes(first) || address.includes(first));
+
   const lat = Number(chef.lat);
   const lng = Number(chef.lng);
   const chefCoords: [number, number] | null =
     Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 ? [lat, lng] : coordsForArea(chef.area);
-  if (!chefCoords) return Number.POSITIVE_INFINITY;
-  return km(match.coords, chefCoords);
+
+  if (match.coords && chefCoords) {
+    const d = km(match.coords, chefCoords);
+    // Same-name kitchens shouldn't fall behind a slightly closer neighbour.
+    return nameMatch ? Math.min(d, 0.5) : d;
+  }
+  if (nameMatch) return 0;
+  return Number.POSITIVE_INFINITY;
 }
+
