@@ -1,16 +1,23 @@
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import mascotLoading from "@/assets/mascot-loading.png.asset.json";
 
 /**
  * Full-screen loading splash: just the mascot + a loading animation.
- * Shown while the app boots / recovers, and removed the moment it's ready.
+ * Rendered in a portal on <body> so no transformed/scrolled ancestor can
+ * shift it — it's always dead-centre of the viewport.
  */
 export function AppSplash() {
-  return (
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const content = (
     <div
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="fixed inset-0 z-[300] flex flex-col items-center justify-center bg-background px-6"
+      className="fixed left-0 top-0 z-[300] flex w-screen flex-col items-center justify-center overflow-hidden bg-background px-6"
+      style={{ height: "100dvh" }}
     >
       <img
         src={mascotLoading.url}
@@ -28,6 +35,10 @@ export function AppSplash() {
       <span className="sr-only">Loading</span>
     </div>
   );
+
+  if (!mounted || typeof document === "undefined") return content;
+  return createPortal(content, document.body);
 }
 
 export default AppSplash;
+
