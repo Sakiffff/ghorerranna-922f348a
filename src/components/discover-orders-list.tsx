@@ -282,11 +282,15 @@ function DiscoverOrderCard({
               <RotateCcw className="w-3 h-3" /> Reorder
             </button>
             <button
-              onClick={() => toast("Ratings for Discover kitchens are coming soon")}
-              className="inline-flex items-center gap-1 text-xs font-bold rounded-full border border-border px-3 py-1.5 text-cocoa hover:border-primary transition"
+              onClick={onRate}
+              disabled={reviewed}
+              data-testid={`discover-rate-${order.id}`}
+              className="inline-flex items-center gap-1 text-xs font-bold rounded-full border border-border px-3 py-1.5 text-cocoa hover:border-primary transition disabled:opacity-60"
             >
-              <Star className="w-3 h-3" /> Rate order
+              <Star className={`w-3 h-3 ${reviewed ? "fill-turmeric text-turmeric" : ""}`} />{" "}
+              {reviewed ? "Rated" : "Rate order"}
             </button>
+
           </div>
         )}
       </div>
