@@ -20,22 +20,26 @@ const titleCase = (s: string) =>
  * Decide whether a search string is really a location query.
  * Returns the display label + centroid coords, or null for normal searches.
  */
-export function resolveAreaQuery(query: string, dishes: DishLike[]): AreaMatch | null {
+export function resolveAreaQuery(
+  query: string,
+  dishes: DishLike[],
+  geocoded?: [number, number] | null,
+): AreaMatch | null {
   const q = query.trim().toLowerCase();
   if (q.length < 3) return null;
+
+  // Known Dhaka neighbourhood? (checked first so "khilgaon" always means a place)
+  const knownName = Object.keys(ZONE_COORDS).find((name) => {
+    const key = name.toLowerCase();
+    return key === q || key.startsWith(q) || q.startsWith(key);
+  });
+  if (knownName) return { label: knownName, coords: ZONE_COORDS[knownName] };
 
   // If it looks like a dish or cuisine the user typed, keep the normal search.
   const looksLikeFood = dishes.some(
     (d) => (d.name ?? "").toLowerCase().includes(q) || (d.cuisine ?? "").toLowerCase().includes(q),
   );
   if (looksLikeFood) return null;
-
-  // Known Dhaka neighbourhood?
-  const knownName = Object.keys(ZONE_COORDS).find((name) => {
-    const key = name.toLowerCase();
-    return key === q || key.startsWith(q) || q.startsWith(key);
-  });
-  if (knownName) return { label: knownName, coords: ZONE_COORDS[knownName] };
 
   // Or an area/address a listed kitchen actually sits in?
   const chef = dishes.find(
@@ -46,13 +50,16 @@ export function resolveAreaQuery(query: string, dishes: DishLike[]): AreaMatch |
     const lng = Number(chef.lng);
     const coords: [number, number] | null =
       Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 ? [lat, lng] : coordsForArea(chef.area);
-    return { label: titleCase(chef.area || query), coords };
+    return { label: titleCase(chef.area || query), coords: coords ?? geocoded ?? null };
   }
 
   const guessed = coordsForArea(q);
   if (guessed) return { label: titleCase(query), coords: guessed };
+  // Anything else the geocoder managed to resolve (Puran Dhaka, Banasree block C…)
+  if (geocoded) return { label: titleCase(query), coords: geocoded };
   return null;
 }
+
 
 const km = (a: [number, number], b: [number, number]) => {
   const R = 6371;
@@ -64,18 +71,30 @@ const km = (a: [number, number], b: [number, number]) => {
   return 2 * R * Math.asin(Math.sqrt(h));
 };
 
-/** Distance (km) of a kitchen from the searched area; Infinity when unknown. */
+/**
+ * Distance (km) of a kitchen from the searched area.
+ * Real coordinates win, so ordering is truly nearest → farthest; a kitchen whose
+ * area text matches the query is treated as being in the area (0 km) only when
+ * we have no coordinates for it. Unknown kitchens sink to the bottom.
+ */
 export function chefDistanceFrom(chef: ChefLike, match: AreaMatch): number {
   const label = match.label.toLowerCase();
   const area = (chef.area ?? "").toLowerCase();
   const address = (chef.address ?? "").toLowerCase();
   const first = label.split(/\s+/)[0];
-  if (area.includes(first) || address.includes(first)) return 0;
-  if (!match.coords) return Number.POSITIVE_INFINITY;
+  const nameMatch = first.length >= 3 && (area.includes(first) || address.includes(first));
+
   const lat = Number(chef.lat);
   const lng = Number(chef.lng);
   const chefCoords: [number, number] | null =
     Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 ? [lat, lng] : coordsForArea(chef.area);
-  if (!chefCoords) return Number.POSITIVE_INFINITY;
-  return km(match.coords, chefCoords);
+
+  if (match.coords && chefCoords) {
+    const d = km(match.coords, chefCoords);
+    // Same-name kitchens shouldn't fall behind a slightly closer neighbour.
+    return nameMatch ? Math.min(d, 0.5) : d;
+  }
+  if (nameMatch) return 0;
+  return Number.POSITIVE_INFINITY;
 }
+
