@@ -13,16 +13,25 @@ import {
   type DiscoverStatus,
 } from "@/lib/discover";
 import { DiscoverRequestDialog, type RequestTarget } from "@/components/discover-request-dialog";
+import {
+  OrderCard,
+  OrderMeta,
+  OrderPanel,
+  OrderSectionHeading,
+  OrderStatusPill,
+  orderActionClass,
+  type OrderTone,
+} from "@/components/order-card";
 
-
-const STATUS_STYLE: Record<DiscoverStatus, string> = {
-  Requested: "bg-turmeric/20 text-cocoa border-turmeric/50",
-  Confirmed: "bg-leaf/15 text-leaf border-leaf/40",
-  Preparing: "bg-mango/20 text-cocoa border-mango/50",
-  "Out for Delivery": "bg-primary/15 text-primary border-primary/40",
-  Delivered: "bg-leaf/15 text-leaf border-leaf/40",
-  Cancelled: "bg-destructive/10 text-destructive border-destructive/30",
+const STATUS_TONE: Record<DiscoverStatus, OrderTone> = {
+  Requested: "warn",
+  Confirmed: "live",
+  Preparing: "warn",
+  "Out for Delivery": "live",
+  Delivered: "good",
+  Cancelled: "bad",
 };
+
 
 /** Customer-facing Discover requests, shown inside My orders. */
 export function MyDiscoverOrders() {
@@ -77,10 +86,9 @@ export function MyDiscoverOrders() {
 
   return (
     <section className="mb-6" data-testid="my-discover-orders">
-      <h2 className="font-display font-black text-lg text-cocoa flex items-center gap-2 mb-2">
-        <Compass className="w-4 h-4 text-mango" /> Discover requests
-      </h2>
+      <OrderSectionHeading icon={<Compass className="w-3.5 h-3.5" />} title="Discover requests" />
       <div className="space-y-3">
+
         {[...active, ...done].map((o) => (
           <DiscoverOrderCard
             key={o.id}
