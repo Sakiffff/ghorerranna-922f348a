@@ -107,6 +107,8 @@ import { CateringItemDialog, MealPlanDialog, type ChefDish } from "@/components/
 import { getOptimizedImageSrcSet, getOptimizedImageUrl } from "@/lib/image";
 import { MealCollections } from "@/components/meal-collections";
 import { collectionOf, type MealCollection } from "@/lib/meal-collection";
+import { resolveAreaQuery, chefDistanceFrom } from "@/lib/area-search";
+
 import { categorizePendingDishes } from "@/lib/categorize.functions";
 import { useCart } from "@/lib/cart";
 import { supabase } from "@/integrations/supabase/client";
@@ -408,13 +410,20 @@ function Index() {
   };
 
 
+  // If the search text is a neighbourhood, we don't hard-filter by text —
+  // every category keeps showing food, just ordered by closeness to that area.
+  const areaMatch = useMemo(
+    () => (search.trim() ? resolveAreaQuery(search, dishes) : null),
+    [search, dishes],
+  );
+
   const filtered = useMemo(() => {
     const list = dishes.filter((d) => {
       const type = chefTypeOf(d.chef);
       if (chefTab === "Partners" && type !== "partner") return false;
       if (chefTab === "Discover" && type !== "discover") return false;
       if (showFavsOnly && !favorites.has(d.id)) return false;
-      if (search) {
+      if (search && !areaMatch) {
         const q = search.toLowerCase();
         const hay = `${d.name} ${d.chef.name} ${d.chef.area} ${d.chef.address ?? ""} ${(d.chef.categories ?? []).join(" ")} ${d.cuisine ?? ""} ${d.description ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -432,13 +441,31 @@ function Index() {
       }
       return true;
     });
+    if (areaMatch) {
+      // Nearest to the searched area first, newest first within equal distance.
+      const dist = new Map<string, number>();
+      const distOf = (d: DishWithChef) => {
+        const key = d.chef.id;
+        if (!dist.has(key)) dist.set(key, chefDistanceFrom(d.chef, areaMatch));
+        return dist.get(key)!;
+      };
+      return [...list].sort((a, b) => {
+        const da = distOf(a);
+        const db = distOf(b);
+        if (da !== db) return da - db;
+        const ta = new Date(a.created_at ?? 0).getTime() || 0;
+        const tb = new Date(b.created_at ?? 0).getTime() || 0;
+        return tb - ta;
+      });
+    }
     // Newest dishes first, always — latest added at the top for every user.
     return [...list].sort((a, b) => {
       const ta = new Date(a.created_at ?? 0).getTime() || 0;
       const tb = new Date(b.created_at ?? 0).getTime() || 0;
       return tb - ta;
     });
-  }, [dishes, search, cuisine, collection, filter, dietary, showFavsOnly, favorites, chefTab, userPos]);
+  }, [dishes, search, areaMatch, cuisine, collection, filter, dietary, showFavsOnly, favorites, chefTab, userPos]);
+
 
   // Background AI categorization: tags any new food item with its meal
   // collection (name + description + photo + chef region). Chefs do nothing.
@@ -587,6 +614,8 @@ function Index() {
         allChefs={allChefs}
         loading={catalogLoading}
         search={search}
+        areaLabel={areaMatch?.label ?? null}
+
         setSearch={setSearch}
         filter={filter}
         setFilter={setFilter}
@@ -958,12 +987,19 @@ function Nav({
       seenDish.add(k);
       return true;
     });
+    // Known neighbourhood with no listed kitchen yet — still offer it, the grid
+    // falls back to the nearest kitchens for that area.
+    if (areasMap.size === 0) {
+      const m = resolveAreaQuery(search, searchPool);
+      if (m) areasMap.set(m.label.toLowerCase(), { kind: "area", label: m.label, sub: "nearest kitchens" });
+    }
     return [
       ...uniqDishes.slice(0, 5),
       ...Array.from(chefsMap.values()).slice(0, 3),
       ...Array.from(areasMap.values()).slice(0, 3),
     ];
   }, [search, searchPool]);
+
 
   const pickSuggestion = (s: Suggestion) => {
     if (s.kind === "dish" && s.dish) {
@@ -2393,6 +2429,8 @@ function ChefsGrid({
   allChefs,
   loading,
   search,
+  areaLabel,
+
   setSearch,
   filter,
   setFilter,
@@ -2421,6 +2459,8 @@ function ChefsGrid({
   allChefs: ChefRow[];
   loading: boolean;
   search: string;
+  areaLabel?: string | null;
+
   setSearch: (v: string) => void;
   filter: Filter;
   setFilter: (f: Filter) => void;
@@ -2505,10 +2545,17 @@ function ChefsGrid({
 
           {search && (
             <div className="mt-2 text-sm text-muted-foreground animate-fade-in">
-              Showing results for <span className="font-semibold text-cocoa">"{search}"</span>
-              <button onClick={() => setSearch("")} className="ml-2 underline hover:text-leaf">clear</button>
+              {areaLabel ? (
+                <span data-testid="area-search-note" className="text-[11px]">
+                  All items near <span className="font-semibold text-cocoa">{areaLabel}</span> are being shown — nearest kitchens first
+                </span>
+              ) : (
+                <>Showing results for <span className="font-semibold text-cocoa">"{search}"</span></>
+              )}
+              <button onClick={() => setSearch("")} className="ml-2 underline hover:text-leaf text-xs">clear</button>
             </div>
           )}
+
         </div>
 
 

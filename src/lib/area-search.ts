@@ -1,0 +1,81 @@
+// Area-aware search: when someone types a neighbourhood ("khilgaon"), we don't
+// want to hard-filter the catalogue — every category should still show food,
+// ordered by how close it is to that area. Categories with nothing local then
+// naturally fall back to the nearest kitchens.
+import { coordsForArea, ZONE_COORDS } from "@/lib/zones";
+
+export type AreaMatch = { label: string; coords: [number, number] | null };
+
+type ChefLike = { area?: string | null; address?: string | null; lat?: number | string | null; lng?: number | string | null };
+type DishLike = { name?: string | null; cuisine?: string | null; chef: ChefLike };
+
+const titleCase = (s: string) =>
+  s
+    .trim()
+    .split(/\s+/)
+    .map((w) => (w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()))
+    .join(" ");
+
+/**
+ * Decide whether a search string is really a location query.
+ * Returns the display label + centroid coords, or null for normal searches.
+ */
+export function resolveAreaQuery(query: string, dishes: DishLike[]): AreaMatch | null {
+  const q = query.trim().toLowerCase();
+  if (q.length < 3) return null;
+
+  // If it looks like a dish or cuisine the user typed, keep the normal search.
+  const looksLikeFood = dishes.some(
+    (d) => (d.name ?? "").toLowerCase().includes(q) || (d.cuisine ?? "").toLowerCase().includes(q),
+  );
+  if (looksLikeFood) return null;
+
+  // Known Dhaka neighbourhood?
+  const knownName = Object.keys(ZONE_COORDS).find((name) => {
+    const key = name.toLowerCase();
+    return key === q || key.startsWith(q) || q.startsWith(key);
+  });
+  if (knownName) return { label: knownName, coords: ZONE_COORDS[knownName] };
+
+  // Or an area/address a listed kitchen actually sits in?
+  const chef = dishes.find(
+    (d) => (d.chef.area ?? "").toLowerCase().includes(q) || (d.chef.address ?? "").toLowerCase().includes(q),
+  )?.chef;
+  if (chef) {
+    const lat = Number(chef.lat);
+    const lng = Number(chef.lng);
+    const coords: [number, number] | null =
+      Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 ? [lat, lng] : coordsForArea(chef.area);
+    return { label: titleCase(chef.area || query), coords };
+  }
+
+  const guessed = coordsForArea(q);
+  if (guessed) return { label: titleCase(query), coords: guessed };
+  return null;
+}
+
+const km = (a: [number, number], b: [number, number]) => {
+  const R = 6371;
+  const dLat = ((b[0] - a[0]) * Math.PI) / 180;
+  const dLng = ((b[1] - a[1]) * Math.PI) / 180;
+  const la1 = (a[0] * Math.PI) / 180;
+  const la2 = (b[0] * Math.PI) / 180;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+
+/** Distance (km) of a kitchen from the searched area; Infinity when unknown. */
+export function chefDistanceFrom(chef: ChefLike, match: AreaMatch): number {
+  const label = match.label.toLowerCase();
+  const area = (chef.area ?? "").toLowerCase();
+  const address = (chef.address ?? "").toLowerCase();
+  const first = label.split(/\s+/)[0];
+  if (area.includes(first) || address.includes(first)) return 0;
+  if (!match.coords) return Number.POSITIVE_INFINITY;
+  const lat = Number(chef.lat);
+  const lng = Number(chef.lng);
+  const chefCoords: [number, number] | null =
+    Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 ? [lat, lng] : coordsForArea(chef.area);
+  if (!chefCoords) return Number.POSITIVE_INFINITY;
+  return km(match.coords, chefCoords);
+}
