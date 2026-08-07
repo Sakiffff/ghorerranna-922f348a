@@ -125,7 +125,7 @@ export function GlobalTabBar() {
       unreadCount={user ? accountBadge : 0}
 
       onHome={() => {
-        if (path === "/") {
+        if (currentPath() === "/") {
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
