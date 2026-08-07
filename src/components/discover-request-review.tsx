@@ -327,7 +327,10 @@ function RequestDetailDialog({
 
   return (
     <Dialog open={!!group} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-lg rounded-3xl max-h-[88vh] overflow-y-auto" data-testid="discover-request-detail">
+      <DialogContent
+        className="w-[calc(100vw-1.5rem)] max-w-lg rounded-3xl max-h-[88vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6"
+        data-testid="discover-request-detail"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             Request {head ? `DSC-${head.id.slice(0, 6).toUpperCase()}` : ""}
@@ -392,32 +395,32 @@ function RequestDetailDialog({
             <section className="rounded-2xl border border-border p-3 space-y-3">
               <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Bill</div>
               {group.items.map((it) => (
-                <div key={it.id} className="flex items-center gap-3" data-testid={`bill-item-${it.id}`}>
+                <div key={it.id} className="flex items-center gap-2" data-testid={`bill-item-${it.id}`}>
                   <img
                     src={it.photo_url || FALLBACK_DISH_IMG}
                     alt={it.dish_name}
-                    className="w-14 h-14 rounded-xl object-cover border border-border shrink-0"
+                    className="w-11 h-11 rounded-xl object-cover border border-border shrink-0"
                     loading="lazy"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="text-sm font-semibold truncate">{it.dish_name}</div>
-                    <div className="text-[11px] text-muted-foreground">
+                    <div className="text-[11px] text-muted-foreground truncate">
                       × {it.qty}
                       {it.unit_price ? ` · listed ৳${it.unit_price}` : ""}
                     </div>
                   </div>
-                  <div className="shrink-0 w-24">
+                  <div className="shrink-0 w-[72px]">
                     <Input
                       type="number"
                       inputMode="numeric"
                       value={prices[it.id] ?? ""}
                       onChange={(e) => setPrices((p) => ({ ...p, [it.id]: e.target.value }))}
-                      placeholder="৳ each"
-                      className="h-9 text-sm"
+                      placeholder="৳"
+                      className="h-9 text-sm px-2"
                       data-testid={`bill-price-${it.id}`}
                     />
                   </div>
-                  <div className="shrink-0 w-16 text-right text-sm font-bold">
+                  <div className="shrink-0 w-14 text-right text-sm font-bold">
                     ৳{(Number(prices[it.id] || 0) || 0) * it.qty}
                   </div>
                 </div>
