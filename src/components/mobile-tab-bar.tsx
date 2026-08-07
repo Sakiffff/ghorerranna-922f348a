@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Home, Tag, ChefHat, ClipboardList, User as UserIcon } from "lucide-react";
 
 type Tab = "home" | "offers" | "catering" | "orders" | "account" | "cart" | null;
@@ -33,6 +34,21 @@ export function MobileTabBar({
   onOrders: () => void;
   onAccount: () => void;
 }) {
+  // Optimistic highlight: paint the tapped tab orange on pointerdown, before
+  // the route/tab state has caught up.
+  const [pending, setPending] = useState<Tab>(null);
+  useEffect(() => {
+    if (pending && pending === active) setPending(null);
+  }, [active, pending]);
+
+  const shown = pending ?? active;
+
+  const mk = (key: Exclude<Tab, null>, fn: () => void) => () => {
+    setPending(key);
+    haptic();
+    fn();
+  };
+
   return (
     <>
       <div className="h-[92px]" aria-hidden style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }} />
@@ -49,21 +65,21 @@ export function MobileTabBar({
       >
         <div className="pointer-events-auto max-w-md mx-auto rounded-[34px] bg-card/95 backdrop-blur-xl border border-border/60 shadow-[0_12px_36px_-10px_color-mix(in_oklab,var(--cocoa)_45%,transparent)]">
           <div className="grid grid-cols-5 items-center px-2 py-2">
-            <TabBtn label="Home" icon={<Home className="w-[22px] h-[22px]" />} active={active === "home"} onClick={onHome} />
-            <TabBtn label="Catering" icon={<ChefHat className="w-[22px] h-[22px]" />} active={active === "catering"} onClick={onCatering} beta />
+            <TabBtn label="Home" icon={<Home className="w-[22px] h-[22px]" />} active={shown === "home"} onActivate={mk("home", onHome)} />
+            <TabBtn label="Catering" icon={<ChefHat className="w-[22px] h-[22px]" />} active={shown === "catering"} onActivate={mk("catering", onCatering)} beta />
             <TabBtn
               label="Orders"
               icon={<ClipboardList className="w-[22px] h-[22px]" />}
-              active={active === "orders"}
-              onClick={onOrders}
+              active={shown === "orders"}
+              onActivate={mk("orders", onOrders)}
               badge={ordersBadge}
             />
-            <TabBtn label="Offers" icon={<Tag className="w-[22px] h-[22px]" />} active={active === "offers"} onClick={onOffers} />
+            <TabBtn label="Offers" icon={<Tag className="w-[22px] h-[22px]" />} active={shown === "offers"} onActivate={mk("offers", onOffers)} />
             <TabBtn
               label="Account"
               icon={<UserIcon className="w-[22px] h-[22px]" />}
-              active={active === "account"}
-              onClick={onAccount}
+              active={shown === "account"}
+              onActivate={mk("account", onAccount)}
               badge={unreadCount}
             />
           </div>
@@ -77,24 +93,38 @@ function TabBtn({
   label,
   icon,
   active,
-  onClick,
+  onActivate,
   badge,
   beta,
 }: {
   label: string;
   icon: React.ReactNode;
   active?: boolean;
-  onClick: () => void;
+  onActivate: () => void;
   badge?: number;
   beta?: boolean;
 }) {
+  // Fire on pointerdown so there is zero perceptible tap delay on touch
+  // devices; suppress the follow-up click so we never navigate twice.
+  const firedRef = useRef(false);
+
   return (
     <button
-      onClick={() => {
-        haptic();
-        onClick();
+      type="button"
+      onPointerDown={(e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        firedRef.current = true;
+        onActivate();
       }}
-      className={`relative flex flex-col items-center justify-center gap-1 rounded-[24px] py-2 transition-all duration-200 active:scale-95 ${
+      onClick={() => {
+        if (firedRef.current) {
+          firedRef.current = false;
+          return;
+        }
+        onActivate();
+      }}
+      style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
+      className={`relative flex flex-col items-center justify-center gap-1 rounded-[24px] py-2 transition-colors duration-100 active:scale-95 ${
         active ? "text-primary bg-primary/12" : "text-cocoa/70 hover:text-cocoa"
       }`}
       aria-label={label}
@@ -120,3 +150,4 @@ function TabBtn({
     </button>
   );
 }
+
