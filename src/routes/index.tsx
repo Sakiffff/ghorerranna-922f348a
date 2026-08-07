@@ -2452,6 +2452,8 @@ function ChefsGrid({
   allChefs: ChefRow[];
   loading: boolean;
   search: string;
+  areaLabel?: string | null;
+
   setSearch: (v: string) => void;
   filter: Filter;
   setFilter: (f: Filter) => void;
