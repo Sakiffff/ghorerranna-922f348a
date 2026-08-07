@@ -614,6 +614,8 @@ function Index() {
         allChefs={allChefs}
         loading={catalogLoading}
         search={search}
+        areaLabel={areaMatch?.label ?? null}
+
         setSearch={setSearch}
         filter={filter}
         setFilter={setFilter}
