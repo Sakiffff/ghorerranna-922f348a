@@ -106,6 +106,7 @@ import { DishChatButton } from "@/components/dish-chat";
 import { CateringItemDialog, MealPlanDialog, type ChefDish } from "@/components/chef-catering-plans";
 import { getOptimizedImageSrcSet, getOptimizedImageUrl } from "@/lib/image";
 import { MealCollections } from "@/components/meal-collections";
+import { foodTextMatches } from "@/lib/food-search";
 import { collectionOf, type MealCollection } from "@/lib/meal-collection";
 import { resolveAreaQuery, chefDistanceFrom } from "@/lib/area-search";
 import { lookupCoords } from "@/lib/geo-lookup";
@@ -466,9 +467,8 @@ function Index() {
       if (chefTab === "Discover" && type !== "discover") return false;
       if (showFavsOnly && !favorites.has(d.id)) return false;
       if (search && !areaMatch) {
-        const q = search.toLowerCase();
-        const hay = `${d.name} ${d.chef.name} ${d.chef.area} ${d.chef.address ?? ""} ${(d.chef.categories ?? []).join(" ")} ${d.cuisine ?? ""} ${d.description ?? ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        const hay = `${d.name} ${d.chef.name} ${d.chef.area} ${d.chef.address ?? ""} ${(d.chef.categories ?? []).join(" ")} ${d.cuisine ?? ""} ${d.description ?? ""}`;
+        if (!foodTextMatches(hay, search)) return false;
       }
       if (cuisine !== "All" && !dishMatchesCategory(d, cuisine)) return false;
       if (collection !== "All" && collectionOf(d) !== collection) return false;
@@ -1030,7 +1030,7 @@ function Nav({
     const chefsMap = new Map<string, Suggestion>();
     const areasMap = new Map<string, Suggestion>();
     for (const d of searchPool) {
-      if (d.name.toLowerCase().includes(q)) {
+      if (foodTextMatches(`${d.name} ${d.description ?? ""} ${d.cuisine ?? ""}`, q)) {
         dishes.push({ kind: "dish", label: d.name, sub: `${d.chef.name} • ${d.chef.area}`, dish: d });
       }
       if (d.chef.name.toLowerCase().includes(q) && !chefsMap.has(d.chef.id)) {
