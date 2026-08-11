@@ -58,13 +58,58 @@ const LUNCH_DINNER_KW = [
   "raater", "দুপুরের", "রাতের", "shorshe", "vuna", "bhuna",
 ];
 
+// Words that only LOOK sweet. "Mishti kumra" is pumpkin, "mishti alu" is sweet
+// potato — both are savoury vegetables, never desserts. We blank these out
+// before any dessert scoring happens.
+const SWEET_FALSE_FRIENDS = [
+  "mishti kumra", "misti kumra", "mishti kumro", "misti kumro", "mishti komra",
+  "মিষ্টি কুমড়া", "মিষ্টি কুমড়ো", "মিস্টি কুমড়া",
+  "mishti alu", "misti alu", "mishti aloo", "misti aloo", "মিষ্টি আলু",
+  "mishti morich", "মিষ্টি মরিচ", "sweet pumpkin", "sweet potato", "sweet corn",
+  "sweet and sour", "sweet & sour", "sweet chilli", "sweet chili", "sweet lassi",
+  "doi begun", "দই বেগুন", "doi bhorta", "doi ilish", "দই ইলিশ",
+];
+
+// Breads + their sides are breakfast in Bangladesh, always. These win outright.
+const BREAKFAST_LOCKS = [
+  "roti", "ruti", "রুটি", "chapati", "chapoti", "চাপাতি",
+  "paratha", "porota", "parota", "poratha", "পরোটা", "পড়োটা",
+  "luchi", "লুচি", "naan", "নান", "bakorkhani", "বাকরখানি",
+  "bhaji", "vaji", "ভাজি", "bhorta", "ভর্তা", "dim", "ডিম", "egg",
+  "omelette", "omelet", "ওমলেট", "suji", "সুজি", "halua", "হালুয়া",
+  "chira", "চিড়া", "panta", "পান্তা", "shokaler", "সকালের",
+];
+
+// Breads only lose to something that is unmistakably a sweet or a full meal.
+const BREAKFAST_LOCK_OVERRIDES = [
+  "cake", "কেক", "pastry", "ice cream", "pudding", "rosogolla", "রসগোল্লা",
+  "biriyani", "biryani", "বিরিয়ানি", "kacchi", "কাচ্চি", "tehari", "তেহারি",
+  "polao", "pulao", "পোলাও",
+];
+
 function normalize(...parts: (string | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ").toLowerCase();
 }
 
+/** Strip misleading "sweet" phrases so pumpkin never lands in Desserts. */
+function scrub(hay: string): string {
+  let out = hay;
+  for (const f of SWEET_FALSE_FRIENDS) out = out.split(f).join(" ");
+  return out;
+}
+
+const ASCII = /^[\x20-\x7e]+$/;
+
+/** Whole-word match for latin keywords, substring for Bangla script. */
+function hasWord(hay: string, kw: string): boolean {
+  if (!ASCII.test(kw)) return hay.includes(kw);
+  const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`, "i").test(hay);
+}
+
 function hits(hay: string, kws: string[]): number {
   let n = 0;
-  for (const k of kws) if (hay.includes(k)) n++;
+  for (const k of kws) if (hasWord(hay, k)) n++;
   return n;
 }
 
@@ -78,13 +123,24 @@ export function guessMealCollection(input: {
   cuisine?: string | null;
   meal_type?: string | null;
 }): MealCollection {
-  const hay = normalize(input.name, input.description, input.cuisine);
+  const nameHay = scrub(normalize(input.name));
+  const hay = scrub(normalize(input.name, input.description, input.cuisine));
+
+  // Bread / egg / bhaji style food is breakfast unless it's clearly a sweet
+  // or a rice-based full meal.
+  if (
+    hits(nameHay, BREAKFAST_LOCKS) > 0 &&
+    hits(nameHay, BREAKFAST_LOCK_OVERRIDES) === 0 &&
+    (input.meal_type ?? "").toLowerCase() !== "snack"
+  ) {
+    return "Breakfast";
+  }
 
   const scores: Array<[MealCollection, number]> = [
-    ["Desserts", hits(hay, DESSERT_KW) * 3],
-    ["Snacks", hits(hay, SNACK_KW) * 2.5],
-    ["Breakfast", hits(hay, BREAKFAST_KW) * 2],
-    ["Lunch & Dinner", hits(hay, LUNCH_DINNER_KW) * 2],
+    ["Desserts", hits(hay, DESSERT_KW) * 3 + hits(nameHay, DESSERT_KW) * 2],
+    ["Snacks", hits(hay, SNACK_KW) * 2.5 + hits(nameHay, SNACK_KW) * 2],
+    ["Breakfast", hits(hay, BREAKFAST_KW) * 2 + hits(nameHay, BREAKFAST_KW) * 2],
+    ["Lunch & Dinner", hits(hay, LUNCH_DINNER_KW) * 2 + hits(nameHay, LUNCH_DINNER_KW) * 2],
   ];
 
   // Chef-declared meal type is a strong hint when present.
@@ -97,6 +153,7 @@ export function guessMealCollection(input: {
   if (scores[0][1] <= 0) return "Lunch & Dinner";
   return scores[0][0];
 }
+
 
 /** Stored AI category when available, otherwise the keyword guess. */
 export function collectionOf(dish: {
