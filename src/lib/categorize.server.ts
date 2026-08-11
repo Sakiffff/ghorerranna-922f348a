@@ -24,7 +24,10 @@ For each item choose exactly ONE meal collection: "Breakfast", "Lunch & Dinner",
 
 Rules:
 - Use the name, description, the photo, the chef's area/region and local eating habits together — never the name alone.
-- Understand English, Bangla (বাংলা), Banglish and misspellings. "Paratha" / "Porota" / "পরোটা" are the same food; "Mishti" / "মিষ্টি" is a dessert.
+- Understand English, Bangla (বাংলা), Banglish and misspellings. "Paratha" / "Porota" / "পরোটা" are the same food.
+- Breads (roti / ruti / রুটি / paratha / porota / পরোটা / luchi / naan) and their usual sides (bhaji/ভাজি, dim/ডিম/egg, bhorta, small light curries, suji, halua) are ALWAYS "Breakfast".
+- Beware false sweets: "mishti kumra" / "মিষ্টি কুমড়া" is pumpkin, "mishti alu" is sweet potato, "doi begun" is an eggplant curry — savoury dishes, NOT desserts. Use "Desserts" only for real sweet dishes.
+- Rice-based full meals (biriyani, tehari, polao, bhat with curry, khichuri) are "Lunch & Dinner".
 - Judge by how the food is normally eaten in that region, not by a rigid global rule.
 - Always return a category, plus a confidence between 0 and 1.`;
 
