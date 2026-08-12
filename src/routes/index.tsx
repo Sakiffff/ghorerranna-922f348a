@@ -1227,6 +1227,38 @@ function Nav({
           </div>
         </div>
 
+        <Dialog open={showCallDialog} onOpenChange={setShowCallDialog}>
+          <DialogContent className="sm:max-w-xs rounded-3xl p-0 overflow-hidden border-none bg-cream">
+            <div className="bg-primary px-5 py-4">
+              <DialogTitle className="text-cream font-display font-black text-lg leading-tight">
+                Want to order manually?
+              </DialogTitle>
+            </div>
+            <div className="px-5 py-4 space-y-4">
+              <DialogDescription className="text-sm text-cocoa/80">
+                We'll dial <span className="font-bold text-cocoa">01533163970</span> so you can place your order over the phone.
+              </DialogDescription>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="flex-1 rounded-full border-border/70 text-cocoa hover:bg-background"
+                  onClick={() => setShowCallDialog(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  className="flex-1 rounded-full bg-primary hover:bg-primary/90 text-cream font-bold"
+                  onClick={() => {
+                    setShowCallDialog(false);
+                    window.location.href = "tel:01533163970";
+                  }}
+                >
+                  Yes
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </header>
   );
