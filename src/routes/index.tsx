@@ -914,6 +914,7 @@ function Nav({
   const [open, setOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
   const [showSuggest, setShowSuggest] = useState(false);
+  const [showCallDialog, setShowCallDialog] = useState(false);
   // Extract just the area (first segment) for the compact pill
   const shortLocation = location.split(",")[0]?.trim() || location;
   const [scrolled, setScrolled] = useState(false);
@@ -1184,6 +1185,19 @@ function Nav({
           </div>
         </div>
 
+        {/* Manual-order call strip — only visible once the header collapses / scrolls down */}
+        {scrolled && (
+          <button
+            type="button"
+            onClick={() => setShowCallDialog(true)}
+            className="w-full mt-1 py-1.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold text-cocoa bg-cream/90 border-t border-border/40 hover:bg-cream transition-colors"
+            aria-label="To order manually call 01533163970"
+          >
+            <Phone className="w-3 h-3 text-primary" />
+            <span>To Order Manually Call: 01533163970</span>
+          </button>
+        )}
+
         {/* The expanded search adds 52px while the matching negative margin keeps
             the sticky layout height unchanged. It therefore drops over the orange
             hero instead of moving the page or pulling the scroll position. */}
@@ -1213,6 +1227,38 @@ function Nav({
           </div>
         </div>
 
+        <Dialog open={showCallDialog} onOpenChange={setShowCallDialog}>
+          <DialogContent className="sm:max-w-xs rounded-3xl p-0 overflow-hidden border-none bg-cream">
+            <div className="bg-primary px-5 py-4">
+              <DialogTitle className="text-cream font-display font-black text-lg leading-tight">
+                Want to order manually?
+              </DialogTitle>
+            </div>
+            <div className="px-5 py-4 space-y-4">
+              <DialogDescription className="text-sm text-cocoa/80">
+                We'll dial <span className="font-bold text-cocoa">01533163970</span> so you can place your order over the phone.
+              </DialogDescription>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="flex-1 rounded-full border-border/70 text-cocoa hover:bg-background"
+                  onClick={() => setShowCallDialog(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  className="flex-1 rounded-full bg-primary hover:bg-primary/90 text-cream font-bold"
+                  onClick={() => {
+                    setShowCallDialog(false);
+                    window.location.href = "tel:01533163970";
+                  }}
+                >
+                  Yes
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </header>
   );
