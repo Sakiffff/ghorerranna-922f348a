@@ -914,6 +914,7 @@ function Nav({
   const [open, setOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
   const [showSuggest, setShowSuggest] = useState(false);
+  const [showCallDialog, setShowCallDialog] = useState(false);
   // Extract just the area (first segment) for the compact pill
   const shortLocation = location.split(",")[0]?.trim() || location;
   const [scrolled, setScrolled] = useState(false);
