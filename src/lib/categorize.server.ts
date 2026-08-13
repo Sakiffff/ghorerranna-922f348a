@@ -20,9 +20,10 @@ export type Categorization = {
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
 const SYSTEM = `You categorize home-cooked food items for a Bangladeshi home-food marketplace (GhorerRanna, mostly Dhaka).
-For each item choose exactly ONE meal collection: "Breakfast", "Lunch & Dinner", "Snacks" or "Desserts".
+For each item choose exactly ONE meal collection: "Dala Deals", "Breakfast", "Lunch & Dinner", "Snacks" or "Desserts".
 
 Rules:
+- Anything whose name or description mentions "dala" / "ডালা" (a big shared feast tray, e.g. "Dala 2 (8 people)", "১০ জন এর ডালা") is ALWAYS "Dala Deals".
 - Use the name, description, the photo, the chef's area/region and local eating habits together — never the name alone.
 - Understand English, Bangla (বাংলা), Banglish and misspellings. "Paratha" / "Porota" / "পরোটা" are the same food.
 - Breads (roti / ruti / রুটি / paratha / porota / পরোটা / luchi / naan) and their usual sides (bhaji/ভাজি, dim/ডিম/egg, bhorta, small light curries, suji, halua) are ALWAYS "Breakfast".
