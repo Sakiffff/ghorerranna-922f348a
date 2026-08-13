@@ -177,9 +177,12 @@ export function collectionOf(dish: {
   meal_type?: string | null;
   meal_collection?: string | null;
 }): MealCollection {
+  // Dala listings always win over whatever was stored previously.
+  if (isDalaDish(dish)) return "Dala Deals";
   const stored = dish.meal_collection;
   if (stored && (MEAL_COLLECTIONS as readonly string[]).includes(stored)) {
     return stored as MealCollection;
   }
+
   return guessMealCollection(dish);
 }
