@@ -64,6 +64,7 @@
   --color-leaf: var(--leaf);
   --color-cocoa: var(--cocoa);
   --color-cream: var(--cream);
+  --color-tint-dala: var(--tint-dala);
   --color-tint-breakfast: var(--tint-breakfast);
   --color-tint-lunch: var(--tint-lunch);
   --color-tint-snacks: var(--tint-snacks);
@@ -82,6 +83,7 @@
   --leaf: oklch(0.62 0.13 145);
   --cocoa: oklch(0.32 0.05 50);
   --cream: oklch(0.97 0.02 85);
+  --tint-dala: oklch(0.30 0.08 45);
   --tint-breakfast: oklch(0.42 0.09 60);
   --tint-lunch: oklch(0.34 0.11 30);
   --tint-snacks: oklch(0.36 0.09 150);
