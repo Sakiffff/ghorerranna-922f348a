@@ -26,3 +26,14 @@ describe("meal collection categorization", () => {
     expect(collectionOf({ name: "Fuchka", meal_collection: null })).toBe("Snacks");
   });
 });
+
+describe("Dala Deals collection", () => {
+  it("captures every dala listing, in English and Bangla, over any stored value", () => {
+    expect(guessMealCollection({ name: "Dala 2 (8 people)" })).toBe("Dala Deals");
+    expect(guessMealCollection({ name: "Dala1 (4 people)" })).toBe("Dala Deals");
+    expect(guessMealCollection({ name: "১০ জন এর ডালা" })).toBe("Dala Deals");
+    expect(guessMealCollection({ name: "বিফ বিরিয়ানির ডালা ১০ জনের" })).toBe("Dala Deals");
+    expect(collectionOf({ name: "Superb Dala Blast!", meal_collection: "Lunch & Dinner" })).toBe("Dala Deals");
+    expect(MEAL_COLLECTIONS[0]).toBe("Dala Deals");
+  });
+});

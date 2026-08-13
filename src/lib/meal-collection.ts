@@ -4,15 +4,24 @@
 // lands we fall back to a fast multilingual keyword guess so the UI is
 // never empty.
 
-export const MEAL_COLLECTIONS = ["Breakfast", "Lunch & Dinner", "Snacks", "Desserts"] as const;
+export const MEAL_COLLECTIONS = ["Dala Deals", "Breakfast", "Lunch & Dinner", "Snacks", "Desserts"] as const;
 export type MealCollection = (typeof MEAL_COLLECTIONS)[number];
 
 export const COLLECTION_META: Record<MealCollection, { emoji: string; tagline: string }> = {
+  "Dala Deals": { emoji: "🍽️", tagline: "Most-ordered feast trays — best value on GhorerRanna" },
   Breakfast: { emoji: "🍳", tagline: "Morning plates, parathas & cha" },
   "Lunch & Dinner": { emoji: "🍛", tagline: "Full meals cooked at home" },
   Snacks: { emoji: "🍟", tagline: "Bikaler nasta & street bites" },
   Desserts: { emoji: "🍰", tagline: "Mishti, payesh & sweet endings" },
 };
+
+/** A "dala" is a big shared feast tray — our best-selling, best-value listing. */
+const DALA_RE = /dala|ডালা/i;
+
+export function isDalaDish(input: { name?: string | null; description?: string | null }): boolean {
+  return DALA_RE.test(input.name ?? "") || DALA_RE.test(input.description ?? "");
+}
+
 
 const DESSERT_KW = [
   "dessert", "sweet", "mishti", "misti", "মিষ্টি", "doi", "দই", "yogurt", "curd",
@@ -123,8 +132,13 @@ export function guessMealCollection(input: {
   cuisine?: string | null;
   meal_type?: string | null;
 }): MealCollection {
+  // Feast trays ("dala" / "ডালা") always belong to Dala Deals.
+  if (isDalaDish(input)) return "Dala Deals";
+
   const nameHay = scrub(normalize(input.name));
   const hay = scrub(normalize(input.name, input.description, input.cuisine));
+
+
 
   // Bread / egg / bhaji style food is breakfast unless it's clearly a sweet
   // or a rice-based full meal.
@@ -163,9 +177,12 @@ export function collectionOf(dish: {
   meal_type?: string | null;
   meal_collection?: string | null;
 }): MealCollection {
+  // Dala listings always win over whatever was stored previously.
+  if (isDalaDish(dish)) return "Dala Deals";
   const stored = dish.meal_collection;
   if (stored && (MEAL_COLLECTIONS as readonly string[]).includes(stored)) {
     return stored as MealCollection;
   }
+
   return guessMealCollection(dish);
 }

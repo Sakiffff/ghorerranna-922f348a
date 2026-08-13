@@ -116,6 +116,7 @@ import { useCart } from "@/lib/cart";
 import { supabase } from "@/integrations/supabase/client";
 import { getAdminBkash } from "@/lib/config.functions";
 import icon3dOffers from "@/assets/icon3d-offers.png";
+import icon3dDala from "@/assets/icon-3d-dala.png";
 import icon3dBreakfast from "@/assets/icon3d-breakfast.png";
 import icon3dLunchDinner from "@/assets/icon3d-lunch-dinner.png";
 import icon3dSnacks from "@/assets/icon3d-snacks.png";
@@ -1749,6 +1750,7 @@ function MenuRow({
 
 const HERO_SHORTCUTS: { label: string; short: string; img: string; target: string; to?: string }[] = [
   { label: "Offers", short: "Offers", img: icon3dOffers, target: "", to: "/offers" },
+  { label: "Dala Deals", short: "Dala Deals", img: icon3dDala, target: "collection-dala-deals" },
   { label: "Breakfast", short: "Breakfast", img: icon3dBreakfast, target: "collection-breakfast" },
   { label: "Lunch / Dinner", short: "Lunch/Dinner", img: icon3dLunchDinner, target: "collection-lunch-dinner" },
   { label: "Snacks", short: "Snacks", img: icon3dSnacks, target: "collection-snacks" },
@@ -1774,7 +1776,7 @@ function HeroShortcuts() {
 
   return (
     <div className="relative -mt-5 rounded-t-[1.5rem] bg-background pt-3 pb-1" data-testid="hero-shortcuts">
-      <div className="grid grid-cols-5 gap-1 px-2">
+      <div className="grid grid-cols-6 gap-1 px-2">
         {HERO_SHORTCUTS.map((s) => {
           const inner = (
             <>

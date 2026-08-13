@@ -10,8 +10,10 @@ import collectionBreakfast from "@/assets/collection-breakfast.jpg";
 import collectionLunchDinner from "@/assets/collection-lunch-dinner.jpg";
 import collectionSnacks from "@/assets/collection-snacks.jpg";
 import collectionDesserts from "@/assets/collection-desserts.jpg";
+import collectionDala from "@/assets/collection-dala.jpg";
 
 const BANNERS: Record<MealCollection, string> = {
+  "Dala Deals": collectionDala,
   Breakfast: collectionBreakfast,
   "Lunch & Dinner": collectionLunchDinner,
   Snacks: collectionSnacks,
@@ -20,6 +22,11 @@ const BANNERS: Record<MealCollection, string> = {
 
 /** Each collection gets its own colour identity instead of the same brown wash. */
 const BANNER_TINT: Record<MealCollection, { overlay: string; edge: string; rule: string }> = {
+  "Dala Deals": {
+    overlay: "bg-gradient-to-r from-tint-dala/92 via-tint-dala/55 to-tint-dala/5",
+    edge: "from-tint-dala/70",
+    rule: "via-tint-dala/25",
+  },
   Breakfast: {
     overlay: "bg-gradient-to-r from-tint-breakfast/92 via-tint-breakfast/55 to-tint-breakfast/5",
     edge: "from-tint-breakfast/70",
@@ -41,6 +48,7 @@ const BANNER_TINT: Record<MealCollection, { overlay: string; edge: string; rule:
     rule: "via-tint-desserts/25",
   },
 };
+
 
 const CollectionCard = memo(function CollectionCard({
   dish,
