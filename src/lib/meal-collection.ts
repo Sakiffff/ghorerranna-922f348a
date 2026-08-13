@@ -132,8 +132,13 @@ export function guessMealCollection(input: {
   cuisine?: string | null;
   meal_type?: string | null;
 }): MealCollection {
+  // Feast trays ("dala" / "ডালা") always belong to Dala Deals.
+  if (isDalaDish(input)) return "Dala Deals";
+
   const nameHay = scrub(normalize(input.name));
   const hay = scrub(normalize(input.name, input.description, input.cuisine));
+
+
 
   // Bread / egg / bhaji style food is breakfast unless it's clearly a sweet
   // or a rice-based full meal.
