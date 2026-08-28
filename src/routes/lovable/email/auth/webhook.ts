@@ -31,9 +31,9 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "ghorerranna"
+const SITE_NAME = "Ghorer Ranna"
 const SENDER_DOMAIN = "notify.ghorerrannaapp.com"
-const ROOT_DOMAIN = "ghorerrannaapp.com"
+const ROOT_DOMAIN = "www.ghorerrannaapp.com"
 const FROM_DOMAIN = "ghorerrannaapp.com"
 
 function redactEmail(email: string | null | undefined): string {
