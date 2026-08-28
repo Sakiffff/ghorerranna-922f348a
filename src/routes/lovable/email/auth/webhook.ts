@@ -190,13 +190,10 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
 
         if (enqueueError) {
           console.error('Failed to enqueue auth email', { error: enqueueError, run_id, emailType })
-          await supabase.from('email_send_log').insert({
-            message_id: messageId,
-            template_name: emailType,
-            recipient_email: payload.data.email,
+          await supabase.from('email_send_log').update({
             status: 'failed',
             error_message: 'Failed to enqueue email',
-          })
+          }).eq('message_id', messageId)
           return Response.json(
             { error: 'Failed to enqueue email' },
             { status: 500 }
