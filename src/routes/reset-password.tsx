@@ -31,20 +31,28 @@ function ResetPasswordPage() {
 
   useEffect(() => {
     let unsub: (() => void) | undefined;
+    const query = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const isRecoveryLink =
+      query.get("type") === "recovery" ||
+      hash.get("type") === "recovery" ||
+      query.has("code") ||
+      hash.has("access_token");
 
     // Supabase fires PASSWORD_RECOVERY immediately when the user lands here
     // from the email link.
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && session)) {
+      if (event === "PASSWORD_RECOVERY" || (isRecoveryLink && event === "SIGNED_IN" && session)) {
         setHasRecovery(true);
       }
     });
     unsub = () => data.subscription.unsubscribe();
 
     // Also handle the case where the session is already present (e.g. the
-    // user reloaded the reset page).
+    // user reloaded a genuine reset link). A normal signed-in session alone
+    // must never unlock the recovery-only password form.
     supabase.auth.getSession().then(({ data: s }) => {
-      if (s.session) setHasRecovery(true);
+      if (isRecoveryLink && s.session) setHasRecovery(true);
       setReady(true);
     });
 

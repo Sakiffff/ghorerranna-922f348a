@@ -31,9 +31,9 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "ghorerranna"
+const SITE_NAME = "Ghorer Ranna"
 const SENDER_DOMAIN = "notify.ghorerrannaapp.com"
-const ROOT_DOMAIN = "ghorerrannaapp.com"
+const ROOT_DOMAIN = "www.ghorerrannaapp.com"
 const FROM_DOMAIN = "ghorerrannaapp.com"
 
 function redactEmail(email: string | null | undefined): string {
@@ -190,13 +190,10 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
 
         if (enqueueError) {
           console.error('Failed to enqueue auth email', { error: enqueueError, run_id, emailType })
-          await supabase.from('email_send_log').insert({
-            message_id: messageId,
-            template_name: emailType,
-            recipient_email: payload.data.email,
+          await supabase.from('email_send_log').update({
             status: 'failed',
             error_message: 'Failed to enqueue email',
-          })
+          }).eq('message_id', messageId)
           return Response.json(
             { error: 'Failed to enqueue email' },
             { status: 500 }

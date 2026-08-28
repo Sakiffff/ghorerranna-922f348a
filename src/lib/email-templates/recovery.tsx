@@ -6,17 +6,20 @@ import { EmailShell, bodyText, primaryButton, smallNote } from './brand'
 
 interface RecoveryEmailProps {
   siteName: string
+  siteUrl?: string
   confirmationUrl: string
 }
 
 export const RecoveryEmail = ({
   siteName,
+  siteUrl,
   confirmationUrl,
 }: RecoveryEmailProps) => (
   <EmailShell
     preview={`Reset your password for ${siteName}`}
     heading="Reset your password"
     siteName={siteName}
+    siteUrl={siteUrl}
   >
     <Text style={bodyText}>
       We received a request to reset your password for {siteName}. Tap the

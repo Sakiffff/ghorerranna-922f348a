@@ -59,6 +59,8 @@ describe("auth email webhook wiring", () => {
   it("uses the verified sender subdomain", () => {
     expect(webhookSrc).toContain('SENDER_DOMAIN = "notify.ghorerrannaapp.com"');
     expect(webhookSrc).toContain('FROM_DOMAIN = "ghorerrannaapp.com"');
+    expect(webhookSrc).toContain('SITE_NAME = "Ghorer Ranna"');
+    expect(webhookSrc).toContain('ROOT_DOMAIN = "www.ghorerrannaapp.com"');
   });
 
   it("enqueues into the auth_emails queue instead of sending inline", () => {
