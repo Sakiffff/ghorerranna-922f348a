@@ -41,6 +41,8 @@ function PlanStatusPage() {
   const [signup, setSignup] = useState<Signup | null>(null);
   const [busy, setBusy] = useState(true);
   const [chefCount, setChefCount] = useState<number | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelled, setCancelled] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth", replace: true });
