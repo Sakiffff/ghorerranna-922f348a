@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { BrandedLoader } from "@/components/branded-loader";
 import { SuccessCheck } from "@/components/success-check";
+import { InstallAppButton } from "@/components/install-app-button";
 import { toast } from "sonner";
 import mascot from "@/assets/chef-mascot-thumbsup.png.asset.json";
 import logo from "@/assets/logo.png";
@@ -37,7 +38,7 @@ type Signup = {
 };
 
 function PlanStatusPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const [signup, setSignup] = useState<Signup | null>(null);
   const [busy, setBusy] = useState(true);
@@ -139,6 +140,7 @@ function PlanStatusPage() {
               Browse {chefCount ?? ""} chefs
             </Button>
           </Link>
+          <InstallAppButton variant="quiet" alwaysShow />
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-4 text-[13px]">
@@ -154,7 +156,10 @@ function PlanStatusPage() {
           )}
           <button
             type="button"
-            onClick={() => supabase.auth.signOut().then(() => navigate({ to: "/auth", replace: true }))}
+            onClick={async () => {
+              await signOut();
+              navigate({ to: "/auth", replace: true });
+            }}
             className="text-ink-subtle transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Sign out

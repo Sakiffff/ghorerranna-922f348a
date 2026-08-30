@@ -74,7 +74,7 @@ function isDesktopChromiumLike() {
   return /Chrome|Chromium|Edg|OPR|Brave/i.test(u);
 }
 
-export function InstallAppButton({ variant = "header", alwaysShow = false }: { variant?: "header" | "inline"; alwaysShow?: boolean }) {
+export function InstallAppButton({ variant = "header", alwaysShow = false }: { variant?: "header" | "inline" | "quiet"; alwaysShow?: boolean }) {
   const [deferred, setDeferred] = useState<BIPEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -171,6 +171,8 @@ export function InstallAppButton({ variant = "header", alwaysShow = false }: { v
   const buttonClass =
     variant === "header"
       ? "inline-flex items-center justify-center w-10 h-10 rounded-full text-cream hover:text-cream/85 active:scale-95 transition"
+      : variant === "quiet"
+      ? "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-line bg-white text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       : "group relative inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-gradient-to-br from-primary via-mango to-turmeric text-cream font-bold text-sm shadow-xl shadow-primary/30 hover:shadow-2xl hover:scale-[1.02] active:scale-95 transition-all";
 
   const showIOSHelp = isIOS();
@@ -184,6 +186,11 @@ export function InstallAppButton({ variant = "header", alwaysShow = false }: { v
       <button onClick={handleClick} className={buttonClass} aria-label="Install Ghorer Ranna app">
         {variant === "header" ? (
           <Download className="w-[22px] h-[22px]" strokeWidth={2} />
+        ) : variant === "quiet" ? (
+          <>
+            <Download className="w-4 h-4" />
+            <span>Download app</span>
+          </>
         ) : (
           <>
             <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
