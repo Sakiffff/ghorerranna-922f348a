@@ -72,6 +72,20 @@
   --font-display: "Plus Jakarta Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-rounded: "Quicksand", "Plus Jakarta Sans", ui-rounded, system-ui, sans-serif;
+
+  /* Product UI (subscription experience): neutral system stack + restrained
+     brand palette. Used by the new landing / setup / plan / chefs / admin
+     surfaces so they read like a production app, not a demo. */
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Hind Siliguri", sans-serif;
+  --color-brand: oklch(0.742 0.157 66.5);
+  --color-brand-hover: oklch(0.686 0.148 66);
+  --color-brand-tint: oklch(0.972 0.024 80);
+  --color-line: oklch(0.922 0.004 250);
+  --color-line-strong: oklch(0.87 0.006 250);
+  --color-ink: oklch(0.22 0.005 250);
+  --color-ink-muted: oklch(0.46 0.008 250);
+  --color-ink-subtle: oklch(0.62 0.008 250);
+  --color-surface-muted: oklch(0.975 0.002 250);
 }
 
 :root {
