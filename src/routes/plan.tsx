@@ -129,8 +129,8 @@ function PlanStatusPage() {
 
           <h1 className="mt-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
             {cancelled
-              ? `${userName(user)}, your plan is cancelled.`
-              : `${userName(user)}, you're on our waitlist.`}
+              ? `${userName(user, signup.contact_name)}, your plan is cancelled.`
+              : `${userName(user, signup.contact_name)}, you're on our waitlist.`}
           </h1>
           <p className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
             {cancelled
