@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chefCommissionPct, splitForChef } from "@/routes/admin";
+import { chefCommissionPct, splitForChef } from "@/routes/old-admin";
 
 describe("admin payouts commission split", () => {
   it("uses the default platform commission for a regular chef", () => {

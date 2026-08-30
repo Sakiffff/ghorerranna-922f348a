@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { chefPhoto } from "@/lib/chef-photo";
+import { getChefAvatarUrl } from "@/lib/chef-photo";
 import { ArrowLeft, MapPin, Star } from "lucide-react";
 
 export const Route = createFileRoute("/chefs")({
@@ -78,7 +78,7 @@ function ChefsPage() {
               className="flex items-center gap-3.5 rounded-2xl border border-neutral-200 p-3.5 text-left transition-colors hover:border-[#F09602]/60"
             >
               <img
-                src={chefPhoto(c.photo_url)}
+                src={getChefAvatarUrl(c.photo_url)}
                 alt={c.name ?? "Home chef"}
                 loading="lazy"
                 className="h-14 w-14 shrink-0 rounded-full object-cover"
@@ -112,7 +112,7 @@ function ChefsPage() {
           {open && (
             <div className="text-center">
               <img
-                src={chefPhoto(open.photo_url)}
+                src={getChefAvatarUrl(open.photo_url)}
                 alt={open.name ?? "Home chef"}
                 className="mx-auto h-24 w-24 rounded-full object-cover"
               />
