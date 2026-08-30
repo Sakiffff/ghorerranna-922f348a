@@ -94,7 +94,7 @@ function LandingPage() {
           ))}
         </ul>
 
-        <Link to="/auth" className="mt-8 block">
+        <Link to="/auth" search={{ tab: "signup" }} className="mt-8 block">
           <Button
             className="h-12 w-full rounded-[8px] bg-brand text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover active:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
