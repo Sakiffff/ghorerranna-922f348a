@@ -398,6 +398,41 @@ function SetupPage() {
               </div>
             </Question>
           )}
+
+          {step === 5 && (
+            <Question title="Where should we deliver?" sub="We'll share this with your home chef only.">
+              <div className="space-y-2.5">
+                <Field label="Full name">
+                  <Input
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value.slice(0, 100))}
+                    placeholder="Your name"
+                    autoComplete="name"
+                    className="h-11 rounded-[8px] border-line text-[13.5px]"
+                  />
+                </Field>
+                <Field label="Phone number">
+                  <Input
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value.slice(0, 20))}
+                    placeholder="01XXXXXXXXX"
+                    type="tel"
+                    autoComplete="tel"
+                    className="h-11 rounded-[8px] border-line text-[13.5px]"
+                  />
+                </Field>
+                <Field label="Delivery address">
+                  <Input
+                    value={contactAddress}
+                    onChange={(e) => setContactAddress(e.target.value.slice(0, 300))}
+                    placeholder="House, road, area"
+                    autoComplete="street-address"
+                    className="h-11 rounded-[8px] border-line text-[13.5px]"
+                  />
+                </Field>
+              </div>
+            </Question>
+          )}
         </div>
       </main>
 
