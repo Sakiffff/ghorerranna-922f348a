@@ -48,7 +48,7 @@ function PlanStatusPage() {
   const navigate = useNavigate();
   const [signup, setSignup] = useState<Signup | null>(null);
   const [busy, setBusy] = useState(true);
-  const [chefCount, setChefCount] = useState<number | null>(null);
+  
   const [cancelling, setCancelling] = useState(false);
   const [cancelled, setCancelled] = useState(false);
   const [showSuccess, setShowSuccess] = useState(true);
@@ -67,18 +67,14 @@ function PlanStatusPage() {
     if (!user) return;
     let alive = true;
     (async () => {
-      const [{ data }, { count }] = await Promise.all([
-        supabase
-          .from("meal_signups")
-          .select("*")
-          .eq("user_id", user.id)
-          .order("created_at", { ascending: false })
-          .limit(1),
-        supabase.from("chefs_public").select("id", { count: "exact", head: true }),
-      ]);
+      const { data } = await supabase
+        .from("meal_signups")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1);
       if (!alive) return;
       const row = (data?.[0] as (Signup & { cancel_requested_at?: string | null }) | undefined) ?? null;
-      setChefCount(count ?? null);
       setSignup(row);
       setCancelled(Boolean(row?.cancel_requested_at));
       setBusy(false);
@@ -117,7 +113,7 @@ function PlanStatusPage() {
 
       <main className="flex flex-1 flex-col items-center justify-center">
         <div className="w-full max-w-xs text-center">
-          <img src={mascot.url} alt="" className="mx-auto h-28 w-28 object-contain" loading="eager" />
+          <img src={mascot.url} alt="" className="mx-auto h-36 w-36 object-contain" loading="eager" />
 
           <h1 className="mt-6 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
             {cancelled ? "Your plan is cancelled." : "You're on our waitlist."}
@@ -130,7 +126,7 @@ function PlanStatusPage() {
 
           <Link to="/chefs" className="mt-8 block">
             <Button className="h-11 w-full rounded-[8px] bg-brand text-[14px] font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
-              Browse {chefCount ?? ""} chefs
+              Browse chefs
             </Button>
           </Link>
           <Link to="/setup" search={{ edit: true }} className="mt-3 block">
