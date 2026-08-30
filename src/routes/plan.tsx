@@ -115,7 +115,7 @@ function PlanStatusPage() {
         <div className="w-full max-w-xs text-center">
           <img src={mascot.url} alt="" className="mx-auto h-36 w-36 object-contain" loading="eager" />
 
-          <h1 className="mt-6 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+          <h1 className="mt-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
             {cancelled ? "Your plan is cancelled." : "You're on our waitlist."}
           </h1>
           <p className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
