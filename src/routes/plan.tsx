@@ -109,47 +109,47 @@ function PlanStatusPage() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-white px-6 py-8 font-ui">
-      <main className="w-full max-w-xs">
-        <div className="flex items-center justify-center gap-2">
-          <img src={logo} alt="" className="h-6 w-6 rounded-[6px] object-contain" />
-          <span className="text-[13px] font-semibold text-ink">GhorerRanna</span>
-        </div>
+    <div className="flex min-h-[100dvh] flex-col bg-white px-6 font-ui">
+      <header className="flex items-center gap-2 py-5">
+        <img src={logo} alt="" className="h-6 w-6 rounded-[6px] object-contain" />
+        <span className="text-[13px] font-semibold text-ink">GhorerRanna</span>
+      </header>
 
-        <img src={mascot.url} alt="" className="mx-auto mt-4 h-24 w-24 object-contain" loading="eager" />
+      <main className="flex flex-1 flex-col items-center justify-center">
+        <div className="w-full max-w-xs text-center">
+          <img src={mascot.url} alt="" className="mx-auto h-28 w-28 object-contain" loading="eager" />
 
-        <div className="mt-2 text-center">
-          <h1 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">
+          <h1 className="mt-6 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
             {cancelled ? "Your plan is cancelled." : "You're on our waitlist."}
           </h1>
-          <p className="mx-auto mt-2 max-w-[260px] text-[13px] leading-[1.5] text-ink-muted">
+          <p className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
             {cancelled
-              ? "You can set your meals up again whenever you're ready."
-              : "We're still in beta. Matching you with a local home chef takes a little time."}
+              ? "Set your meals up again whenever you're ready."
+              : "We're matching you with a local home chef."}
           </p>
-        </div>
 
-        <div className="mt-6 space-y-2">
-          <Link to="/chefs" className="block">
+          <Link to="/chefs" className="mt-8 block">
             <Button className="h-11 w-full rounded-[8px] bg-brand text-[14px] font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
               Browse {chefCount ?? ""} chefs
             </Button>
           </Link>
-          <Link to="/setup" search={{ edit: true }} className="block text-center">
-            <span className="inline-block py-2 text-[13px] text-ink-subtle underline-offset-2 transition-colors duration-150 hover:text-ink hover:underline focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          <Link to="/setup" search={{ edit: true }} className="mt-3 block">
+            <span className="inline-block py-1 text-[13px] text-ink-subtle underline-offset-2 transition-colors duration-150 hover:text-ink hover:underline focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
               Edit your plan
             </span>
           </Link>
         </div>
+      </main>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-ink-subtle">
+      <footer className="flex flex-col items-center gap-3 py-6">
+        <div className="flex items-center gap-4 text-[12px] text-ink-subtle">
           <InstallAppButton variant="text" alwaysShow />
           {!cancelled && (
             <button
               type="button"
               onClick={cancelPlan}
               disabled={cancelling}
-              className="transition-colors duration-150 hover:text-destructive focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50"
+              className="transition-colors duration-150 hover:text-destructive focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
             >
               {cancelling ? "Cancelling…" : "Cancel plan"}
             </button>
@@ -160,33 +160,33 @@ function PlanStatusPage() {
               await signOut();
               navigate({ to: "/auth", replace: true });
             }}
-            className="transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             Sign out
           </button>
         </div>
-
-        <div className="mt-5 flex items-center justify-center gap-3">
+        <div className="flex items-center gap-4">
           <a
             href={SOCIALS.facebook}
             target="_blank"
             rel="noreferrer"
             aria-label="Facebook"
-            className="text-ink-subtle transition-colors duration-150 hover:text-brand focus-visible:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="text-ink-subtle transition-colors duration-150 hover:text-brand"
           >
-            <Facebook size={18} strokeWidth={1.8} />
+            <Facebook size={16} strokeWidth={1.8} />
           </a>
           <a
             href={SOCIALS.instagram}
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
-            className="text-ink-subtle transition-colors duration-150 hover:text-brand focus-visible:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="text-ink-subtle transition-colors duration-150 hover:text-brand"
           >
-            <Instagram size={18} strokeWidth={1.8} />
+            <Instagram size={16} strokeWidth={1.8} />
           </a>
         </div>
-      </main>
+      </footer>
     </div>
   );
 }
+
