@@ -13,6 +13,9 @@ import { ArrowLeft, Bell, BellRing, Check, Info, Minus, Plus } from "lucide-reac
 import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/setup")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    edit: search.edit === "1" || search.edit === 1 || search.edit === true ? true : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Set up your meals — GhorerRanna" },
