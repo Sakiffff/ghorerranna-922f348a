@@ -4,7 +4,9 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { BrandedLoader } from "@/components/branded-loader";
+import { toast } from "sonner";
 import mascot from "@/assets/chef-mascot-thumbsup.png.asset.json";
+import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/plan")({
   head: () => ({
