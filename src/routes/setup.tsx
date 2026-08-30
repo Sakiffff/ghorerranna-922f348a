@@ -184,8 +184,9 @@ function SetupPage() {
 
       const payload = {
         user_id: user.id,
-        contact_name: profile?.display_name ?? user.email ?? null,
-        contact_phone: profile?.phone ?? null,
+        contact_name: contactName.trim() || profile?.display_name || user.email || null,
+        contact_phone: contactPhone.trim() || profile?.phone || null,
+        contact_address: contactAddress.trim() || null,
         adults,
         big_kids: bigKids,
         little_kids: littleKids,
