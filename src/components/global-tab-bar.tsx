@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { useCart } from "@/lib/cart";
+import { useCartOptional } from "@/lib/cart";
 import { supabase } from "@/integrations/supabase/client";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { startNavLoader } from "@/lib/nav-loader";
@@ -10,7 +10,7 @@ export function GlobalTabBar() {
   const navigate = useNavigate();
   const loc = useLocation();
   const { user, loading: authLoading } = useAuth();
-  const { cartCount } = useCart();
+  const cartCount = useCartOptional()?.cartCount ?? 0;
   const [, setUnread] = useState(0);
   const [ordersCount, setOrdersCount] = useState(0);
   const [accountBadge, setAccountBadge] = useState(0);

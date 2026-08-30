@@ -274,3 +274,11 @@ export function useCart() {
   if (!v) throw new Error("useCart must be inside CartProvider");
   return v;
 }
+
+/**
+ * Same as useCart but never throws — for chrome (tab bar, headers) that may
+ * render outside the provider (e.g. during SSR shell / error boundaries).
+ */
+export function useCartOptional(): CartCtx | null {
+  return useContext(Ctx);
+}
