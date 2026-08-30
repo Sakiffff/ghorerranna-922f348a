@@ -81,7 +81,8 @@ function PlanStatusPage() {
     };
   }, [user, navigate]);
 
-  if (loading || busy || !signup) return <BrandedLoader label="Loading your plan…" />;
+  if (loading || busy || !signup) return <BrandedLoader label="" />;
+  if (showSuccess) return <SuccessCheck />;
 
   const cancelPlan = async () => {
     if (typeof window !== "undefined" && !window.confirm("Cancel your meal plan? We'll stop matching you with a chef.")) return;
