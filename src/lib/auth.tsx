@@ -100,12 +100,33 @@ async function restoreSessionIfMissing(): Promise<Session | null> {
   } catch { return null; }
 }
 
+// --- One-time forced re-login --------------------------------------------------
+// Bumping this value signs every existing session out exactly once, so all users
+// (including long-standing ones) start again from the sign-in screen. Users who
+// forgot their password can use the "Forgot password?" flow.
+const SESSION_RESET_VERSION = "2026-08-30";
+const SESSION_RESET_KEY = "gr_session_reset";
+
+function applyForcedSignOutOnce() {
+  if (typeof window === "undefined") return;
+  try {
+    if (localStorage.getItem(SESSION_RESET_KEY) === SESSION_RESET_VERSION) return;
+    localStorage.setItem(SESSION_RESET_KEY, SESSION_RESET_VERSION);
+    try { localStorage.removeItem(SB_STORAGE_KEY); } catch { /* ignore */ }
+    cookieSet(null);
+    void idbSet(null);
+    void supabase.auth.signOut().catch(() => {});
+  } catch { /* ignore */ }
+}
+applyForcedSignOutOnce();
+
 /**
  * Synchronous read of the persisted Supabase session. Lets the app paint the
  * signed-in UI on the very first frame instead of showing the loading splash
  * while getSession() resolves. Validated a moment later by getSession().
  */
 let cachedSeed: Session | null | undefined;
+
 function seedSession(): Session | null {
   if (cachedSeed !== undefined) return cachedSeed;
   cachedSeed = null;
