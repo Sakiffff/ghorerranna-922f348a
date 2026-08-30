@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
 
-const authSrc = readFileSync(join(process.cwd(), "src/routes/auth.tsx"), "utf8");
+const authSrc = readFileSync(join(process.cwd(), "src/routes/auth.tsx"), "utf8") + readFileSync(join(process.cwd(), "src/components/email-auth-forms.tsx"), "utf8");
 const resetSrc = readFileSync(join(process.cwd(), "src/routes/reset-password.tsx"), "utf8");
 
 describe("Forgot password flow", () => {

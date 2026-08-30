@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
 const root = process.cwd();
-const authSrc = readFileSync(join(root, "src/routes/auth.tsx"), "utf8");
+const authSrc = readFileSync(join(root, "src/routes/auth.tsx"), "utf8") + readFileSync(join(root, "src/components/email-auth-forms.tsx"), "utf8");
 
 describe("auth email reliability", () => {
   it("no longer probes account existence with signUp (which emailed strangers and burned the rate limit)", () => {
