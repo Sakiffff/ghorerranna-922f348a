@@ -2,8 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
 import { CalendarCheck, ChefHat, Clock } from "lucide-react";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/")({
@@ -73,7 +73,7 @@ function LandingPage() {
 
       <main className="mx-auto flex min-h-[calc(100vh-65px)] w-full max-w-md flex-col justify-center px-6 py-12">
         <h1 className="font-ui text-[26px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">
-          Sign up to automate your meals forever.
+          Sign in to automate your meals forever.
         </h1>
         <p className="mt-3 text-[15px] leading-[1.55] text-ink-muted">
           Tell us what your household needs. We’ll arrange your everyday meals from a local home chef.
@@ -94,13 +94,18 @@ function LandingPage() {
           ))}
         </ul>
 
-        <Link to="/auth" search={{ tab: "signup" }} className="mt-8 block">
-          <Button
-            className="h-12 w-full rounded-[8px] bg-brand text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover active:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-          >
-            Sign Up
-          </Button>
-        </Link>
+        <div className="mt-8 space-y-3">
+          <GoogleSignInButton />
+          <Link to="/auth" search={{ tab: "signup" }} className="block">
+            <span className="flex h-12 w-full items-center justify-center rounded-[8px] bg-brand text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover active:bg-brand-hover">
+              Continue with email
+            </span>
+          </Link>
+        </div>
+
+        <p className="mt-4 text-center text-[13px] text-ink-muted">
+          One account — sign in or sign up, it works both ways.
+        </p>
 
         <Link
           to="/chefs"

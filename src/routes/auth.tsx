@@ -12,6 +12,7 @@ import logo from "@/assets/logo.png";
 import { BackButton } from "@/components/back-button";
 import { sanitizeEmail, sanitizePassword } from "@/lib/auth-sanitize";
 import { emailAccountStatus } from "@/lib/auth-status.functions";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 
 
 export const Route = createFileRoute("/auth")({
@@ -52,6 +53,12 @@ function AuthPage() {
         </Link>
 
         <div className="bg-background border border-border rounded-3xl shadow-xl shadow-cocoa/10 p-6">
+          <GoogleSignInButton />
+          <div className="my-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-xs font-medium text-muted-foreground">or with email</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
           <Tabs value={tab} onValueChange={(v) => setTab(v as "signin" | "signup")}>
             <TabsList className="grid w-full grid-cols-2 mb-6">
               <TabsTrigger value="signin">Log in</TabsTrigger>
