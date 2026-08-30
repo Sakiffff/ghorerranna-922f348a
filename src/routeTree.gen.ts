@@ -23,6 +23,7 @@ import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OldAdminRouteImport } from './routes/old-admin'
 import { Route as OldHomeRouteImport } from './routes/old-home'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -105,6 +106,11 @@ const OldHomeRoute = OldHomeRouteImport.update({
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/old-admin': typeof OldAdminRoute
   '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -220,6 +227,7 @@ export interface FileRoutesByTo {
   '/old-admin': typeof OldAdminRoute
   '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -250,6 +258,7 @@ export interface FileRoutesById {
   '/old-admin': typeof OldAdminRoute
   '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
     | '/old-admin'
     | '/old-home'
     | '/orders'
+    | '/plan'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
@@ -310,6 +320,7 @@ export interface FileRouteTypes {
     | '/old-admin'
     | '/old-home'
     | '/orders'
+    | '/plan'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
     | '/old-admin'
     | '/old-home'
     | '/orders'
+    | '/plan'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
@@ -369,6 +381,7 @@ export interface RootRouteChildren {
   OldAdminRoute: typeof OldAdminRoute
   OldHomeRoute: typeof OldHomeRoute
   OrdersRoute: typeof OrdersRoute
+  PlanRoute: typeof PlanRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -481,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -602,6 +622,7 @@ const rootRouteChildren: RootRouteChildren = {
   OldAdminRoute: OldAdminRoute,
   OldHomeRoute: OldHomeRoute,
   OrdersRoute: OrdersRoute,
+  PlanRoute: PlanRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
