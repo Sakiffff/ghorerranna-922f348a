@@ -41,17 +41,18 @@ type Signup = {
   lunch_time: string | null;
   dinner_time: string | null;
   status: string;
+  contact_name?: string | null;
 };
 
-function userName(user: { user_metadata?: { name?: string | null } | null; email?: string | null } | null): string {
-  if (!user) return "You";
-  const metaName = user.user_metadata?.name;
-  if (typeof metaName === "string" && metaName.trim()) return metaName.trim();
-  const email = user.email;
-  if (typeof email === "string" && email.includes("@")) {
-    return email.split("@")[0]!;
-  }
-  return "You";
+function userName(
+  user: { user_metadata?: { name?: string | null } | null; email?: string | null } | null,
+  contactName?: string | null,
+): string {
+  const firstOf = (v?: string | null) => {
+    const t = typeof v === "string" ? v.trim() : "";
+    return t ? t.split(/\s+/)[0]! : "";
+  };
+  return firstOf(contactName) || firstOf(user?.user_metadata?.name) || firstOf(user?.email?.split("@")[0]) || "You";
 }
 
 function PlanStatusPage() {
@@ -128,8 +129,8 @@ function PlanStatusPage() {
 
           <h1 className="mt-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
             {cancelled
-              ? `${userName(user)}, your plan is cancelled.`
-              : `${userName(user)}, you're on our waitlist.`}
+              ? `${userName(user, signup.contact_name)}, your plan is cancelled.`
+              : `${userName(user, signup.contact_name)}, you're on our waitlist.`}
           </h1>
           <p className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
             {cancelled
