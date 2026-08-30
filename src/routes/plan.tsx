@@ -171,6 +171,27 @@ function PlanStatusPage() {
             Sign out
           </button>
         </div>
+
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <a
+            href={SOCIALS.facebook}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-subtle transition-colors duration-150 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <Facebook size={18} strokeWidth={1.8} />
+          </a>
+          <a
+            href={SOCIALS.instagram}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-subtle transition-colors duration-150 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <Instagram size={18} strokeWidth={1.8} />
+          </a>
+        </div>
       </main>
     </div>
   );
