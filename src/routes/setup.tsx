@@ -157,7 +157,7 @@ function SetupPage() {
         .eq("id", user.id)
         .maybeSingle();
 
-      const { error } = await supabase.from("meal_signups").insert({
+      const payload = {
         user_id: user.id,
         contact_name: profile?.display_name ?? user.email ?? null,
         contact_phone: profile?.phone ?? null,
@@ -173,7 +173,11 @@ function SetupPage() {
         lunch_time: times.lunch,
         dinner_time: times.dinner,
         price_total: subscriptionPrice(plates, days ?? 30),
-      });
+      };
+
+      const { error } = editId
+        ? await supabase.from("meal_signups").update(payload).eq("id", editId)
+        : await supabase.from("meal_signups").insert(payload);
       if (error) throw new Error(error.message);
       navigate({ to: "/plan", replace: true });
     } catch (e: any) {
