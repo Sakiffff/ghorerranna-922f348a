@@ -31,7 +31,7 @@ function AuthPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const { tab: initialTab } = Route.useSearch();
-  const [tab, setTab] = useState<"signin" | "signup">(initialTab);
+  const [tab, setTab] = useState<"signin" | "signup">(initialTab ?? "signin");
 
   useEffect(() => {
     if (!loading && user) navigate({ to: "/" });
