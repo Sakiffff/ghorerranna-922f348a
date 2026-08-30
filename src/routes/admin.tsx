@@ -309,6 +309,10 @@ function SignupDetail({
 
         <div className="mt-2 text-[13.5px] text-ink">
           {signup.contact_phone && <Row k="Phone" v={signup.contact_phone} />}
+          {signup.contact_address && <Row k="Address" v={signup.contact_address} />}
+          {signup.cancel_requested_at && (
+            <Row k="Cancelled" v={new Date(signup.cancel_requested_at).toLocaleString()} />
+          )}
           <Row k="Household" v={`${people} people (${signup.adults} adults, ${signup.big_kids} big kids, ${signup.little_kids} little kids)`} />
           <Row k="Plates / day" v={String(signup.plates_per_day)} />
           <Row k="Duration" v={signup.duration_days === 15 ? "15 days" : "1 month"} />
