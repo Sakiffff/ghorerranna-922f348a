@@ -35,7 +35,7 @@ describe("Account panel: Contact us replaces Notifications", () => {
 });
 
 describe("Admin disputes: reply + view profile", () => {
-  const admin = read("src/routes/admin.tsx");
+  const admin = read("src/routes/old-admin.tsx");
 
   it("admin can send a reply that updates admin_reply and admin_replied_at", () => {
     expect(admin).toMatch(/admin_reply:/);

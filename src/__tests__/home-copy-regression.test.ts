@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const readSource = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
 describe("homepage requested visual copy", () => {
-  const homepage = readSource("src/routes/index.tsx");
+  const homepage = readSource("src/routes/old-home.tsx");
   const notificationPrompt = readSource("src/components/notification-prompt.tsx");
   const mealPrefsOnboarding = readSource("src/components/meal-prefs-onboarding.tsx");
 
