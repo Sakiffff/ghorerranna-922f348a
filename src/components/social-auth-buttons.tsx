@@ -40,6 +40,8 @@ type SocialButtonProps = {
   onUnavailable?: (provider: SocialProvider) => void;
 };
 
+const SOCIAL_ATTEMPT_KEY = "gr_social_auth_attempt";
+
 function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialProvider) => void) {
   const [busy, setBusy] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -51,6 +53,7 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
     if (busy) return;
     setBusy(true);
     finishedRef.current = false;
+    try { sessionStorage.setItem(SOCIAL_ATTEMPT_KEY, provider); } catch { /* ignore */ }
     // If the managed provider handoff is blocked or unreachable, return the
     // user to the in-app email form instead of leaving them stuck.
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -68,6 +71,7 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
       });
 
       if (result.error) {
+        try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
         finishedRef.current = true;
         if (timerRef.current) clearTimeout(timerRef.current);
         setBusy(false);
@@ -82,6 +86,7 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
       // actually moves forward instead of sitting on "Connecting…".
       const { data } = await supabase.auth.getSession();
       if (!data.session) {
+        try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
         finishedRef.current = true;
         if (timerRef.current) clearTimeout(timerRef.current);
         setBusy(false);
@@ -89,10 +94,12 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
         return;
       }
       finishedRef.current = true;
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
       if (timerRef.current) clearTimeout(timerRef.current);
       setBusy(false);
       window.location.assign("/");
     } catch {
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
       finishedRef.current = true;
       if (timerRef.current) clearTimeout(timerRef.current);
       setBusy(false);

@@ -21,6 +21,7 @@ function AuthCallback() {
 
     (async () => {
       try {
+        try { sessionStorage.removeItem("gr_social_auth_attempt"); } catch { /* ignore */ }
         const url = new URL(window.location.href);
         const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
         const code = url.searchParams.get("code");

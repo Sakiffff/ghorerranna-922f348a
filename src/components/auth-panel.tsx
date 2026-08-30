@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { AppleSignInButton, GoogleSignInButton } from "@/components/social-auth-buttons";
@@ -16,6 +16,20 @@ export function AuthPanel() {
     });
     window.setTimeout(() => document.getElementById("ea-email")?.focus(), 100);
   };
+
+  useEffect(() => {
+    const recoverFailedSocialAttempt = () => {
+      let provider: string | null = null;
+      try {
+        provider = sessionStorage.getItem("gr_social_auth_attempt");
+        sessionStorage.removeItem("gr_social_auth_attempt");
+      } catch { /* ignore */ }
+      if (provider === "google" || provider === "apple") showEmailFallback(provider);
+    };
+    window.addEventListener("pageshow", recoverFailedSocialAttempt);
+    recoverFailedSocialAttempt();
+    return () => window.removeEventListener("pageshow", recoverFailedSocialAttempt);
+  }, []);
 
   return (
     <div className="w-full max-w-sm">

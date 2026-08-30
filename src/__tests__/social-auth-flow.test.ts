@@ -18,8 +18,8 @@ describe("managed social sign-in", () => {
   });
 
   it("supports Google and Apple through the managed auth client", () => {
-    expect(socialButtons).toContain('useOAuth("google")');
-    expect(socialButtons).toContain('useOAuth("apple")');
+    expect(socialButtons).toContain('useOAuth("google", onUnavailable)');
+    expect(socialButtons).toContain('useOAuth("apple", onUnavailable)');
     expect(lovableClient).toContain("lovableAuth.signInWithOAuth(provider");
     expect(lovableClient).toContain("supabase.auth.setSession(result.tokens)");
   });
@@ -39,5 +39,6 @@ describe("managed social sign-in", () => {
     expect(authPanel).toContain("setEmailOpen(true)");
     expect(authPanel).toContain("Please log in or sign up with your email instead.");
     expect(authPanel).toContain("onUnavailable={showEmailFallback}");
+    expect(authPanel).toContain('sessionStorage.getItem("gr_social_auth_attempt")');
   });
 });
