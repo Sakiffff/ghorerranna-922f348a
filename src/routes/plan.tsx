@@ -41,6 +41,7 @@ type Signup = {
   lunch_time: string | null;
   dinner_time: string | null;
   status: string;
+  contact_name?: string | null;
 };
 
 function userName(
