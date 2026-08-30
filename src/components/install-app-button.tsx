@@ -74,7 +74,7 @@ function isDesktopChromiumLike() {
   return /Chrome|Chromium|Edg|OPR|Brave/i.test(u);
 }
 
-export function InstallAppButton({ variant = "header", alwaysShow = false }: { variant?: "header" | "inline"; alwaysShow?: boolean }) {
+export function InstallAppButton({ variant = "header", alwaysShow = false }: { variant?: "header" | "inline" | "quiet"; alwaysShow?: boolean }) {
   const [deferred, setDeferred] = useState<BIPEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
