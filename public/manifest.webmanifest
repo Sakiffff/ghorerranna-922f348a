@@ -1,7 +1,7 @@
 {
-  "name": "Ghorer Ranna — Home-cooked food in Dhaka",
-  "short_name": "Ghorer Ranna",
-  "description": "Order real home-cooked Bangladeshi food from talented home chefs across Dhaka.",
+  "name": "GhorerRanna — automate your meals, forever.",
+  "short_name": "GhorerRanna",
+  "description": "Sign up once and a local home chef takes care of your everyday meals.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
