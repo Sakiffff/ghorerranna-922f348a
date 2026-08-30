@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { MorphLoader } from "@/components/branded-loader";
 
 /**
- * Full-screen loading splash: minimal morphing-cube loader, centred in a
+ * Full-screen loading splash: minimal brand ring spinner, centred in a
  * portal on <body> so no transformed/scrolled ancestor can shift it.
  */
 export function AppSplash() {
@@ -15,10 +15,10 @@ export function AppSplash() {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="fixed left-0 top-0 z-[300] flex w-screen flex-col items-center justify-center overflow-hidden bg-background px-6"
+      className="fixed left-0 top-0 z-[300] flex w-screen flex-col items-center justify-center overflow-hidden bg-white px-6"
       style={{ height: "100dvh" }}
     >
-      <MorphLoader size={16} />
+      <MorphLoader size={26} />
       <span className="sr-only">Loading</span>
     </div>
   );

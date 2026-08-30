@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { BrandedLoader } from "@/components/branded-loader";
+import { SuccessCheck } from "@/components/success-check";
 import { toast } from "sonner";
 import mascot from "@/assets/chef-mascot-thumbsup.png.asset.json";
 import logo from "@/assets/logo.png";
@@ -43,6 +44,13 @@ function PlanStatusPage() {
   const [chefCount, setChefCount] = useState<number | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [cancelled, setCancelled] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(true);
+
+  useEffect(() => {
+    if (busy) return;
+    const t = setTimeout(() => setShowSuccess(false), 1100);
+    return () => clearTimeout(t);
+  }, [busy]);
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth", replace: true });
@@ -74,7 +82,8 @@ function PlanStatusPage() {
     };
   }, [user, navigate]);
 
-  if (loading || busy || !signup) return <BrandedLoader label="Loading your plan…" />;
+  if (loading || busy || !signup) return <BrandedLoader label="" />;
+  if (showSuccess) return <SuccessCheck />;
 
   const cancelPlan = async () => {
     if (typeof window !== "undefined" && !window.confirm("Cancel your meal plan? We'll stop matching you with a chef.")) return;

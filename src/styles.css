@@ -623,30 +623,39 @@ html[data-lang="bn"] .wordmark-stack .wordmark-en {
 .filter-rail__scroll::-webkit-scrollbar { display: none; }
 .filter-rail__scroll > * { scroll-snap-align: start; }
 
-/* ===== Morphing cube loader (brand orange) ===== */
-.morph-loader {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+/* ===== Brand ring spinner ===== */
+.brand-spinner {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 2px solid rgba(240, 150, 2, 0.18);
+  border-top-color: #F09602;
+  animation: brand-spin 0.7s linear infinite;
 }
-.morph-cube {
-  background-color: #F09602;
-  border-radius: 3px;
-  animation: morph-shift 1.6s ease-in-out infinite;
+@keyframes brand-spin {
+  to { transform: rotate(360deg); }
 }
-.morph-cube:nth-child(2) { animation-delay: 0.16s; opacity: 0.85; }
-.morph-cube:nth-child(3) { animation-delay: 0.32s; opacity: 0.7; }
-@keyframes morph-shift {
-  0%   { border-radius: 3px;    transform: rotate(0deg)   scale(1); }
-  25%  { border-radius: 50%;    transform: rotate(45deg)  scale(0.85); }
-  50%  { border-radius: 50% 50% 6px 6px; transform: rotate(90deg) scale(1); }
-  75%  { border-radius: 50% 6px 50% 6px; transform: rotate(135deg) scale(0.85); }
-  100% { border-radius: 3px;    transform: rotate(180deg) scale(1); }
+
+/* ===== Success check animation ===== */
+.success-ring {
+  animation: success-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.success-check {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: success-draw 320ms 200ms ease-out forwards;
+}
+@keyframes success-pop {
+  0% { transform: scale(0.82); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes success-draw {
+  to { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .morph-cube { animation-duration: 0s; }
+  .brand-spinner { animation-duration: 0s; }
+  .success-ring, .success-check { animation: none; stroke-dashoffset: 0; opacity: 1; }
 }
+
 
 
 /* ===== Ultra-thin glowing yellow scrollbar (modern) ===== */
