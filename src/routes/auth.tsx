@@ -12,6 +12,7 @@ import logo from "@/assets/logo.png";
 import { BackButton } from "@/components/back-button";
 import { sanitizeEmail, sanitizePassword } from "@/lib/auth-sanitize";
 import { emailAccountStatus } from "@/lib/auth-status.functions";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 
 
 export const Route = createFileRoute("/auth")({
