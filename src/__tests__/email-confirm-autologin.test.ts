@@ -6,7 +6,7 @@ const root = join(process.cwd(), "src");
 
 describe("email confirmation auto-login", () => {
   it("signUp sends users back through /auth/callback so the session is established automatically", () => {
-    const auth = readFileSync(join(root, "routes/auth.tsx"), "utf8");
+    const auth = readFileSync(join(root, "routes/auth.tsx"), "utf8") + readFileSync(join(root, "components/email-auth-forms.tsx"), "utf8");
     expect(auth).toContain("/auth/callback");
     expect(auth).toMatch(/emailRedirectTo:\s*`\$\{window\.location\.origin\}\/auth\/callback`/);
     // Must not regress to the bare-origin redirect (which dropped users on / with

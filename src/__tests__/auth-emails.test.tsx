@@ -89,7 +89,7 @@ describe("auth email webhook wiring", () => {
 });
 
 describe("client auth email triggers", () => {
-  const authSrc = fs.readFileSync(path.join(process.cwd(), "src/routes/auth.tsx"), "utf8");
+  const authSrc = fs.readFileSync(path.join(process.cwd(), "src/routes/auth.tsx"), "utf8") + fs.readFileSync(path.join(process.cwd(), "src/components/email-auth-forms.tsx"), "utf8");
 
   it("password reset points at the /reset-password page", () => {
     expect(authSrc).toContain("resetPasswordForEmail");
