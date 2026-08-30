@@ -63,38 +63,40 @@ function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      <header className="px-5 pt-6">
-        <img src={logo} alt="GhorerRanna" className="h-10 w-10 rounded-xl object-contain" />
+    <div className="min-h-screen bg-white font-ui">
+      <header className="border-b border-line px-6 py-4">
+        <div className="mx-auto flex max-w-md items-center gap-2">
+          <img src={logo} alt="" className="h-8 w-8 rounded-[6px] object-contain" />
+          <span className="text-[15px] font-semibold text-ink">GhorerRanna</span>
+        </div>
       </header>
 
-      <main className="mx-auto flex min-h-[calc(100vh-88px)] w-full max-w-md flex-col justify-center px-6 pb-16">
-        <h1 className="font-display text-[34px] font-bold leading-[1.15] tracking-tight text-neutral-900">
+      <main className="mx-auto flex min-h-[calc(100vh-65px)] w-full max-w-md flex-col justify-center px-6 py-12">
+        <h1 className="font-ui text-[26px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">
           Sign up to automate your meals forever.
         </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-neutral-500">
+        <p className="mt-3 text-[15px] leading-[1.55] text-ink-muted">
           Tell us what your household needs. We’ll arrange your everyday meals from a local home chef.
         </p>
 
-        <div className="mt-9 space-y-3">
+        <ul className="mt-8 space-y-4">
           {[
             { icon: CalendarCheck, text: "Set it up once — meals every single day" },
             { icon: ChefHat, text: "Cooked fresh by a home chef near you" },
             { icon: Clock, text: "You never order, choose or cook again" },
           ].map(({ icon: Icon, text }) => (
-            <div key={text} className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F09602]/10">
-                <Icon className="h-[18px] w-[18px] text-[#F09602]" />
+            <li key={text} className="flex items-center gap-3">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-line bg-surface-muted">
+                <Icon className="h-4 w-4 text-brand" />
               </span>
-              <span className="text-[14px] text-neutral-700">{text}</span>
-            </div>
+              <span className="text-[14px] leading-[1.5] text-ink">{text}</span>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <Link to="/auth" className="mt-10 block">
+        <Link to="/auth" className="mt-8 block">
           <Button
-            size="lg"
-            className="h-14 w-full rounded-2xl bg-[#F09602] text-[16px] font-bold text-white shadow-[0_10px_24px_-12px_rgba(240,150,2,0.9)] hover:bg-[#d98701]"
+            className="h-12 w-full rounded-[8px] bg-brand text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover active:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Sign Up
           </Button>
@@ -102,7 +104,7 @@ function LandingPage() {
 
         <Link
           to="/chefs"
-          className="mt-5 text-center text-[13px] font-semibold text-neutral-400 underline decoration-neutral-200 underline-offset-4"
+          className="mx-auto mt-6 block w-fit rounded-[6px] px-2 py-1 text-[13px] font-medium text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {chefCount ? `Browse ${chefCount} home chefs` : "Browse our home chefs"}
         </Link>

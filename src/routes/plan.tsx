@@ -85,65 +85,68 @@ function PlanStatusPage() {
   const people = signup.adults + signup.big_kids + signup.little_kids;
 
   return (
-    <div className="min-h-screen bg-white pb-16">
-      <header className="px-5 pt-6">
-        <img src={logo} alt="GhorerRanna" className="h-10 w-10 rounded-xl object-contain" />
+    <div className="min-h-screen bg-white font-ui pb-16">
+      <header className="border-b border-line px-6 py-4">
+        <div className="mx-auto flex max-w-md items-center gap-2">
+          <img src={logo} alt="" className="h-8 w-8 rounded-[6px] object-contain" />
+          <span className="text-[15px] font-semibold text-ink">GhorerRanna</span>
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-md px-6 pt-8">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#F09602]/10">
-          <CheckCircle2 className="h-6 w-6 text-[#F09602]" />
+        <span className="grid h-10 w-10 place-items-center rounded-[8px] border border-line bg-surface-muted">
+          <CheckCircle2 className="h-5 w-5 text-brand" />
         </span>
-        <h1 className="mt-5 font-display text-[28px] font-bold leading-tight tracking-tight text-neutral-900">
+        <h1 className="mt-4 font-ui text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
           Your meals are almost automated.
         </h1>
-        <p className="mt-3 text-[14px] leading-relaxed text-neutral-500">
+        <p className="mt-2 text-[14px] leading-[1.55] text-ink-muted">
           We’re still in beta, so connecting you with a local home chef is currently done manually.
         </p>
 
-        <div className="mt-5 space-y-2.5 rounded-2xl bg-neutral-50 p-4">
+        <div className="mt-6 space-y-3 rounded-[10px] border border-line bg-surface-muted p-4">
           <div className="flex items-start gap-2.5">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F09602]" />
-            <p className="text-[13px] text-neutral-700">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" />
+            <p className="text-[13.5px] leading-[1.5] text-ink">
               We usually take up to 24 hours to connect you with a chef.
             </p>
           </div>
           <div className="flex items-start gap-2.5">
-            <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#F09602]" />
-            <p className="text-[13px] text-neutral-700">
+            <Users className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" />
+            <p className="text-[13.5px] leading-[1.5] text-ink">
               If we don’t reach out within that time, you’ve been moved to our waitlist.
             </p>
           </div>
         </div>
 
-        <div className="mt-7 rounded-2xl border border-neutral-200 p-4">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-[#F09602]">Your setup</p>
-          <p className="mt-2 text-[15px] font-bold text-neutral-900">
+        <div className="mt-6 rounded-[10px] border border-line p-4">
+          <p className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-ink-subtle">Your setup</p>
+          <p className="mt-2 text-[14.5px] font-semibold text-ink">
             {people} {people === 1 ? "person" : "people"} · 3 meals/day
           </p>
-          <p className="mt-0.5 text-[13px] text-neutral-500">
+          <p className="mt-1 text-[13px] text-ink-muted">
             {signup.duration_days === 15 ? "15 days" : "1 month"} · {signup.diet} diet ·{" "}
             {formatBDT(signup.price_total)}
           </p>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
             {[
               ["Breakfast", signup.breakfast_time],
               ["Lunch", signup.lunch_time],
               ["Dinner", signup.dinner_time],
             ].map(([label, t]) => (
-              <div key={label as string} className="rounded-xl bg-neutral-50 py-2">
-                <p className="text-[10px] font-semibold uppercase text-neutral-400">{label}</p>
-                <p className="text-[12.5px] font-bold text-neutral-800">{fmtTime(t as string | null)}</p>
+              <div key={label as string} className="rounded-[8px] border border-line py-2">
+                <p className="text-[10.5px] font-medium uppercase tracking-[0.04em] text-ink-subtle">{label}</p>
+                <p className="mt-0.5 text-[12.5px] font-semibold text-ink">{fmtTime(t as string | null)}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="mt-8 text-[14px] font-semibold text-neutral-800">
+        <p className="mt-8 text-[14px] font-medium text-ink">
           In the meantime, explore the home chefs already on GhorerRanna.
         </p>
         <Link to="/chefs" className="mt-3 block">
-          <Button className="h-14 w-full rounded-2xl bg-[#F09602] text-[16px] font-bold text-white hover:bg-[#d98701]">
+          <Button className="h-12 w-full rounded-[8px] bg-brand text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
             Browse {chefCount ?? ""} chefs
           </Button>
         </Link>
