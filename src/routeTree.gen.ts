@@ -27,6 +27,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RiderRouteImport } from './routes/rider'
+import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as ApiPublicHooksChefDailyReminderRouteImport } from './routes/api/public/hooks/chef-daily-reminder'
@@ -126,6 +127,11 @@ const RiderRoute = RiderRouteImport.update({
   path: '/rider',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rider': typeof RiderRoute
+  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rider': typeof RiderRoute
+  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rider': typeof RiderRoute
+  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
@@ -276,6 +285,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/reset-password'
     | '/rider'
+    | '/setup'
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
@@ -304,6 +314,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/reset-password'
     | '/rider'
+    | '/setup'
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/reset-password'
     | '/rider'
+    | '/setup'
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
@@ -361,6 +373,7 @@ export interface RootRouteChildren {
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RiderRoute: typeof RiderRoute
+  SetupRoute: typeof SetupRoute
   TermsRoute: typeof TermsRoute
   ApiPublicHooksChefDailyReminderRoute: typeof ApiPublicHooksChefDailyReminderRoute
   ApiPublicHooksMealRemindersRoute: typeof ApiPublicHooksMealRemindersRoute
@@ -498,6 +511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RiderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -586,6 +606,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RiderRoute: RiderRoute,
+  SetupRoute: SetupRoute,
   TermsRoute: TermsRoute,
   ApiPublicHooksChefDailyReminderRoute: ApiPublicHooksChefDailyReminderRoute,
   ApiPublicHooksMealRemindersRoute: ApiPublicHooksMealRemindersRoute,
