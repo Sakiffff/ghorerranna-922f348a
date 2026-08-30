@@ -36,6 +36,13 @@
       "when": 1788096584502,
       "tag": "0004_restore_user_roles_api_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1788132028270,
+      "tag": "0005_meal_live_chef_and_meal_feedback",
+      "breakpoints": true
     }
   ]
 }
