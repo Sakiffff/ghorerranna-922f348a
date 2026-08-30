@@ -29,6 +29,8 @@ type Signup = {
   user_id: string;
   contact_name: string | null;
   contact_phone: string | null;
+  contact_address: string | null;
+  cancel_requested_at: string | null;
   adults: number;
   big_kids: number;
   little_kids: number;
