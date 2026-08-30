@@ -8,6 +8,13 @@
       "when": 1788088423407,
       "tag": "0000_create_meal_signups",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1788088501579,
+      "tag": "0001_meal_signups_customer_update_guard",
+      "breakpoints": true
     }
   ]
 }
