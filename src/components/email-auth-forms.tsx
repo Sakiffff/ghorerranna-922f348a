@@ -231,18 +231,20 @@ export function EmailAuthForm() {
             <Label htmlFor="ea-password" className="text-[13px] font-medium text-ink">
               Password
             </Label>
-            <button
-              type="button"
-              onClick={() => setForgotOpen(true)}
-              className="text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
-            >
-              Forgot password?
-            </button>
+            {mode === "login" && (
+              <button
+                type="button"
+                onClick={() => setForgotOpen(true)}
+                className="text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+              >
+                Forgot password?
+              </button>
+            )}
           </div>
           <Input
             id="ea-password"
             type="password"
-            autoComplete="current-password"
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
@@ -255,8 +257,9 @@ export function EmailAuthForm() {
           />
         </div>
         <Button type="submit" disabled={busy} className={primaryBtn}>
-          {busy ? "Please wait…" : "Continue"}
+          {busy ? "Please wait…" : mode === "login" ? "Log in" : "Create account"}
         </Button>
+
       </form>
       <ForgotPasswordDialog open={forgotOpen} onOpenChange={setForgotOpen} initialEmail={sanitizeEmail(email)} />
     </>
