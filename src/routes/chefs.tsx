@@ -61,7 +61,7 @@ function ChefsPage() {
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-[16px] font-semibold text-ink">Home chefs</h1>
+            <h1 className="font-ui text-[16px] font-semibold text-ink">Home chefs</h1>
             <p className="text-[12px] text-ink-subtle">
               {loading ? "Loading…" : `${chefs.length} chefs already on GhorerRanna`}
             </p>

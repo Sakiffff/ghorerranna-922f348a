@@ -385,7 +385,7 @@ function DietInfo() {
 function Question({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
     <section>
-      <h1 className="text-[21px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">{title}</h1>
+      <h1 className="font-ui text-[21px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">{title}</h1>
       {sub && <p className="mt-2 text-[13.5px] leading-[1.5] text-ink-muted">{sub}</p>}
       <div className="mt-6">{children}</div>
     </section>

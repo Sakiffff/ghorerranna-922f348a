@@ -97,7 +97,7 @@ function PlanStatusPage() {
         <span className="grid h-10 w-10 place-items-center rounded-[8px] border border-line bg-surface-muted">
           <CheckCircle2 className="h-5 w-5 text-brand" />
         </span>
-        <h1 className="mt-4 text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+        <h1 className="mt-4 font-ui text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
           Your meals are almost automated.
         </h1>
         <p className="mt-2 text-[14px] leading-[1.55] text-ink-muted">

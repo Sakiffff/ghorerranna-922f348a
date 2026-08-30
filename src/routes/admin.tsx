@@ -122,7 +122,7 @@ function AdminPage() {
     return (
       <div className="grid min-h-screen place-items-center bg-white p-6 text-center font-ui">
         <div>
-          <h1 className="text-[20px] font-semibold text-ink">Not authorized</h1>
+          <h1 className="font-ui text-[20px] font-semibold text-ink">Not authorized</h1>
           <p className="mt-2 text-[13.5px] text-ink-muted">This area is for GhorerRanna admins only.</p>
           <Link to="/" className="mt-5 inline-block">
             <Button variant="outline" className="h-10 rounded-[8px] border-line text-[14px]">
@@ -140,7 +140,7 @@ function AdminPage() {
     <div className="min-h-screen bg-white font-ui pb-24">
       <header className="sticky top-0 z-20 border-b border-line bg-white px-6 py-3">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
-          <h1 className="text-[16px] font-semibold text-ink">GhorerRanna admin</h1>
+          <h1 className="font-ui text-[16px] font-semibold text-ink">GhorerRanna admin</h1>
           <Link to="/" className="rounded-[6px] px-2 py-1 text-[13px] text-ink-muted transition-colors duration-150 hover:text-ink">
             App
           </Link>
