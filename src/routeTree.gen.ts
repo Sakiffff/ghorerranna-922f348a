@@ -17,6 +17,7 @@ import { Route as CateringRouteImport } from './routes/catering'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ChefRouteImport } from './routes/chef'
 import { Route as ChefSignupRouteImport } from './routes/chef-signup'
+import { Route as ChefsRouteImport } from './routes/chefs'
 import { Route as CooksRouteImport } from './routes/cooks'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as OffersRouteImport } from './routes/offers'
@@ -76,6 +77,11 @@ const ChefRoute = ChefRouteImport.update({
 const ChefSignupRoute = ChefSignupRouteImport.update({
   id: '/chef-signup',
   path: '/chef-signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChefsRoute = ChefsRouteImport.update({
+  id: '/chefs',
+  path: '/chefs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CooksRoute = CooksRouteImport.update({
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/chef': typeof ChefRoute
   '/chef-signup': typeof ChefSignupRoute
+  '/chefs': typeof ChefsRoute
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
@@ -221,6 +228,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/chef': typeof ChefRoute
   '/chef-signup': typeof ChefSignupRoute
+  '/chefs': typeof ChefsRoute
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
@@ -252,6 +260,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/chef': typeof ChefRoute
   '/chef-signup': typeof ChefSignupRoute
+  '/chefs': typeof ChefsRoute
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
@@ -284,6 +293,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/chef'
     | '/chef-signup'
+    | '/chefs'
     | '/cooks'
     | '/faq'
     | '/offers'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/chef'
     | '/chef-signup'
+    | '/chefs'
     | '/cooks'
     | '/faq'
     | '/offers'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/chef'
     | '/chef-signup'
+    | '/chefs'
     | '/cooks'
     | '/faq'
     | '/offers'
@@ -375,6 +387,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ChefRoute: typeof ChefRoute
   ChefSignupRoute: typeof ChefSignupRoute
+  ChefsRoute: typeof ChefsRoute
   CooksRoute: typeof CooksRoute
   FaqRoute: typeof FaqRoute
   OffersRoute: typeof OffersRoute
@@ -452,6 +465,13 @@ declare module '@tanstack/react-router' {
       path: '/chef-signup'
       fullPath: '/chef-signup'
       preLoaderRoute: typeof ChefSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chefs': {
+      id: '/chefs'
+      path: '/chefs'
+      fullPath: '/chefs'
+      preLoaderRoute: typeof ChefsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cooks': {
@@ -616,6 +636,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ChefRoute: ChefRoute,
   ChefSignupRoute: ChefSignupRoute,
+  ChefsRoute: ChefsRoute,
   CooksRoute: CooksRoute,
   FaqRoute: FaqRoute,
   OffersRoute: OffersRoute,
