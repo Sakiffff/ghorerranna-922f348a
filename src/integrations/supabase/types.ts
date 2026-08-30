@@ -1815,6 +1815,8 @@ export type Database = {
           avoid_other: string | null
           big_kids: number
           breakfast_time: string | null
+          cancel_requested_at: string | null
+          contact_address: string | null
           contact_name: string | null
           contact_phone: string | null
           created_at: string
@@ -1839,6 +1841,8 @@ export type Database = {
           avoid_other?: string | null
           big_kids?: number
           breakfast_time?: string | null
+          cancel_requested_at?: string | null
+          contact_address?: string | null
           contact_name?: string | null
           contact_phone?: string | null
           created_at?: string
@@ -1863,6 +1867,8 @@ export type Database = {
           avoid_other?: string | null
           big_kids?: number
           breakfast_time?: string | null
+          cancel_requested_at?: string | null
+          contact_address?: string | null
           contact_name?: string | null
           contact_phone?: string | null
           created_at?: string

@@ -15,6 +15,13 @@
       "when": 1788088501579,
       "tag": "0001_meal_signups_customer_update_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1788093314248,
+      "tag": "0002_meal_signups_contact_and_cancel",
+      "breakpoints": true
     }
   ]
 }
