@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { formatBDT } from "@/lib/meal-pricing";
+import { notifyPlanConnected } from "@/lib/plan-live.functions";
 import { ArrowLeft, Check, ChefHat, Radio, Search, Users } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
@@ -47,6 +48,7 @@ type Signup = {
   assigned_chef_id: string | null;
   is_live: boolean;
   admin_notes: string | null;
+  live_chef_name: string | null;
   created_at: string;
 };
 
@@ -286,10 +288,15 @@ function SignupDetail({
 }) {
   const [notes, setNotes] = useState("");
   const [chefQuery, setChefQuery] = useState("");
+  const [liveChefName, setLiveChefName] = useState("");
+  const [askLive, setAskLive] = useState(false);
+  const [goingLive, setGoingLive] = useState(false);
 
   useEffect(() => {
     setNotes(signup?.admin_notes ?? "");
     setChefQuery("");
+    setLiveChefName(signup?.live_chef_name ?? "");
+    setAskLive(false);
   }, [signup?.id]);
 
   if (!signup) return null;
@@ -322,6 +329,7 @@ function SignupDetail({
           <Row k="Lunch" v={fmtTime(signup.lunch_time)} />
           <Row k="Dinner" v={fmtTime(signup.dinner_time)} />
           <Row k="Price" v={formatBDT(signup.price_total)} />
+          {signup.live_chef_name && <Row k="Live chef" v={signup.live_chef_name} />}
           <Row k="Signed up" v={new Date(signup.created_at).toLocaleString()} />
         </div>
 
@@ -383,11 +391,61 @@ function SignupDetail({
           </Button>
         </div>
 
+        {askLive && !signup.is_live && (
+          <div className="mt-6 rounded-[10px] border border-line bg-surface-muted p-4">
+            <p className="text-[12.5px] font-medium text-ink">Which home chef are they connected with?</p>
+            <Input
+              value={liveChefName}
+              onChange={(e) => setLiveChefName(e.target.value)}
+              placeholder="Chef name"
+              autoFocus
+              className="mt-2 h-10 rounded-[8px] border-line bg-white text-[13.5px]"
+            />
+            <div className="mt-2 flex gap-2">
+              <Button
+                disabled={!liveChefName.trim() || goingLive}
+                onClick={async () => {
+                  const name = liveChefName.trim();
+                  setGoingLive(true);
+                  const ok = await onPatch(signup.id, {
+                    is_live: true,
+                    status: "live",
+                    live_chef_name: name,
+                  });
+                  if (ok) {
+                    try {
+                      await notifyPlanConnected({ data: { signupId: signup.id, chefName: name } });
+                      toast.success(`Marked live · ${name} — customer notified`);
+                    } catch {
+                      toast.success("Marked live — but the notification failed to send");
+                    }
+                    setAskLive(false);
+                  }
+                  setGoingLive(false);
+                }}
+                className="h-10 flex-1 rounded-[8px] bg-brand text-[13.5px] font-medium text-white transition-colors duration-150 hover:bg-brand-hover"
+              >
+                {goingLive ? "Saving…" : "Confirm live"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => setAskLive(false)}
+                className="h-10 rounded-[8px] border-line text-[13.5px]"
+              >
+                Cancel
+              </Button>
+            </div>
+          </div>
+        )}
+
         <Button
           onClick={async () => {
-            const next = !signup.is_live;
-            const ok = await onPatch(signup.id, { is_live: next, status: next ? "live" : "connected" });
-            if (ok) toast.success(next ? "Marked as live" : "Removed from live orders");
+            if (!signup.is_live) {
+              setAskLive(true);
+              return;
+            }
+            const ok = await onPatch(signup.id, { is_live: false, status: "connected" });
+            if (ok) toast.success("Removed from live orders");
           }}
           className={`mt-6 h-11 w-full rounded-[8px] text-[14.5px] font-semibold transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
             signup.is_live
