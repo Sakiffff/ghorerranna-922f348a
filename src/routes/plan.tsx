@@ -62,9 +62,10 @@ function PlanStatusPage() {
         supabase.from("chefs_public").select("id", { count: "exact", head: true }),
       ]);
       if (!alive) return;
-      const row = (data?.[0] as Signup | undefined) ?? null;
+      const row = (data?.[0] as (Signup & { cancel_requested_at?: string | null }) | undefined) ?? null;
       setChefCount(count ?? null);
       setSignup(row);
+      setCancelled(Boolean(row?.cancel_requested_at));
       setBusy(false);
       if (!row) navigate({ to: "/setup", replace: true });
     })();
