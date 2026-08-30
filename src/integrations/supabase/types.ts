@@ -1529,6 +1529,47 @@ export type Database = {
           },
         ]
       }
+      meal_feedback: {
+        Row: {
+          created_at: string
+          id: string
+          meal: string
+          rating: string
+          reason: string | null
+          service_date: string
+          signup_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          meal: string
+          rating: string
+          reason?: string | null
+          service_date?: string
+          signup_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          meal?: string
+          rating?: string
+          reason?: string | null
+          service_date?: string
+          signup_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meal_feedback_signup_id_fkey"
+            columns: ["signup_id"]
+            isOneToOne: false
+            referencedRelation: "meal_signups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       meal_plan_deliveries: {
         Row: {
           created_at: string
@@ -1814,6 +1855,7 @@ export type Database = {
           avoid: string[]
           avoid_other: string | null
           big_kids: number
+          breakfast_prompt_date: string | null
           breakfast_time: string | null
           cancel_requested_at: string | null
           contact_address: string | null
@@ -1821,11 +1863,14 @@ export type Database = {
           contact_phone: string | null
           created_at: string
           diet: string
+          dinner_prompt_date: string | null
           dinner_time: string | null
           duration_days: number
           id: string
           is_live: boolean
           little_kids: number
+          live_chef_name: string | null
+          lunch_prompt_date: string | null
           lunch_time: string | null
           plates_per_day: number
           price_total: number
@@ -1840,6 +1885,7 @@ export type Database = {
           avoid?: string[]
           avoid_other?: string | null
           big_kids?: number
+          breakfast_prompt_date?: string | null
           breakfast_time?: string | null
           cancel_requested_at?: string | null
           contact_address?: string | null
@@ -1847,11 +1893,14 @@ export type Database = {
           contact_phone?: string | null
           created_at?: string
           diet?: string
+          dinner_prompt_date?: string | null
           dinner_time?: string | null
           duration_days?: number
           id?: string
           is_live?: boolean
           little_kids?: number
+          live_chef_name?: string | null
+          lunch_prompt_date?: string | null
           lunch_time?: string | null
           plates_per_day?: number
           price_total?: number
@@ -1866,6 +1915,7 @@ export type Database = {
           avoid?: string[]
           avoid_other?: string | null
           big_kids?: number
+          breakfast_prompt_date?: string | null
           breakfast_time?: string | null
           cancel_requested_at?: string | null
           contact_address?: string | null
@@ -1873,11 +1923,14 @@ export type Database = {
           contact_phone?: string | null
           created_at?: string
           diet?: string
+          dinner_prompt_date?: string | null
           dinner_time?: string | null
           duration_days?: number
           id?: string
           is_live?: boolean
           little_kids?: number
+          live_chef_name?: string | null
+          lunch_prompt_date?: string | null
           lunch_time?: string | null
           plates_per_day?: number
           price_total?: number
