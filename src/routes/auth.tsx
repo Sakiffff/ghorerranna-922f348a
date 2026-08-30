@@ -15,10 +15,13 @@ import { emailAccountStatus } from "@/lib/auth-status.functions";
 
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { tab?: "signin" | "signup" } => ({
+    tab: search.tab === "signin" ? "signin" : search.tab === "signup" ? "signup" : undefined,
+  }),
   head: () => ({
     meta: [
-      { title: "Log in — Ghorer Ranna" },
-      { name: "description", content: "Log in or create an account to order home-cooked food across Dhaka." },
+      { title: "Sign up — Ghorer Ranna" },
+      { name: "description", content: "Create an account or log in to automate your daily home-cooked meals." },
     ],
   }),
   component: AuthPage,
@@ -27,7 +30,8 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
-  const [tab, setTab] = useState<"signin" | "signup">("signin");
+  const { tab: initialTab } = Route.useSearch();
+  const [tab, setTab] = useState<"signin" | "signup">(initialTab ?? "signin");
 
   useEffect(() => {
     if (!loading && user) navigate({ to: "/" });
