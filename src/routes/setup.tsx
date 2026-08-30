@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
 import { BrandedLoader } from "@/components/branded-loader";
-import { subscriptionPrice, formatBDT, MEAL_PRICING } from "@/lib/meal-pricing";
+import { subscriptionPrice, formatBDT, MEAL_PRICING, householdTier, TIER_LABELS } from "@/lib/meal-pricing";
 import { ensurePushSubscriptionSaved, iosNeedsInstalledAppForPush, pushSupported } from "@/lib/push-client";
 import { ArrowLeft, Bell, BellRing, Check, Info, Minus, Plus } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -66,6 +66,8 @@ function SetupPage() {
 
   const people = adults + bigKids + littleKids;
   const plates = Math.max(1, people);
+  const tier = householdTier(people);
+  const tierLabel = tier ? TIER_LABELS[tier] : null;
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth", replace: true });
@@ -140,7 +142,7 @@ function SetupPage() {
   };
 
   const canContinue =
-    step === 0 ? people > 0
+    step === 0 ? people >= 1 && people <= MEAL_PRICING.maxPeople
     : step === 1 ? days !== null
     : step === 2 ? diet !== null
     : step === 5 ? contactName.trim().length > 1 && contactPhone.trim().length >= 6 && contactAddress.trim().length > 5
