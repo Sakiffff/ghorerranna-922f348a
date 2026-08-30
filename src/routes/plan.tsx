@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { BrandedLoader } from "@/components/branded-loader";
 import { SuccessCheck } from "@/components/success-check";
 import { InstallAppButton } from "@/components/install-app-button";
+import { MealFeedback } from "@/components/meal-feedback";
 import { toast } from "sonner";
 import { Facebook, Instagram } from "lucide-react";
 import mascot from "@/assets/chef-mascot-thumbsup.png.asset.json";
@@ -42,6 +43,8 @@ type Signup = {
   dinner_time: string | null;
   status: string;
   contact_name?: string | null;
+  is_live?: boolean;
+  live_chef_name?: string | null;
 };
 
 function userName(
@@ -100,6 +103,8 @@ function PlanStatusPage() {
   if (loading || busy || !signup) return <BrandedLoader label="" />;
   if (showSuccess) return <SuccessCheck />;
 
+  const live = Boolean(signup.is_live) && !cancelled;
+
   const cancelPlan = async () => {
     if (typeof window !== "undefined" && !window.confirm("Cancel your meal plan? We'll stop matching you with a chef.")) return;
     setCancelling(true);
@@ -130,13 +135,30 @@ function PlanStatusPage() {
           <h1 className="mt-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
             {cancelled
               ? `${userName(user, signup.contact_name)}, your plan is cancelled.`
-              : `${userName(user, signup.contact_name)}, you're on our waitlist.`}
+              : live
+                ? `${userName(user, signup.contact_name)}, you're connected with a local home chef.`
+                : `${userName(user, signup.contact_name)}, you're on our waitlist.`}
           </h1>
           <p className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
             {cancelled
               ? "Set your meals up again whenever you're ready."
-              : "We're matching you with a local home chef."}
+              : live
+                ? signup.live_chef_name
+                  ? `${signup.live_chef_name} is cooking your daily meals.`
+                  : "Your home chef is cooking your daily meals."
+                : "We're matching you with a local home chef."}
           </p>
+
+          {live && (
+            <MealFeedback
+              signupId={signup.id}
+              times={{
+                breakfast_time: signup.breakfast_time,
+                lunch_time: signup.lunch_time,
+                dinner_time: signup.dinner_time,
+              }}
+            />
+          )}
 
           <Link to="/chefs" className="mt-8 block">
             <Button className="h-11 w-full rounded-[8px] bg-brand text-[14px] font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
