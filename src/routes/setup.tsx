@@ -278,7 +278,7 @@ function SetupPage() {
                     selected={days === d.days}
                     onClick={() => setDays(d.days)}
                     title={d.label}
-                    desc={`${plates} ${plates === 1 ? "plate" : "plates"} every day`}
+                    desc="Includes breakfast, lunch, and dinner"
                     right={
                       <span className="flex shrink-0 flex-col items-end gap-0.5">
                         <span className="text-[13.5px] font-semibold tabular-nums text-ink">
