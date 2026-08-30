@@ -50,7 +50,8 @@ function useOAuth(provider: "google" | "apple") {
 
     try {
       const result = await lovable.auth.signInWithOAuth(provider, {
-        redirect_uri: window.location.origin,
+        redirect_uri: `${window.location.origin}/auth/callback`,
+        extraParams: provider === "google" ? { prompt: "select_account" } : undefined,
       });
 
       if (result.error) {
