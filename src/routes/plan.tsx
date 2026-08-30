@@ -119,7 +119,7 @@ function PlanStatusPage() {
         <div className="mt-7 rounded-2xl border border-neutral-200 p-4">
           <p className="text-[11px] font-bold uppercase tracking-wide text-[#F09602]">Your setup</p>
           <p className="mt-2 text-[15px] font-bold text-neutral-900">
-            {people} {people === 1 ? "person" : "people"} · {signup.plates_per_day} plates/day
+            {people} {people === 1 ? "person" : "people"} · 3 meals/day
           </p>
           <p className="mt-0.5 text-[13px] text-neutral-500">
             {signup.duration_days === 15 ? "15 days" : "1 month"} · {signup.diet} diet ·{" "}
