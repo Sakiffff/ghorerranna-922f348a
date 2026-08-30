@@ -60,11 +60,13 @@ async function resendConfirmation(email: string) {
  * data in the same place as the old two-tab screen did.
  */
 export function EmailAuthForm() {
+  const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,8 +78,9 @@ export function EmailAuthForm() {
     }
     setBusy(true);
 
-    // 1. Existing account? Sign in.
     const { exists, confirmed } = await accountStatus(cleanEmail);
+
+    // ---- Log in ----
     if (exists) {
       const { error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
@@ -89,6 +92,7 @@ export function EmailAuthForm() {
         return;
       }
       if (!confirmed || (error.message ?? "").toLowerCase().includes("not confirmed")) {
+        setSentTo(cleanEmail);
         toast.error("Please confirm your email first", {
           description: "Click the confirmation link we emailed you, or resend it.",
           action: { label: "Resend email", onClick: () => void resendConfirmation(cleanEmail) },
@@ -108,7 +112,17 @@ export function EmailAuthForm() {
       return;
     }
 
-    // 2. New account.
+    // No account yet — if they were trying to log in, point them to sign up.
+    if (mode === "login") {
+      setBusy(false);
+      setMode("signup");
+      toast.error("No account with that email", {
+        description: "Create one below — it only takes a second.",
+      });
+      return;
+    }
+
+    // ---- Create account ----
     const { data, error } = await supabase.auth.signUp({
       email: cleanEmail,
       password: cleanPassword,
@@ -130,12 +144,35 @@ export function EmailAuthForm() {
       toast.success("Account created — you're in 🍲");
       return;
     }
+    setSentTo(cleanEmail);
     toast.success("Account created! Check your email to confirm.", {
       description: `We emailed a confirmation link to ${cleanEmail}. Check Spam/Promotions too.`,
-      action: { label: "Resend email", onClick: () => void resendConfirmation(cleanEmail) },
       duration: 14000,
     });
   };
+
+  if (sentTo) {
+    return (
+      <div className="space-y-3 text-center">
+        <p className="text-[15px] font-semibold text-ink">Verify your email</p>
+        <p className="text-[13px] leading-[1.5] text-ink-muted">
+          We sent a confirmation link to <span className="font-medium text-ink">{sentTo}</span>. Open it
+          to finish signing in — check Spam/Promotions too.
+        </p>
+        <Button type="button" onClick={() => void resendConfirmation(sentTo)} className={primaryBtn}>
+          Resend email
+        </Button>
+        <button
+          type="button"
+          onClick={() => setSentTo(null)}
+          className="mx-auto block text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+        >
+          Use a different email
+        </button>
+      </div>
+    );
+  }
+
 
   return (
     <>
