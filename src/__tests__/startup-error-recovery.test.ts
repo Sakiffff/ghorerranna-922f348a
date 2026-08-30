@@ -32,18 +32,18 @@ describe("first-load startup recovery", () => {
     expect(fallback).not.toMatch(/href="\/"/);
   });
 
-  it("marks home recovery so the exit prompt never blocks automatic startup recovery", () => {
+  it("marks home recovery so automatic startup recovery is never blocked", () => {
     const router = read("src/router.tsx");
-    const exit = read("src/components/exit-confirm.tsx");
     expect(router).toMatch(/sessionStorage\.setItem\("__gr_recovering_home", "1"\)/);
-    expect(exit).toMatch(/sessionStorage\.getItem\("__gr_recovering_home"\) === "1"/);
   });
 
-  it("does not register beforeunload, so refreshes and Go home never show the browser leave-site prompt", () => {
-    const exit = read("src/components/exit-confirm.tsx");
-    expect(exit).not.toMatch(/addEventListener\("beforeunload"/);
-    expect(exit).not.toMatch(/BeforeUnloadEvent/);
+  it("does not mount any exit-confirmation dialog or beforeunload prompt anywhere", () => {
+    const root = read("src/routes/__root.tsx");
+    expect(root).not.toMatch(/ExitConfirmDialog/);
+    expect(root).not.toMatch(/addEventListener\("beforeunload"/);
+    expect(root).not.toMatch(/BeforeUnloadEvent/);
   });
+
 
   it("service worker serves cached home for navigations when the network is unreachable", () => {
     const sw = read("public/sw.js");
