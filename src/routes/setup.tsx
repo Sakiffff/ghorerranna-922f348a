@@ -60,6 +60,9 @@ function SetupPage() {
   const [otherText, setOtherText] = useState("");
   const [times, setTimes] = useState({ breakfast: "08:00", lunch: "13:00", dinner: "20:00" });
   const [notifState, setNotifState] = useState<"idle" | "busy" | "on" | "blocked">("idle");
+  const [contactName, setContactName] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactAddress, setContactAddress] = useState("");
 
   const people = adults + bigKids + littleKids;
   const plates = Math.max(1, people);
