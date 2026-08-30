@@ -43,6 +43,17 @@ type Signup = {
   status: string;
 };
 
+function userName(user: { user_metadata?: { name?: string | null } | null; email?: string | null } | null): string {
+  if (!user) return "You";
+  const metaName = user.user_metadata?.name;
+  if (typeof metaName === "string" && metaName.trim()) return metaName.trim();
+  const email = user.email;
+  if (typeof email === "string" && email.includes("@")) {
+    return email.split("@")[0]!;
+  }
+  return "You";
+}
+
 function PlanStatusPage() {
   const { user, loading, signOut } = useAuth();
   const navigate = useNavigate();
@@ -116,7 +127,9 @@ function PlanStatusPage() {
           <img src={mascot.url} alt="" className="mx-auto h-36 w-36 object-contain" loading="eager" />
 
           <h1 className="mt-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
-            {cancelled ? "Your plan is cancelled." : "You're on our waitlist."}
+            {cancelled
+              ? `${userName(user)}, your plan is cancelled.`
+              : `${userName(user)}, you're on our waitlist.`}
           </h1>
           <p className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
             {cancelled
