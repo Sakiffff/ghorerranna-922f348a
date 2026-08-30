@@ -87,7 +87,7 @@ function CooksPage() {
             </div>
 
             <Link
-              to="/"
+              to="/old-home"
               search={{ signup: "chef" }}
               className="group mt-8 inline-flex items-center gap-2 rounded-full bg-cocoa text-cream px-7 py-4 font-bold text-base shadow-2xl shadow-cocoa/30 hover:scale-105 active:scale-95 transition-all"
             >
@@ -246,7 +246,7 @@ function CooksPage() {
           </div>
 
           <Link
-            to="/"
+            to="/old-home"
             search={{ signup: "chef" }}
             className="group mt-9 inline-flex items-center gap-2 rounded-full bg-mango text-cocoa font-bold px-8 py-4 text-base shadow-2xl shadow-mango/40 hover:scale-105 active:scale-95 transition-all"
           >
