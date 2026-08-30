@@ -43,6 +43,13 @@
       "when": 1788132028270,
       "tag": "0005_meal_live_chef_and_meal_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1788132192893,
+      "tag": "0006_schedule_meal_feedback_prompts",
+      "breakpoints": true
     }
   ]
 }
