@@ -1,0 +1,86 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { lovable } from "@/integrations/lovable/index";
+
+function GoogleIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"
+      />
+    </svg>
+  );
+}
+
+function AppleIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M16.37 12.78c.02 2.66 2.33 3.54 2.36 3.55-.02.06-.37 1.27-1.23 2.51-.74 1.08-1.51 2.15-2.73 2.17-1.19.02-1.58-.7-2.94-.7-1.37 0-1.79.68-2.92.72-1.17.05-2.06-1.15-2.81-2.22-1.63-2.35-2.88-6.65-1.2-9.55.83-1.44 2.32-2.35 3.94-2.38 1.15-.02 2.23.77 2.94.77.7 0 2.02-.95 3.4-.81.58.02 2.21.21 3.29 1.6-.09.06-1.95 1.13-1.93 3.38M14.13 3.9c.63-.75 1.05-1.8.94-2.85-.92.04-2.03.61-2.68 1.36-.58.66-1.09 1.73-.95 2.75 1.02.08 2.06-.51 2.69-1.26" />
+    </svg>
+  );
+}
+
+function useOAuth(provider: "google" | "apple") {
+  const [busy, setBusy] = useState(false);
+  const signIn = async () => {
+    setBusy(true);
+    try {
+      const result = await lovable.auth.signInWithOAuth(provider, {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) {
+        setBusy(false);
+        toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
+        return;
+      }
+      if (result.redirected) return;
+    } catch {
+      setBusy(false);
+      toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
+    }
+  };
+  return { busy, signIn };
+}
+
+export function GoogleSignInButton({ label = "Continue with Google" }: { label?: string }) {
+  const { busy, signIn } = useOAuth("google");
+  return (
+    <button
+      type="button"
+      onClick={signIn}
+      disabled={busy}
+      className="flex h-12 w-full items-center justify-center gap-3 rounded-[8px] border border-line bg-white text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-surface-muted active:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
+    >
+      <GoogleIcon className="h-5 w-5 shrink-0" />
+      {busy ? "Connecting…" : label}
+    </button>
+  );
+}
+
+export function AppleSignInButton({ label = "Continue with Apple" }: { label?: string }) {
+  const { busy, signIn } = useOAuth("apple");
+  return (
+    <button
+      type="button"
+      onClick={signIn}
+      disabled={busy}
+      className="flex h-12 w-full items-center justify-center gap-3 rounded-[8px] border border-ink bg-ink text-[15px] font-medium text-white transition-colors duration-150 hover:opacity-90 active:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
+    >
+      <AppleIcon className="h-5 w-5 shrink-0" />
+      {busy ? "Connecting…" : label}
+    </button>
+  );
+}
