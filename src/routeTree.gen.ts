@@ -34,6 +34,7 @@ import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as ApiPublicHooksChefDailyReminderRouteImport } from './routes/api/public/hooks/chef-daily-reminder'
+import { Route as ApiPublicHooksMealFeedbackRouteImport } from './routes/api/public/hooks/meal-feedback'
 import { Route as ApiPublicHooksMealRemindersRouteImport } from './routes/api/public/hooks/meal-reminders'
 import { Route as ApiPublicRCodeRouteImport } from './routes/api/public/r.$code'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -166,6 +167,12 @@ const ApiPublicHooksChefDailyReminderRoute =
     path: '/api/public/hooks/chef-daily-reminder',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicHooksMealFeedbackRoute =
+  ApiPublicHooksMealFeedbackRouteImport.update({
+    id: '/api/public/hooks/meal-feedback',
+    path: '/api/public/hooks/meal-feedback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksMealRemindersRoute =
   ApiPublicHooksMealRemindersRouteImport.update({
     id: '/api/public/hooks/meal-reminders',
@@ -220,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
+  '/api/public/hooks/meal-feedback': typeof ApiPublicHooksMealFeedbackRoute
   '/api/public/hooks/meal-reminders': typeof ApiPublicHooksMealRemindersRoute
   '/api/public/r/$code': typeof ApiPublicRCodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -252,6 +260,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
+  '/api/public/hooks/meal-feedback': typeof ApiPublicHooksMealFeedbackRoute
   '/api/public/hooks/meal-reminders': typeof ApiPublicHooksMealRemindersRoute
   '/api/public/r/$code': typeof ApiPublicRCodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -285,6 +294,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
+  '/api/public/hooks/meal-feedback': typeof ApiPublicHooksMealFeedbackRoute
   '/api/public/hooks/meal-reminders': typeof ApiPublicHooksMealRemindersRoute
   '/api/public/r/$code': typeof ApiPublicRCodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
+    | '/api/public/hooks/meal-feedback'
     | '/api/public/hooks/meal-reminders'
     | '/api/public/r/$code'
     | '/lovable/email/auth/preview'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
+    | '/api/public/hooks/meal-feedback'
     | '/api/public/hooks/meal-reminders'
     | '/api/public/r/$code'
     | '/lovable/email/auth/preview'
@@ -383,6 +395,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
+    | '/api/public/hooks/meal-feedback'
     | '/api/public/hooks/meal-reminders'
     | '/api/public/r/$code'
     | '/lovable/email/auth/preview'
@@ -415,6 +428,7 @@ export interface RootRouteChildren {
   SetupRoute: typeof SetupRoute
   TermsRoute: typeof TermsRoute
   ApiPublicHooksChefDailyReminderRoute: typeof ApiPublicHooksChefDailyReminderRoute
+  ApiPublicHooksMealFeedbackRoute: typeof ApiPublicHooksMealFeedbackRoute
   ApiPublicHooksMealRemindersRoute: typeof ApiPublicHooksMealRemindersRoute
   ApiPublicRCodeRoute: typeof ApiPublicRCodeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -599,6 +613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksChefDailyReminderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/meal-feedback': {
+      id: '/api/public/hooks/meal-feedback'
+      path: '/api/public/hooks/meal-feedback'
+      fullPath: '/api/public/hooks/meal-feedback'
+      preLoaderRoute: typeof ApiPublicHooksMealFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/meal-reminders': {
       id: '/api/public/hooks/meal-reminders'
       path: '/api/public/hooks/meal-reminders'
@@ -672,6 +693,7 @@ const rootRouteChildren: RootRouteChildren = {
   SetupRoute: SetupRoute,
   TermsRoute: TermsRoute,
   ApiPublicHooksChefDailyReminderRoute: ApiPublicHooksChefDailyReminderRoute,
+  ApiPublicHooksMealFeedbackRoute: ApiPublicHooksMealFeedbackRoute,
   ApiPublicHooksMealRemindersRoute: ApiPublicHooksMealRemindersRoute,
   ApiPublicRCodeRoute: ApiPublicRCodeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
