@@ -84,12 +84,17 @@ export function AssetPreloader() {
       (window as unknown as { requestIdleCallback?: typeof requestIdleCallback })
         .requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300) as unknown as number);
 
+    // Critical brand art (logo, mascots, icons) is warmed immediately so the
+    // first screens never show an empty image box.
+    warm([...CDN_IMAGE_URLS, ...BUNDLED_IMAGE_URLS.slice(0, 12)]);
+
     const run = () => {
       if (cancelled) return;
       warm([...BUNDLED_IMAGE_URLS, ...CDN_IMAGE_URLS]);
     };
 
     const id = ric(run, { timeout: 2000 });
+
 
     // Whenever new data lands, warm the dish/chef photos it references at the
     // exact size the cards request, so the detail sheet paints instantly.
