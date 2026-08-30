@@ -2,25 +2,24 @@ import logo from "@/assets/logo.png";
 
 export function BrandedLoader({ label = "Loading…" }: { label?: string }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-white px-4 font-ui">
       <MorphLoader />
-      <p className="mt-6 text-sm text-muted-foreground">{label}</p>
+      {label ? <p className="mt-4 text-[13px] text-ink-subtle">{label}</p> : null}
     </div>
   );
 }
 
 /**
- * MorphLoader — three tiny cubes that shape-shift (square → round roti →
- * bowl → samosa) in the brand orange. Subtle, modern, no glow.
+ * MorphLoader — a clean, thin brand-orange ring spinner.
  */
-export function MorphLoader({ size = 14 }: { size?: number }) {
-  const style = { width: size, height: size };
+export function MorphLoader({ size = 26 }: { size?: number }) {
   return (
-    <div className="morph-loader" role="status" aria-label="Loading">
-      <span className="morph-cube" style={style} aria-hidden="true" />
-      <span className="morph-cube" style={style} aria-hidden="true" />
-      <span className="morph-cube" style={style} aria-hidden="true" />
-    </div>
+    <span
+      className="brand-spinner"
+      role="status"
+      aria-label="Loading"
+      style={{ width: size, height: size }}
+    />
   );
 }
 
