@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable/index";
+import { supabase } from "@/integrations/supabase/client";
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -35,18 +36,42 @@ function AppleIcon({ className }: { className?: string }) {
 
 function useOAuth(provider: "google" | "apple") {
   const [busy, setBusy] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+
   const signIn = async () => {
+    if (busy) return;
     setBusy(true);
+    // Safety net: never leave the button stuck on "Connecting…" (popup closed,
+    // blocked, or the provider never responded).
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setBusy(false), 20000);
+
     try {
       const result = await lovable.auth.signInWithOAuth(provider, {
         redirect_uri: window.location.origin,
       });
+
       if (result.error) {
         setBusy(false);
         toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
         return;
       }
+
+      // Full-page redirect flow: the browser is navigating away.
       if (result.redirected) return;
+
+      // Popup / web_message flow: the session is already set. Make sure the app
+      // actually moves forward instead of sitting on "Connecting…".
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) {
+        setBusy(false);
+        toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
+        return;
+      }
+      setBusy(false);
+      window.location.assign("/");
     } catch {
       setBusy(false);
       toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
