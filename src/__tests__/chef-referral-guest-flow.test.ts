@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
 
-const indexSrc = readFileSync(join(process.cwd(), "src/routes/index.tsx"), "utf8");
+const indexSrc = readFileSync(join(process.cwd(), "src/routes/old-home.tsx"), "utf8");
 const callbackSrc = readFileSync(join(process.cwd(), "src/routes/auth.callback.tsx"), "utf8");
 const rootSrc = readFileSync(join(process.cwd(), "src/routes/__root.tsx"), "utf8");
 

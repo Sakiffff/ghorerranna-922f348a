@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const SRC = readFileSync(resolve(__dirname, "../routes/index.tsx"), "utf8");
+const SRC = readFileSync(resolve(__dirname, "../routes/old-home.tsx"), "utf8");
 
 describe("Hero image scroll-to-dishes", () => {
   it("renders the hero image as a button wired to onOrder", () => {

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 describe("cart button navigates to /cart route", () => {
-  const src = readFileSync(resolve(__dirname, "../routes/index.tsx"), "utf8");
+  const src = readFileSync(resolve(__dirname, "../routes/old-home.tsx"), "utf8");
 
   it("renders the header cart icon as a Link to /cart (not a button opening a sheet)", () => {
     // Both header cart entries must be Link to="/cart"

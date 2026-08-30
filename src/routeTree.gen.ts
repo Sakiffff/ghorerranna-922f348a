@@ -18,14 +18,19 @@ import { Route as CateringRouteImport } from './routes/catering'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ChefRouteImport } from './routes/chef'
 import { Route as ChefSignupRouteImport } from './routes/chef-signup'
+import { Route as ChefsRouteImport } from './routes/chefs'
 import { Route as CooksRouteImport } from './routes/cooks'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as OffersRouteImport } from './routes/offers'
+import { Route as OldAdminRouteImport } from './routes/old-admin'
+import { Route as OldHomeRouteImport } from './routes/old-home'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RiderRouteImport } from './routes/rider'
+import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as ApiPublicHooksChefDailyReminderRouteImport } from './routes/api/public/hooks/chef-daily-reminder'
@@ -80,6 +85,11 @@ const ChefSignupRoute = ChefSignupRouteImport.update({
   path: '/chef-signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChefsRoute = ChefsRouteImport.update({
+  id: '/chefs',
+  path: '/chefs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CooksRoute = CooksRouteImport.update({
   id: '/cooks',
   path: '/cooks',
@@ -95,9 +105,24 @@ const OffersRoute = OffersRouteImport.update({
   path: '/offers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OldAdminRoute = OldAdminRouteImport.update({
+  id: '/old-admin',
+  path: '/old-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldHomeRoute = OldHomeRouteImport.update({
+  id: '/old-home',
+  path: '/old-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -118,6 +143,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const RiderRoute = RiderRouteImport.update({
   id: '/rider',
   path: '/rider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -174,14 +204,19 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/chef': typeof ChefRoute
   '/chef-signup': typeof ChefSignupRoute
+  '/chefs': typeof ChefsRoute
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
+  '/old-admin': typeof OldAdminRoute
+  '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rider': typeof RiderRoute
+  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
@@ -201,14 +236,19 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/chef': typeof ChefRoute
   '/chef-signup': typeof ChefSignupRoute
+  '/chefs': typeof ChefsRoute
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
+  '/old-admin': typeof OldAdminRoute
+  '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rider': typeof RiderRoute
+  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
@@ -229,14 +269,19 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/chef': typeof ChefRoute
   '/chef-signup': typeof ChefSignupRoute
+  '/chefs': typeof ChefsRoute
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
+  '/old-admin': typeof OldAdminRoute
+  '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rider': typeof RiderRoute
+  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
@@ -258,14 +303,19 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/chef'
     | '/chef-signup'
+    | '/chefs'
     | '/cooks'
     | '/faq'
     | '/offers'
+    | '/old-admin'
+    | '/old-home'
     | '/orders'
+    | '/plan'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
     | '/rider'
+    | '/setup'
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
@@ -285,14 +335,19 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/chef'
     | '/chef-signup'
+    | '/chefs'
     | '/cooks'
     | '/faq'
     | '/offers'
+    | '/old-admin'
+    | '/old-home'
     | '/orders'
+    | '/plan'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
     | '/rider'
+    | '/setup'
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
@@ -312,14 +367,19 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/chef'
     | '/chef-signup'
+    | '/chefs'
     | '/cooks'
     | '/faq'
     | '/offers'
+    | '/old-admin'
+    | '/old-home'
     | '/orders'
+    | '/plan'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
     | '/rider'
+    | '/setup'
     | '/terms'
     | '/auth/callback'
     | '/api/public/hooks/chef-daily-reminder'
@@ -340,14 +400,19 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ChefRoute: typeof ChefRoute
   ChefSignupRoute: typeof ChefSignupRoute
+  ChefsRoute: typeof ChefsRoute
   CooksRoute: typeof CooksRoute
   FaqRoute: typeof FaqRoute
   OffersRoute: typeof OffersRoute
+  OldAdminRoute: typeof OldAdminRoute
+  OldHomeRoute: typeof OldHomeRoute
   OrdersRoute: typeof OrdersRoute
+  PlanRoute: typeof PlanRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RiderRoute: typeof RiderRoute
+  SetupRoute: typeof SetupRoute
   TermsRoute: typeof TermsRoute
   ApiPublicHooksChefDailyReminderRoute: typeof ApiPublicHooksChefDailyReminderRoute
   ApiPublicHooksMealRemindersRoute: typeof ApiPublicHooksMealRemindersRoute
@@ -422,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChefSignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chefs': {
+      id: '/chefs'
+      path: '/chefs'
+      fullPath: '/chefs'
+      preLoaderRoute: typeof ChefsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cooks': {
       id: '/cooks'
       path: '/cooks'
@@ -443,11 +515,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OffersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/old-admin': {
+      id: '/old-admin'
+      path: '/old-admin'
+      fullPath: '/old-admin'
+      preLoaderRoute: typeof OldAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-home': {
+      id: '/old-home'
+      path: '/old-home'
+      fullPath: '/old-home'
+      preLoaderRoute: typeof OldHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orders': {
       id: '/orders'
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -476,6 +569,13 @@ declare module '@tanstack/react-router' {
       path: '/rider'
       fullPath: '/rider'
       preLoaderRoute: typeof RiderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -557,14 +657,19 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ChefRoute: ChefRoute,
   ChefSignupRoute: ChefSignupRoute,
+  ChefsRoute: ChefsRoute,
   CooksRoute: CooksRoute,
   FaqRoute: FaqRoute,
   OffersRoute: OffersRoute,
+  OldAdminRoute: OldAdminRoute,
+  OldHomeRoute: OldHomeRoute,
   OrdersRoute: OrdersRoute,
+  PlanRoute: PlanRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RiderRoute: RiderRoute,
+  SetupRoute: SetupRoute,
   TermsRoute: TermsRoute,
   ApiPublicHooksChefDailyReminderRoute: ApiPublicHooksChefDailyReminderRoute,
   ApiPublicHooksMealRemindersRoute: ApiPublicHooksMealRemindersRoute,

@@ -3,7 +3,7 @@ import { Tag, Sparkles, Gift, Clock, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
 import { useFavorites } from "@/lib/data";
-import { DishDialog } from "@/routes/index";
+import { DishDialog } from "@/routes/old-home";
 import { ChefProfileSheet } from "@/components/chef-profile";
 import { buildShowcaseOffers } from "@/lib/fake-offers";
 import type { ChefRow, DishRow, DishWithChef } from "@/lib/types";

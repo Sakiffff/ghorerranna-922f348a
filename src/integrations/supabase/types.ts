@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
@@ -1805,6 +1805,96 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      meal_signups: {
+        Row: {
+          admin_notes: string | null
+          adults: number
+          assigned_chef_id: string | null
+          avoid: string[]
+          avoid_other: string | null
+          big_kids: number
+          breakfast_time: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          created_at: string
+          diet: string
+          dinner_time: string | null
+          duration_days: number
+          id: string
+          is_live: boolean
+          little_kids: number
+          lunch_time: string | null
+          plates_per_day: number
+          price_total: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          adults?: number
+          assigned_chef_id?: string | null
+          avoid?: string[]
+          avoid_other?: string | null
+          big_kids?: number
+          breakfast_time?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          diet?: string
+          dinner_time?: string | null
+          duration_days?: number
+          id?: string
+          is_live?: boolean
+          little_kids?: number
+          lunch_time?: string | null
+          plates_per_day?: number
+          price_total?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          adults?: number
+          assigned_chef_id?: string | null
+          avoid?: string[]
+          avoid_other?: string | null
+          big_kids?: number
+          breakfast_time?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          diet?: string
+          dinner_time?: string | null
+          duration_days?: number
+          id?: string
+          is_live?: boolean
+          little_kids?: number
+          lunch_time?: string | null
+          plates_per_day?: number
+          price_total?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meal_signups_assigned_chef_id_fkey"
+            columns: ["assigned_chef_id"]
+            isOneToOne: false
+            referencedRelation: "chefs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meal_signups_assigned_chef_id_fkey"
+            columns: ["assigned_chef_id"]
+            isOneToOne: false
+            referencedRelation: "chefs_public"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       notifications: {
         Row: {

@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useNavLoader, stopNavLoader, startNavLoader } from "@/lib/nav-loader";
 
-const TAB_ORDER = ["/", "/catering", "/orders", "/offers", "/account"] as const;
+const TAB_ORDER = ["/old-home", "/catering", "/orders", "/offers", "/account"] as const;
 
 export const SWIPE_CONFIG = {
   commitDistance: 60,
@@ -14,8 +14,7 @@ export const SWIPE_CONFIG = {
 };
 
 function tabIndex(pathname: string): number {
-  if (pathname === "/") return 0;
-  return TAB_ORDER.findIndex((t) => t !== "/" && pathname.startsWith(t));
+  return TAB_ORDER.findIndex((t) => pathname.startsWith(t));
 }
 
 function isInsideHorizontalScroller(el: EventTarget | null, dx: number): boolean {

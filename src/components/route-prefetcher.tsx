@@ -7,7 +7,7 @@ import { useRouter } from "@tanstack/react-router";
  * a fresh deploy or first visit.
  */
 const ROUTES_TO_PREFETCH = [
-  "/",
+  "/old-home",
   "/offers",
   "/catering",
   "/orders",

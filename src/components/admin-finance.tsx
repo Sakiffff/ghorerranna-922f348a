@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { Wallet, CheckCircle2, XCircle, Clock, DollarSign } from "lucide-react";
 import { adminSaveOrderGroupEarningsFn } from "@/lib/admin-earnings.functions";
 import { adminVerifyInstantOrderPayment } from "@/lib/notify.functions";
-import { chefCommissionPct, splitForChef } from "@/routes/admin";
+import { chefCommissionPct, splitForChef } from "@/routes/old-admin";
 
 type PendingOrder = {
   id: string;

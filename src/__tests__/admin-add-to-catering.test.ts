@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 describe("admin plus button adds any dish to catering", () => {
-  const index = readFileSync(join(process.cwd(), "src/routes/index.tsx"), "utf8");
+  const index = readFileSync(join(process.cwd(), "src/routes/old-home.tsx"), "utf8");
   const cateringPlans = readFileSync(join(process.cwd(), "src/components/chef-catering-plans.tsx"), "utf8");
 
   it("gates admin plus button on the specific admin email", () => {

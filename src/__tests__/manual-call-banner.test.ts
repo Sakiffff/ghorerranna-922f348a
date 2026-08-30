@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
 describe("manual order call banner", () => {
-  const src = read("src/routes/index.tsx");
+  const src = read("src/routes/old-home.tsx");
 
   it("shows a manual-order call strip under the collapsed search bar", () => {
     expect(src).toMatch(/To Order Manually Call: 01533163970/);

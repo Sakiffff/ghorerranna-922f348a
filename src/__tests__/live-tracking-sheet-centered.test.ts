@@ -15,7 +15,7 @@ describe("Bottom-anchored slide-up sheets stay centered", () => {
     "utf8",
   );
   const indexRoute = readFileSync(
-    join(process.cwd(), "src/routes/index.tsx"),
+    join(process.cwd(), "src/routes/old-home.tsx"),
     "utf8",
   );
   const ordersPanel = readFileSync(

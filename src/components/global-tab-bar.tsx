@@ -80,7 +80,13 @@ export function GlobalTabBar() {
   }, [pendingAuthPath, authLoading, user, navigate]);
 
   // Hide on auth & admin & rider routes
-  const hidden = ["/auth", "/admin", "/rider", "/chef", "/checkout"].some((p) => loc.pathname.startsWith(p));
+  // The new product (landing, meal setup, plan status, chef directory) has no
+  // marketplace tab bar — it only belongs to the legacy experience.
+  const hidden =
+    loc.pathname === "/" ||
+    ["/auth", "/admin", "/old-admin", "/setup", "/plan", "/chefs", "/rider", "/chef", "/checkout"].some((p) =>
+      loc.pathname.startsWith(p),
+    );
   if (hidden) return null;
 
   const path = loc.pathname;
@@ -91,7 +97,7 @@ export function GlobalTabBar() {
     : path.startsWith("/orders") ? "orders"
     : path.startsWith("/account") ? "account"
     : isCart ? "cart"
-    : path === "/" ? "home"
+    : path.startsWith("/old-home") ? "home"
     : null;
 
   const requireAuth = (target: string) => {
@@ -128,11 +134,11 @@ export function GlobalTabBar() {
       unreadCount={user ? accountBadge : 0}
 
       onHome={() => {
-        if (currentPath() === "/") {
+        if (currentPath() === "/old-home") {
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
-        go("/");
+        go("/old-home");
         // Override TanStack scrollRestoration so Home always lands at the top.
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
