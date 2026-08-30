@@ -12,10 +12,14 @@ export function AuthPanel() {
       <img
         src={mascot.url}
         alt="GhorerRanna home chef mascot cooking an omelette"
-        className="mx-auto mb-6 h-40 w-auto object-contain sm:h-48"
+        className="mx-auto h-40 w-auto object-contain sm:h-48"
       />
 
-      <div className="space-y-3">
+      <p className="mt-4 text-center text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+        Automate your meals, forever.
+      </p>
+
+      <div className="mt-6 space-y-3">
         <GoogleSignInButton />
         <AppleSignInButton />
       </div>
