@@ -98,6 +98,9 @@ function SetupPage() {
           lunch: row.lunch_time?.slice(0, 5) ?? "13:00",
           dinner: row.dinner_time?.slice(0, 5) ?? "20:00",
         });
+        setContactName(row.contact_name ?? "");
+        setContactPhone(row.contact_phone ?? "");
+        setContactAddress(row.contact_address ?? "");
       }
       setPrefilling(false);
     })();
@@ -105,6 +108,24 @@ function SetupPage() {
       alive = false;
     };
   }, [edit, user]);
+
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    supabase
+      .from("profiles")
+      .select("display_name, phone")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!alive || !data) return;
+        setContactName((v) => v || data.display_name || "");
+        setContactPhone((v) => v || data.phone || "");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [user]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -122,6 +143,7 @@ function SetupPage() {
     step === 0 ? people > 0
     : step === 1 ? days !== null
     : step === 2 ? diet !== null
+    : step === 5 ? contactName.trim().length > 1 && contactPhone.trim().length >= 6 && contactAddress.trim().length > 5
     : true;
 
   const allowNotifications = async () => {
