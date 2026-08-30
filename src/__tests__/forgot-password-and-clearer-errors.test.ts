@@ -53,42 +53,32 @@ describe("Signup gives exact, non-vague error messages", () => {
     expect(authSrc).not.toMatch(/Either your email\/password is incorrect — or you don't have an account yet/);
   });
 
-  it("detects 'user already registered' AND the empty-identities signal from signUp", () => {
-    // Both branches of Supabase's existing-email response must be handled,
-    // otherwise newer projects (which obfuscate the error) silently let the
-    // user think the signup succeeded.
-    expect(authSrc).toMatch(/already \(registered\|exists\)\|user already/);
-    expect(authSrc).toMatch(/identities\.length === 0/);
+  it("checks whether the account exists before deciding sign-in vs sign-up", () => {
+    expect(authSrc).toMatch(/accountStatus\(cleanEmail\)/);
+    expect(authSrc).toMatch(/if \(exists\)/);
   });
 
-  it("when signup hits an existing email, it retries with the typed password to log the user in if it matches", () => {
-    // The flow the user asked for: if the password they typed IS their real
-    // password, just log them in instead of bouncing them with an error.
-    expect(authSrc).toMatch(/if \(alreadyRegistered\)/);
-    expect(authSrc).toMatch(/You already had an account — logged you in/);
+  it("signs an existing user in with the typed password instead of bouncing them", () => {
+    expect(authSrc).toMatch(/signInWithPassword/);
+    expect(authSrc).toMatch(/Welcome back/);
   });
 
-  it("if the email exists but the password doesn't match, it tells the user exactly that — not a vague error", () => {
-    expect(authSrc).toMatch(/Email already exists, but the password doesn't match/);
-    // And surfaces a Reset password action so they can recover.
+  it("if the email exists but the password doesn't match, it tells the user exactly that", () => {
+    expect(authSrc).toMatch(/That password doesn't match this email/);
     expect(authSrc).toMatch(/label:\s*"Reset password"/);
   });
 
   it("if the existing account isn't confirmed, the message says so explicitly", () => {
-    expect(authSrc).toMatch(/exists but isn't confirmed/);
+    expect(authSrc).toMatch(/Please confirm your email first/);
   });
 });
 
 describe("Signin disambiguates 'no account' vs 'wrong password'", () => {
-  it("after Invalid Credentials, it checks whether the account exists (server-side, no email sent)", () => {
+  it("after checking status, it creates the account when none exists", () => {
     expect(authSrc).toMatch(/accountStatus\(cleanEmail\)/);
+    expect(authSrc).toMatch(/supabase\.auth\.signUp/);
   });
 
-
-  it("says exactly 'No account found' when no account exists, and offers Create account", () => {
-    expect(authSrc).toMatch(/No account found for this email/);
-    expect(authSrc).toMatch(/label:\s*"Create account"/);
-  });
 
   it("says exactly 'That password doesn't match this email' when the account does exist", () => {
     expect(authSrc).toMatch(/That password doesn't match this email/);
