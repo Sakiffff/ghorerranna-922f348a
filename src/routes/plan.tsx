@@ -7,8 +7,14 @@ import { BrandedLoader } from "@/components/branded-loader";
 import { SuccessCheck } from "@/components/success-check";
 import { InstallAppButton } from "@/components/install-app-button";
 import { toast } from "sonner";
+import { Facebook, Instagram } from "lucide-react";
 import mascot from "@/assets/chef-mascot-thumbsup.png.asset.json";
 import logo from "@/assets/logo.png";
+
+const SOCIALS = {
+  facebook: "https://facebook.com/ghorerranna",
+  instagram: "https://instagram.com/ghorerranna",
+};
 
 export const Route = createFileRoute("/plan")({
   head: () => ({
