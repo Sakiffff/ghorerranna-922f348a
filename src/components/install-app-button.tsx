@@ -173,6 +173,8 @@ export function InstallAppButton({ variant = "header", alwaysShow = false }: { v
       ? "inline-flex items-center justify-center w-10 h-10 rounded-full text-cream hover:text-cream/85 active:scale-95 transition"
       : variant === "quiet"
       ? "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-line bg-white text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+      : variant === "text"
+      ? "inline-flex items-center gap-1 text-[12px] text-ink-subtle transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       : "group relative inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-gradient-to-br from-primary via-mango to-turmeric text-cream font-bold text-sm shadow-xl shadow-primary/30 hover:shadow-2xl hover:scale-[1.02] active:scale-95 transition-all";
 
   const showIOSHelp = isIOS();
@@ -189,6 +191,11 @@ export function InstallAppButton({ variant = "header", alwaysShow = false }: { v
         ) : variant === "quiet" ? (
           <>
             <Download className="w-4 h-4" />
+            <span>Download app</span>
+          </>
+        ) : variant === "text" ? (
+          <>
+            <Download className="w-3.5 h-3.5" />
             <span>Download app</span>
           </>
         ) : (
