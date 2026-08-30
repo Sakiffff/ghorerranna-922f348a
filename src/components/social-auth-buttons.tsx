@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -34,19 +33,37 @@ function AppleIcon({ className }: { className?: string }) {
   );
 }
 
-function useOAuth(provider: "google" | "apple") {
+type SocialProvider = "google" | "apple";
+
+type SocialButtonProps = {
+  label?: string;
+  onUnavailable?: (provider: SocialProvider) => void;
+};
+
+const SOCIAL_ATTEMPT_KEY = "gr_social_auth_attempt";
+
+function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialProvider) => void) {
   const [busy, setBusy] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const finishedRef = useRef(false);
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
   const signIn = async () => {
     if (busy) return;
     setBusy(true);
-    // Safety net: never leave the button stuck on "Connecting…" (popup closed,
-    // blocked, or the provider never responded).
+    finishedRef.current = false;
+    try { sessionStorage.setItem(SOCIAL_ATTEMPT_KEY, provider); } catch { /* ignore */ }
+    // If the managed provider handoff is blocked or unreachable, return the
+    // user to the in-app email form instead of leaving them stuck.
     if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setBusy(false), 20000);
+    timerRef.current = setTimeout(() => {
+      if (finishedRef.current) return;
+      finishedRef.current = true;
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
+      setBusy(false);
+      onUnavailable?.(provider);
+    }, 8000);
 
     try {
       const result = await lovable.auth.signInWithOAuth(provider, {
@@ -55,8 +72,11 @@ function useOAuth(provider: "google" | "apple") {
       });
 
       if (result.error) {
+        try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
+        finishedRef.current = true;
+        if (timerRef.current) clearTimeout(timerRef.current);
         setBusy(false);
-        toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
+        onUnavailable?.(provider);
         return;
       }
 
@@ -67,22 +87,31 @@ function useOAuth(provider: "google" | "apple") {
       // actually moves forward instead of sitting on "Connecting…".
       const { data } = await supabase.auth.getSession();
       if (!data.session) {
+        try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
+        finishedRef.current = true;
+        if (timerRef.current) clearTimeout(timerRef.current);
         setBusy(false);
-        toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
+        onUnavailable?.(provider);
         return;
       }
+      finishedRef.current = true;
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
+      if (timerRef.current) clearTimeout(timerRef.current);
       setBusy(false);
       window.location.assign("/");
     } catch {
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
+      finishedRef.current = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
       setBusy(false);
-      toast.error("Sign-in failed", { description: "Please try again, or use your email instead." });
+      onUnavailable?.(provider);
     }
   };
   return { busy, signIn };
 }
 
-export function GoogleSignInButton({ label = "Continue with Google" }: { label?: string }) {
-  const { busy, signIn } = useOAuth("google");
+export function GoogleSignInButton({ label = "Continue with Google", onUnavailable }: SocialButtonProps) {
+  const { busy, signIn } = useOAuth("google", onUnavailable);
   return (
     <button
       type="button"
@@ -96,8 +125,8 @@ export function GoogleSignInButton({ label = "Continue with Google" }: { label?:
   );
 }
 
-export function AppleSignInButton({ label = "Continue with Apple" }: { label?: string }) {
-  const { busy, signIn } = useOAuth("apple");
+export function AppleSignInButton({ label = "Continue with Apple", onUnavailable }: SocialButtonProps) {
+  const { busy, signIn } = useOAuth("apple", onUnavailable);
   return (
     <button
       type="button"
