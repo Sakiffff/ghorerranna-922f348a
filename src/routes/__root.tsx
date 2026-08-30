@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
-import { ExitConfirmDialog } from "@/components/exit-confirm";
+
 import { MealPrefsOnboarding } from "@/components/meal-prefs-onboarding";
 import { GlobalTabBar } from "@/components/global-tab-bar";
 import { TabSwipeLayout } from "@/components/tab-swipe-layout";
@@ -177,7 +177,7 @@ function RootComponent() {
           </TabSwipeLayout>
           <GlobalTabBar />
           <Toaster position="top-center" />
-          <ExitConfirmDialog />
+          
           <MealPrefsOnboarding />
           <RoutePrefetcher />
           <AssetPreloader />
