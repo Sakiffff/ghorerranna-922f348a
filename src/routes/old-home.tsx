@@ -224,7 +224,7 @@ import { AppSplash } from "@/components/app-splash";
 
 import { KitchenLocationPicker } from "@/components/kitchen-location-picker";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/old-home")({
   head: () => ({
     meta: [
       { title: "GhorerRanna — Home-cooked food, delivered in Dhaka" },

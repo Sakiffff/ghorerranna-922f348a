@@ -37,7 +37,7 @@ import { AdminAvatars } from "@/components/admin-avatars";
 import { AdminDiscover } from "@/components/admin-discover";
 import { AdminAnalytics } from "@/components/admin-analytics";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/old-admin")({
   component: AdminPage,
 });
 
