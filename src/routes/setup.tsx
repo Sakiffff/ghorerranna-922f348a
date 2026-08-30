@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { BrandedLoader } from "@/components/branded-loader";
 import { subscriptionPrice, formatBDT, MEAL_PRICING } from "@/lib/meal-pricing";
 import { ensurePushSubscriptionSaved, iosNeedsInstalledAppForPush, pushSupported } from "@/lib/push-client";
-import { ArrowLeft, Bell, BellRing, Check, Info, Minus, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, Bell, BellRing, Check, Info, Minus, Plus } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/setup")({
@@ -35,7 +35,6 @@ const AVOID_OPTIONS = [
   "Certain fish",
 ];
 
-const BRAND = "#F09602";
 const TOTAL_STEPS = 5;
 
 function SetupPage() {
@@ -145,42 +144,42 @@ function SetupPage() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-white">
-      <header className="shrink-0 px-5 pt-4 pb-2">
-        <div className="mx-auto flex max-w-md items-center gap-2.5">
-          <img src={logo} alt="GhorerRanna" className="h-8 w-8 shrink-0 rounded-lg object-contain" />
+    <div className="flex min-h-[100dvh] flex-col bg-white font-ui">
+      <header className="shrink-0 border-b border-line px-6 py-3">
+        <div className="mx-auto flex max-w-md items-center gap-3">
+          <img src={logo} alt="GhorerRanna" className="h-8 w-8 shrink-0 rounded-[6px] object-contain" />
           {step > 0 && (
             <button
               onClick={() => go(step - 1)}
               aria-label="Back"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-neutral-200 text-neutral-600"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-line text-ink-muted transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
           )}
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-100">
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-muted">
             <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%`, backgroundColor: BRAND }}
+              className="h-full rounded-full bg-brand transition-all duration-200"
+              style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
             />
           </div>
-          <span className="w-8 text-right text-[12px] font-semibold tabular-nums text-neutral-400">
+          <span className="w-8 text-right text-[12px] font-medium tabular-nums text-ink-subtle">
             {step + 1}/{TOTAL_STEPS}
           </span>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-3">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-6">
         <div key={step} className={dir === "fwd" ? "step-in-right" : "step-in-left"}>
           {step === 0 && (
             <Question title="Who are we feeding?" sub="Add everyone who will be eating at home.">
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <Counter label="Adults" value={adults} min={0} onChange={setAdults} />
                 <Counter label="Big Kids" value={bigKids} min={0} onChange={setBigKids} />
                 <Counter label="Little Kids" value={littleKids} min={0} onChange={setLittleKids} />
               </div>
-              <p className="mt-4 text-center text-[14px] font-semibold text-neutral-500">
-                Total: <span style={{ color: BRAND }}>{people} {people === 1 ? "person" : "people"}</span>
+              <p className="mt-4 text-[13.5px] text-ink-muted">
+                Total: <span className="font-semibold text-ink">{people} {people === 1 ? "person" : "people"}</span>
               </p>
             </Question>
           )}
@@ -190,7 +189,7 @@ function SetupPage() {
               title="How long should we keep your meals coming?"
               sub={`3 meals a day for ${people} ${people === 1 ? "person" : "people"}. Renew or change anytime.`}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {MEAL_PRICING.durations.map((d) => (
                   <Choice
                     key={d.days}
@@ -207,7 +206,7 @@ function SetupPage() {
 
           {step === 2 && (
             <Question title="What best describes your household diet?" sub="More options are on the way.">
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <Choice
                   selected={diet === "regular"}
                   onClick={() => setDiet("regular")}
@@ -231,23 +230,27 @@ function SetupPage() {
                     <button
                       key={o}
                       onClick={() => setAvoid((a) => (on ? a.filter((x) => x !== o) : [...a, o]))}
-                      className={`flex items-center justify-between gap-1.5 rounded-xl border px-3 py-2.5 text-left text-[12.5px] font-semibold leading-snug transition-colors ${
-                        on ? "border-[#F09602] bg-[#F09602]/[0.07] text-neutral-900" : "border-neutral-200 text-neutral-700"
+                      className={`flex items-center justify-between gap-1.5 rounded-[8px] border px-3 py-2.5 text-left text-[13px] leading-[1.35] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                        on
+                          ? "border-brand bg-brand-tint font-medium text-ink"
+                          : "border-line text-ink-muted hover:bg-surface-muted"
                       }`}
                     >
                       <span className="min-w-0">{o}</span>
-                      {on && <Check className="h-3.5 w-3.5 shrink-0" style={{ color: BRAND }} />}
+                      {on && <Check className="h-3.5 w-3.5 shrink-0 text-brand" />}
                     </button>
                   );
                 })}
                 <button
                   onClick={() => setOtherOn((v) => !v)}
-                  className={`flex items-center justify-between gap-1.5 rounded-xl border px-3 py-2.5 text-left text-[12.5px] font-semibold transition-colors ${
-                    otherOn ? "border-[#F09602] bg-[#F09602]/[0.07] text-neutral-900" : "border-neutral-200 text-neutral-700"
+                  className={`flex items-center justify-between gap-1.5 rounded-[8px] border px-3 py-2.5 text-left text-[13px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                    otherOn
+                      ? "border-brand bg-brand-tint font-medium text-ink"
+                      : "border-line text-ink-muted hover:bg-surface-muted"
                   }`}
                 >
                   Other
-                  {otherOn && <Check className="h-3.5 w-3.5 shrink-0" style={{ color: BRAND }} />}
+                  {otherOn && <Check className="h-3.5 w-3.5 shrink-0 text-brand" />}
                 </button>
               </div>
               {otherOn && (
@@ -256,7 +259,7 @@ function SetupPage() {
                   value={otherText}
                   onChange={(e) => setOtherText(e.target.value)}
                   placeholder="Tell us what we should avoid…"
-                  className="mt-2 h-11 rounded-xl border-neutral-200 text-[13.5px]"
+                  className="mt-2 h-11 rounded-[8px] border-line text-[13.5px]"
                 />
               )}
             </Question>
@@ -272,14 +275,14 @@ function SetupPage() {
                 ] as const).map(([label, key]) => (
                   <div
                     key={key}
-                    className="flex items-center justify-between rounded-xl border border-neutral-200 px-4 py-2.5"
+                    className="flex items-center justify-between rounded-[8px] border border-line px-4 py-2.5"
                   >
-                    <span className="text-[14px] font-semibold text-neutral-800">{label}</span>
+                    <span className="text-[14px] text-ink">{label}</span>
                     <input
                       type="time"
                       value={times[key]}
                       onChange={(e) => setTimes((t) => ({ ...t, [key]: e.target.value }))}
-                      className="rounded-lg border border-neutral-200 px-3 py-1.5 text-[13.5px] tabular-nums text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#F09602]/40"
+                      className="rounded-[6px] border border-line px-2.5 py-1.5 text-[13.5px] tabular-nums text-ink transition-colors duration-150 focus:border-brand focus:outline-none"
                     />
                   </div>
                 ))}
@@ -288,22 +291,22 @@ function SetupPage() {
               <button
                 onClick={notifState === "on" ? undefined : allowNotifications}
                 disabled={notifState === "busy" || notifState === "on"}
-                className={`mt-3 flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
-                  notifState === "on" ? "border-[#F09602] bg-[#F09602]/[0.07]" : "border-neutral-200"
+                className={`mt-4 flex w-full items-center gap-3 rounded-[8px] border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  notifState === "on" ? "border-brand bg-brand-tint" : "border-line hover:bg-surface-muted"
                 }`}
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F09602]/10">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-line bg-white">
                   {notifState === "on" ? (
-                    <BellRing className="h-4 w-4" style={{ color: BRAND }} />
+                    <BellRing className="h-4 w-4 text-brand" />
                   ) : (
-                    <Bell className="h-4 w-4" style={{ color: BRAND }} />
+                    <Bell className="h-4 w-4 text-ink-muted" />
                   )}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[13.5px] font-bold text-neutral-900">
+                  <span className="block text-[13.5px] font-medium text-ink">
                     {notifState === "on" ? "Notifications on" : "Allow notifications"}
                   </span>
-                  <span className="block text-[11.5px] leading-snug text-neutral-500">
+                  <span className="block text-[12px] leading-[1.45] text-ink-muted">
                     {notifState === "blocked"
                       ? "Blocked — enable them in your browser settings."
                       : notifState === "on"
@@ -313,15 +316,13 @@ function SetupPage() {
                 </span>
               </button>
 
-              <div className="mt-3 rounded-2xl bg-[#F09602]/[0.07] px-4 py-3">
-                <div className="flex items-center gap-2 text-[12.5px] font-bold text-neutral-800">
-                  <Sparkles className="h-4 w-4" style={{ color: BRAND }} /> Your plan
-                </div>
-                <p className="mt-1 text-[12.5px] text-neutral-600">
+              <div className="mt-4 rounded-[8px] border border-line bg-surface-muted px-4 py-3">
+                <p className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-ink-subtle">Your plan</p>
+                <p className="mt-1.5 text-[13px] text-ink-muted">
                   {people} {people === 1 ? "person" : "people"} · 3 meals/day ·{" "}
                   {days === 15 ? "15 days" : "1 month"}
                 </p>
-                <p className="mt-0.5 text-[17px] font-bold text-neutral-900">
+                <p className="mt-0.5 text-[16px] font-semibold text-ink">
                   {formatBDT(subscriptionPrice(plates, days ?? 30))}
                 </p>
               </div>
@@ -330,12 +331,12 @@ function SetupPage() {
         </div>
       </main>
 
-      <div className="shrink-0 border-t border-neutral-100 bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+      <div className="shrink-0 border-t border-line bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="mx-auto max-w-md">
           <Button
             disabled={!canContinue || saving}
             onClick={() => (step === TOTAL_STEPS - 1 ? finish() : go(step + 1))}
-            className="h-13 w-full rounded-2xl bg-[#F09602] py-4 text-[16px] font-bold text-white hover:bg-[#d98701] disabled:opacity-40"
+            className="h-12 w-full rounded-[8px] bg-brand text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-40"
           >
             {step === TOTAL_STEPS - 1 ? (saving ? "Setting up…" : "Finish Setup") : "Continue"}
           </Button>
@@ -353,29 +354,27 @@ function DietInfo() {
           role="button"
           aria-label="What's included in the Regular diet"
           onClick={(e) => e.stopPropagation()}
-          className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-[#F09602]/40 bg-white"
+          className="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line text-ink-subtle transition-colors duration-150 hover:text-ink"
         >
-          <Info className="h-3.5 w-3.5" style={{ color: BRAND }} />
+          <Info className="h-3.5 w-3.5" />
         </span>
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-[270px] rounded-2xl border-neutral-200 p-4 text-left"
+        className="w-[260px] rounded-[10px] border-line p-4 text-left font-ui shadow-md"
         onClick={(e) => e.stopPropagation()}
       >
-        <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: BRAND }}>
-          Breakfast
-        </p>
-        <p className="mt-0.5 text-[12.5px] leading-snug text-neutral-600">
+        <p className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-ink-subtle">Breakfast</p>
+        <p className="mt-1 text-[13px] leading-[1.5] text-ink">
           Porota, omelette, egg dishes, dal, aloo &amp; veg bhaji.
         </p>
-        <p className="mt-2.5 text-[11px] font-bold uppercase tracking-wide" style={{ color: BRAND }}>
+        <p className="mt-3 text-[11.5px] font-medium uppercase tracking-[0.06em] text-ink-subtle">
           Lunch &amp; Dinner
         </p>
-        <p className="mt-0.5 text-[12.5px] leading-snug text-neutral-600">
+        <p className="mt-1 text-[13px] leading-[1.5] text-ink">
           Rice with fish, chicken or beef, plus shak, bhaji or seasonal veg.
         </p>
-        <p className="mt-2.5 text-[11px] leading-snug text-neutral-400">
+        <p className="mt-3 text-[11.5px] leading-[1.45] text-ink-subtle">
           Not a fixed menu — meals vary by chef, but must stay everyday homemade food.
         </p>
       </PopoverContent>
@@ -386,9 +385,9 @@ function DietInfo() {
 function Question({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
     <section>
-      <h1 className="font-display text-[24px] font-bold leading-tight tracking-tight text-neutral-900">{title}</h1>
-      {sub && <p className="mt-1.5 text-[13px] leading-snug text-neutral-500">{sub}</p>}
-      <div className="mt-4">{children}</div>
+      <h1 className="text-[21px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">{title}</h1>
+      {sub && <p className="mt-2 text-[13.5px] leading-[1.5] text-ink-muted">{sub}</p>}
+      <div className="mt-6">{children}</div>
     </section>
   );
 }
@@ -405,23 +404,22 @@ function Counter({
   onChange: (v: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-neutral-200 px-4 py-3">
-      <span className="text-[15px] font-semibold text-neutral-800">{label}</span>
-      <div className="flex items-center gap-4">
+    <div className="flex items-center justify-between rounded-[8px] border border-line px-4 py-2.5">
+      <span className="text-[14px] text-ink">{label}</span>
+      <div className="flex items-center gap-3">
         <button
           onClick={() => onChange(Math.max(min, value - 1))}
           aria-label={`Decrease ${label}`}
-          className="grid h-9 w-9 place-items-center rounded-full border border-neutral-200 text-neutral-600 disabled:opacity-30"
+          className="grid h-8 w-8 place-items-center rounded-[6px] border border-line text-ink-muted transition-colors duration-150 hover:bg-surface-muted disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           disabled={value <= min}
         >
           <Minus className="h-4 w-4" />
         </button>
-        <span className="w-5 text-center text-[16px] font-bold tabular-nums text-neutral-900">{value}</span>
+        <span className="w-5 text-center text-[15px] font-semibold tabular-nums text-ink">{value}</span>
         <button
           onClick={() => onChange(value + 1)}
           aria-label={`Increase ${label}`}
-          className="grid h-9 w-9 place-items-center rounded-full text-white"
-          style={{ backgroundColor: BRAND }}
+          className="grid h-8 w-8 place-items-center rounded-[6px] bg-brand text-white transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -434,7 +432,6 @@ function Choice({
   title,
   desc,
   right,
-  badge,
   selected,
   disabled,
   onClick,
@@ -443,7 +440,6 @@ function Choice({
   title: string;
   desc?: string;
   right?: string;
-  badge?: string;
   selected?: boolean;
   disabled?: boolean;
   onClick?: () => void;
@@ -457,29 +453,19 @@ function Choice({
       onKeyDown={(e) => {
         if (!disabled && (e.key === "Enter" || e.key === " ")) onClick?.();
       }}
-      className={`relative w-full cursor-pointer rounded-2xl border px-4 py-3.5 text-left transition-all ${
-        selected
-          ? "border-[#F09602] bg-[#F09602]/[0.07] shadow-[0_8px_20px_-16px_rgba(240,150,2,0.9)]"
-          : "border-neutral-200 bg-white"
-      } ${disabled ? "pointer-events-none opacity-45" : ""}`}
+      className={`relative w-full cursor-pointer rounded-[8px] border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+        selected ? "border-brand bg-brand-tint" : "border-line bg-white hover:bg-surface-muted"
+      } ${disabled ? "pointer-events-none opacity-50" : ""}`}
     >
-      {badge && (
-        <span
-          className="absolute -top-2 right-4 rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-          style={{ backgroundColor: BRAND }}
-        >
-          {badge}
-        </span>
-      )}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <p className="text-[16px] font-bold text-neutral-900">{title}</p>
+            <p className="text-[14.5px] font-semibold text-ink">{title}</p>
             {info}
           </div>
-          {desc && <p className="mt-0.5 text-[12.5px] leading-snug text-neutral-500">{desc}</p>}
+          {desc && <p className="mt-0.5 text-[12.5px] leading-[1.45] text-ink-muted">{desc}</p>}
         </div>
-        {right && <span className="shrink-0 text-[12.5px] font-semibold text-neutral-500">{right}</span>}
+        {right && <span className="shrink-0 text-[13px] text-ink-muted">{right}</span>}
       </div>
     </div>
   );
