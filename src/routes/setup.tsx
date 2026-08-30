@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
 import { BrandedLoader } from "@/components/branded-loader";
-import { subscriptionPrice, formatBDT, MEAL_PRICING } from "@/lib/meal-pricing";
+import { subscriptionPrice, formatBDT, MEAL_PRICING, householdTier, TIER_LABELS } from "@/lib/meal-pricing";
 import { ensurePushSubscriptionSaved, iosNeedsInstalledAppForPush, pushSupported } from "@/lib/push-client";
 import { ArrowLeft, Bell, BellRing, Check, Info, Minus, Plus } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -66,6 +66,8 @@ function SetupPage() {
 
   const people = adults + bigKids + littleKids;
   const plates = Math.max(1, people);
+  const tier = householdTier(people);
+  const tierLabel = tier ? TIER_LABELS[tier] : null;
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth", replace: true });
@@ -140,7 +142,7 @@ function SetupPage() {
   };
 
   const canContinue =
-    step === 0 ? people > 0
+    step === 0 ? people >= 1 && people <= MEAL_PRICING.maxPeople
     : step === 1 ? days !== null
     : step === 2 ? diet !== null
     : step === 5 ? contactName.trim().length > 1 && contactPhone.trim().length >= 6 && contactAddress.trim().length > 5
@@ -250,15 +252,24 @@ function SetupPage() {
                 <Counter label="Little Kids" value={littleKids} min={0} onChange={setLittleKids} />
               </div>
               <p className="mt-4 text-[13.5px] text-ink-muted">
-                Total: <span className="font-semibold text-ink">{people} {people === 1 ? "person" : "people"}</span>
+                Total:{" "}
+                <span className="font-semibold text-ink">
+                  {people} {people === 1 ? "person" : "people"}
+                  {tierLabel && <span className="font-normal text-ink-muted"> ({tierLabel})</span>}
+                </span>
               </p>
+              {people > MEAL_PRICING.maxPeople && (
+                <p className="mt-1.5 text-[13px] leading-[1.45] text-ink-muted">
+                  We only support up to {MEAL_PRICING.maxPeople} people for now.
+                </p>
+              )}
             </Question>
           )}
 
           {step === 1 && (
             <Question
-              title="How long should we keep your meals coming?"
-              sub={`3 meals a day for ${people} ${people === 1 ? "person" : "people"}. Renew or change anytime.`}
+              title="Choose Plan"
+              sub={`3 meals a day for ${people} ${people === 1 ? "person" : "people"}${tierLabel ? ` · ${tierLabel}` : ""}. Renew or change anytime.`}
             >
               <div className="space-y-2">
                 {MEAL_PRICING.durations.map((d) => (
@@ -268,7 +279,18 @@ function SetupPage() {
                     onClick={() => setDays(d.days)}
                     title={d.label}
                     desc={`${plates} ${plates === 1 ? "plate" : "plates"} every day`}
-                    right={formatBDT(subscriptionPrice(plates, d.days))}
+                    right={
+                      <span className="flex shrink-0 flex-col items-end gap-0.5">
+                        <span className="text-[13.5px] font-semibold tabular-nums text-ink">
+                          {formatBDT(subscriptionPrice(plates, d.days))}
+                        </span>
+                        {d.days === 30 && tier && (
+                          <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[11px] font-medium text-brand">
+                            {MEAL_PRICING.saveBadge[tier]}
+                          </span>
+                        )}
+                      </span>
+                    }
                   />
                 ))}
               </div>
@@ -545,7 +567,7 @@ function Choice({
 }: {
   title: string;
   desc?: string;
-  right?: string;
+  right?: React.ReactNode;
   selected?: boolean;
   disabled?: boolean;
   onClick?: () => void;
