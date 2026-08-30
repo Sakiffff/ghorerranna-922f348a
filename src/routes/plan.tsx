@@ -43,6 +43,13 @@ function PlanStatusPage() {
   const [chefCount, setChefCount] = useState<number | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [cancelled, setCancelled] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(true);
+
+  useEffect(() => {
+    if (busy) return;
+    const t = setTimeout(() => setShowSuccess(false), 1100);
+    return () => clearTimeout(t);
+  }, [busy]);
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth", replace: true });
