@@ -105,6 +105,14 @@ function PlanStatusPage() {
             Browse {chefCount ?? ""} chefs
           </Button>
         </Link>
+
+        <button
+          type="button"
+          onClick={() => supabase.auth.signOut().then(() => navigate({ to: "/auth", replace: true }))}
+          className="mt-5 w-full text-center text-[13px] text-ink-muted underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+        >
+          Sign out
+        </button>
       </main>
     </div>
   );
