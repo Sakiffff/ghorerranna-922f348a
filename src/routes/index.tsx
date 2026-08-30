@@ -8,16 +8,16 @@ import logo from "@/assets/logo.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GhorerRanna — Automate your daily meals" },
+      { title: "GhorerRanna — automate your meals, forever." },
       {
         name: "description",
         content:
-          "Sign in once and a local home chef takes care of your everyday meals. No cooking, no ordering, no deciding.",
+          "Sign up once and a local home chef takes care of your everyday meals. No cooking, no ordering, no deciding.",
       },
-      { property: "og:title", content: "Automate your meals forever — GhorerRanna" },
+      { property: "og:title", content: "GhorerRanna — automate your meals, forever." },
       {
         property: "og:description",
-        content: "Sign in and we arrange your everyday meals from a local home chef.",
+        content: "Sign up once and a local home chef takes care of your everyday meals. No cooking, no ordering, no deciding.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

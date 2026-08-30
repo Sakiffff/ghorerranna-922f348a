@@ -11,9 +11,9 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in — GhorerRanna" },
-      { name: "description", content: "Sign in to automate your daily home-cooked meals." },
+      { name: "description", content: "Sign in to GhorerRanna and automate your everyday home-cooked meals." },
       { property: "og:title", content: "Sign in — GhorerRanna" },
-      { property: "og:description", content: "Sign in to automate your daily home-cooked meals." },
+      { property: "og:description", content: "Sign in to GhorerRanna and automate your everyday home-cooked meals." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
