@@ -110,52 +110,46 @@ function PlanStatusPage() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-white px-6 py-8 font-ui">
-      <main className="w-full max-w-sm">
+      <main className="w-full max-w-xs">
         <div className="flex items-center justify-center gap-2">
-          <img src={logo} alt="" className="h-7 w-7 rounded-[6px] object-contain" />
-          <span className="text-[14px] font-semibold text-ink">GhorerRanna</span>
+          <img src={logo} alt="" className="h-6 w-6 rounded-[6px] object-contain" />
+          <span className="text-[13px] font-semibold text-ink">GhorerRanna</span>
         </div>
 
-        <img src={mascot.url} alt="" className="mx-auto mt-5 h-28 w-28 object-contain" loading="eager" />
+        <img src={mascot.url} alt="" className="mx-auto mt-4 h-24 w-24 object-contain" loading="eager" />
 
-        <div className="mt-3 text-center">
-          <h1 className="text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+        <div className="mt-2 text-center">
+          <h1 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">
             {cancelled ? "Your plan is cancelled." : "You're on our waitlist."}
           </h1>
-          <p className="mx-auto mt-2 max-w-[280px] text-[14px] leading-[1.55] text-ink-muted">
+          <p className="mx-auto mt-2 max-w-[260px] text-[13px] leading-[1.5] text-ink-muted">
             {cancelled
               ? "You can set your meals up again whenever you're ready."
-              : "We're still in beta. Connecting you with a local home chef takes a little time."}
+              : "We're still in beta. Matching you with a local home chef takes a little time."}
           </p>
         </div>
 
-        <div className="mt-7 space-y-2">
-          <Link to="/setup" search={{ edit: true }} className="block">
-            <Button
-              variant="outline"
-              className="h-11 w-full rounded-[8px] border-line bg-white text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
-              Edit your plan
-            </Button>
-          </Link>
+        <div className="mt-6 space-y-2">
           <Link to="/chefs" className="block">
-            <Button
-              variant="outline"
-              className="h-11 w-full rounded-[8px] border-line bg-white text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
+            <Button className="h-11 w-full rounded-[8px] bg-brand text-[14px] font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
               Browse {chefCount ?? ""} chefs
             </Button>
           </Link>
-          <InstallAppButton variant="quiet" alwaysShow />
+          <Link to="/setup" search={{ edit: true }} className="block text-center">
+            <span className="inline-block py-2 text-[13px] text-ink-subtle underline-offset-2 transition-colors duration-150 hover:text-ink hover:underline focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              Edit your plan
+            </span>
+          </Link>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-4 text-[13px]">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-ink-subtle">
+          <InstallAppButton variant="inline" alwaysShow />
           {!cancelled && (
             <button
               type="button"
               onClick={cancelPlan}
               disabled={cancelling}
-              className="text-ink-subtle transition-colors duration-150 hover:text-destructive focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50"
+              className="transition-colors duration-150 hover:text-destructive focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50"
             >
               {cancelling ? "Cancelling…" : "Cancel plan"}
             </button>
@@ -166,19 +160,19 @@ function PlanStatusPage() {
               await signOut();
               navigate({ to: "/auth", replace: true });
             }}
-            className="text-ink-subtle transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Sign out
           </button>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-3">
+        <div className="mt-5 flex items-center justify-center gap-3">
           <a
             href={SOCIALS.facebook}
             target="_blank"
             rel="noreferrer"
             aria-label="Facebook"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-subtle transition-colors duration-150 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="text-ink-subtle transition-colors duration-150 hover:text-brand focus-visible:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             <Facebook size={18} strokeWidth={1.8} />
           </a>
@@ -187,7 +181,7 @@ function PlanStatusPage() {
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-subtle transition-colors duration-150 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="text-ink-subtle transition-colors duration-150 hover:text-brand focus-visible:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             <Instagram size={18} strokeWidth={1.8} />
           </a>
