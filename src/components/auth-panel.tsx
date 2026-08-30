@@ -1,11 +1,21 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { toast } from "sonner";
 import { AppleSignInButton, GoogleSignInButton } from "@/components/social-auth-buttons";
 import { EmailAuthForm } from "@/components/email-auth-forms";
 import mascot from "@/assets/chef-mascot-pan.png.asset.json";
 
 export function AuthPanel() {
   const [emailOpen, setEmailOpen] = useState(false);
+
+  const showEmailFallback = (provider: "google" | "apple") => {
+    setEmailOpen(true);
+    toast.error(`${provider === "google" ? "Google" : "Apple"} sign-in isn't responding`, {
+      description: "Please log in or sign up with your email instead.",
+      duration: 8000,
+    });
+    window.setTimeout(() => document.getElementById("ea-email")?.focus(), 100);
+  };
 
   return (
     <div className="w-full max-w-sm">
@@ -20,8 +30,8 @@ export function AuthPanel() {
       </p>
 
       <div className="mt-6 space-y-3">
-        <GoogleSignInButton />
-        <AppleSignInButton />
+        <GoogleSignInButton onUnavailable={showEmailFallback} />
+        <AppleSignInButton onUnavailable={showEmailFallback} />
       </div>
 
       <div className="mt-4">
