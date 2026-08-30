@@ -199,6 +199,7 @@ function SetupPage() {
         lunch_time: times.lunch,
         dinner_time: times.dinner,
         price_total: subscriptionPrice(plates, days ?? 30),
+        cancel_requested_at: null,
       };
 
       const { error } = editId
