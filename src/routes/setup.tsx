@@ -575,3 +575,12 @@ function Choice({
     </div>
   );
 }
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[12.5px] font-medium text-ink-muted">{label}</span>
+      {children}
+    </label>
+  );
+}
