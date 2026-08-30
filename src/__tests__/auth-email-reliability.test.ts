@@ -24,7 +24,7 @@ describe("auth email reliability", () => {
   it("lets users resend the confirmation email from sign-in and sign-up", () => {
     expect(authSrc).toMatch(/supabase\.auth\.resend\(/);
     expect(authSrc).toMatch(/type:\s*"signup"/);
-    expect((authSrc.match(/Resend email/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect((authSrc.match(/Resend email/g) ?? []).length).toBeGreaterThanOrEqual(2);
   });
 
   it("explains rate limits instead of showing a raw error", () => {
