@@ -1,0 +1,43 @@
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { AppleSignInButton, GoogleSignInButton } from "@/components/social-auth-buttons";
+import { EmailAuthForm } from "@/components/email-auth-forms";
+import mascot from "@/assets/chef-mascot-pan.png.asset.json";
+
+export function AuthPanel() {
+  const [emailOpen, setEmailOpen] = useState(false);
+
+  return (
+    <div className="w-full max-w-sm">
+      <img
+        src={mascot.url}
+        alt="GhorerRanna home chef mascot cooking an omelette"
+        className="mx-auto mb-6 h-40 w-auto object-contain sm:h-48"
+      />
+
+      <div className="space-y-3">
+        <GoogleSignInButton />
+        <AppleSignInButton />
+      </div>
+
+      <div className="mt-4">
+        <button
+          type="button"
+          onClick={() => setEmailOpen((o) => !o)}
+          aria-expanded={emailOpen}
+          className="mx-auto flex items-center gap-1 rounded-[6px] px-2 py-1 text-[13px] font-medium text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          Continue with email
+          <ChevronDown
+            className={`h-4 w-4 transition-transform duration-200 ${emailOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+        {emailOpen && (
+          <div className="mt-4 rounded-[10px] border border-line bg-white p-4">
+            <EmailAuthForm />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
