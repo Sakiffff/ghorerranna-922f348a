@@ -252,15 +252,24 @@ function SetupPage() {
                 <Counter label="Little Kids" value={littleKids} min={0} onChange={setLittleKids} />
               </div>
               <p className="mt-4 text-[13.5px] text-ink-muted">
-                Total: <span className="font-semibold text-ink">{people} {people === 1 ? "person" : "people"}</span>
+                Total:{" "}
+                <span className="font-semibold text-ink">
+                  {people} {people === 1 ? "person" : "people"}
+                  {tierLabel && <span className="font-normal text-ink-muted"> ({tierLabel})</span>}
+                </span>
               </p>
+              {people > MEAL_PRICING.maxPeople && (
+                <p className="mt-1.5 text-[13px] leading-[1.45] text-ink-muted">
+                  We only support up to {MEAL_PRICING.maxPeople} people for now.
+                </p>
+              )}
             </Question>
           )}
 
           {step === 1 && (
             <Question
-              title="How long should we keep your meals coming?"
-              sub={`3 meals a day for ${people} ${people === 1 ? "person" : "people"}. Renew or change anytime.`}
+              title="Choose Plan"
+              sub={`3 meals a day for ${people} ${people === 1 ? "person" : "people"}${tierLabel ? ` · ${tierLabel}` : ""}. Renew or change anytime.`}
             >
               <div className="space-y-2">
                 {MEAL_PRICING.durations.map((d) => (
@@ -270,7 +279,18 @@ function SetupPage() {
                     onClick={() => setDays(d.days)}
                     title={d.label}
                     desc={`${plates} ${plates === 1 ? "plate" : "plates"} every day`}
-                    right={formatBDT(subscriptionPrice(plates, d.days))}
+                    right={
+                      <span className="flex shrink-0 flex-col items-end gap-0.5">
+                        <span className="text-[13.5px] font-semibold tabular-nums text-ink">
+                          {formatBDT(subscriptionPrice(plates, d.days))}
+                        </span>
+                        {d.days === 30 && tier && (
+                          <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[11px] font-medium text-brand">
+                            {MEAL_PRICING.saveBadge[tier]}
+                          </span>
+                        )}
+                      </span>
+                    }
                   />
                 ))}
               </div>
