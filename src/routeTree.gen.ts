@@ -9,9 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CateringRouteImport } from './routes/catering'
@@ -21,6 +19,8 @@ import { Route as ChefSignupRouteImport } from './routes/chef-signup'
 import { Route as CooksRouteImport } from './routes/cooks'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as OffersRouteImport } from './routes/offers'
+import { Route as OldAdminRouteImport } from './routes/old-admin'
+import { Route as OldHomeRouteImport } from './routes/old-home'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
@@ -35,19 +35,9 @@ import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/em
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -93,6 +83,16 @@ const FaqRoute = FaqRouteImport.update({
 const OffersRoute = OffersRouteImport.update({
   id: '/offers',
   path: '/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldAdminRoute = OldAdminRouteImport.update({
+  id: '/old-admin',
+  path: '/old-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldHomeRoute = OldHomeRouteImport.update({
+  id: '/old-home',
+  path: '/old-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersRoute = OrdersRouteImport.update({
@@ -165,9 +165,7 @@ const LovableEmailQueueProcessRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
   '/auth': typeof AuthRouteWithChildren
   '/cart': typeof CartRoute
   '/catering': typeof CateringRoute
@@ -177,6 +175,8 @@ export interface FileRoutesByFullPath {
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
+  '/old-admin': typeof OldAdminRoute
+  '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -192,9 +192,7 @@ export interface FileRoutesByFullPath {
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
   '/auth': typeof AuthRouteWithChildren
   '/cart': typeof CartRoute
   '/catering': typeof CateringRoute
@@ -204,6 +202,8 @@ export interface FileRoutesByTo {
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
+  '/old-admin': typeof OldAdminRoute
+  '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -220,9 +220,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
   '/auth': typeof AuthRouteWithChildren
   '/cart': typeof CartRoute
   '/catering': typeof CateringRoute
@@ -232,6 +230,8 @@ export interface FileRoutesById {
   '/cooks': typeof CooksRoute
   '/faq': typeof FaqRoute
   '/offers': typeof OffersRoute
+  '/old-admin': typeof OldAdminRoute
+  '/old-home': typeof OldHomeRoute
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -249,9 +249,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/account'
-    | '/admin'
     | '/auth'
     | '/cart'
     | '/catering'
@@ -261,6 +259,8 @@ export interface FileRouteTypes {
     | '/cooks'
     | '/faq'
     | '/offers'
+    | '/old-admin'
+    | '/old-home'
     | '/orders'
     | '/privacy'
     | '/refund-policy'
@@ -276,9 +276,7 @@ export interface FileRouteTypes {
     | '/lovable/email/queue/process'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/account'
-    | '/admin'
     | '/auth'
     | '/cart'
     | '/catering'
@@ -288,6 +286,8 @@ export interface FileRouteTypes {
     | '/cooks'
     | '/faq'
     | '/offers'
+    | '/old-admin'
+    | '/old-home'
     | '/orders'
     | '/privacy'
     | '/refund-policy'
@@ -303,9 +303,7 @@ export interface FileRouteTypes {
     | '/lovable/email/queue/process'
   id:
     | '__root__'
-    | '/'
     | '/account'
-    | '/admin'
     | '/auth'
     | '/cart'
     | '/catering'
@@ -315,6 +313,8 @@ export interface FileRouteTypes {
     | '/cooks'
     | '/faq'
     | '/offers'
+    | '/old-admin'
+    | '/old-home'
     | '/orders'
     | '/privacy'
     | '/refund-policy'
@@ -331,9 +331,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
-  AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRouteWithChildren
   CartRoute: typeof CartRoute
   CateringRoute: typeof CateringRoute
@@ -343,6 +341,8 @@ export interface RootRouteChildren {
   CooksRoute: typeof CooksRoute
   FaqRoute: typeof FaqRoute
   OffersRoute: typeof OffersRoute
+  OldAdminRoute: typeof OldAdminRoute
+  OldHomeRoute: typeof OldHomeRoute
   OrdersRoute: typeof OrdersRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
@@ -359,25 +359,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/account': {
       id: '/account'
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -441,6 +427,20 @@ declare module '@tanstack/react-router' {
       path: '/offers'
       fullPath: '/offers'
       preLoaderRoute: typeof OffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-admin': {
+      id: '/old-admin'
+      path: '/old-admin'
+      fullPath: '/old-admin'
+      preLoaderRoute: typeof OldAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-home': {
+      id: '/old-home'
+      path: '/old-home'
+      fullPath: '/old-home'
+      preLoaderRoute: typeof OldHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orders': {
@@ -548,9 +548,7 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
-  AdminRoute: AdminRoute,
   AuthRoute: AuthRouteWithChildren,
   CartRoute: CartRoute,
   CateringRoute: CateringRoute,
@@ -560,6 +558,8 @@ const rootRouteChildren: RootRouteChildren = {
   CooksRoute: CooksRoute,
   FaqRoute: FaqRoute,
   OffersRoute: OffersRoute,
+  OldAdminRoute: OldAdminRoute,
+  OldHomeRoute: OldHomeRoute,
   OrdersRoute: OrdersRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
