@@ -186,6 +186,11 @@ export function InstallAppButton({ variant = "header", alwaysShow = false }: { v
       <button onClick={handleClick} className={buttonClass} aria-label="Install Ghorer Ranna app">
         {variant === "header" ? (
           <Download className="w-[22px] h-[22px]" strokeWidth={2} />
+        ) : variant === "quiet" ? (
+          <>
+            <Download className="w-4 h-4" />
+            <span>Download app</span>
+          </>
         ) : (
           <>
             <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
