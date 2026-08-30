@@ -37,7 +37,7 @@ const AVOID_OPTIONS = [
   "Certain fish",
 ];
 
-const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 6;
 
 function SetupPage() {
   const { user, loading } = useAuth();
@@ -60,6 +60,9 @@ function SetupPage() {
   const [otherText, setOtherText] = useState("");
   const [times, setTimes] = useState({ breakfast: "08:00", lunch: "13:00", dinner: "20:00" });
   const [notifState, setNotifState] = useState<"idle" | "busy" | "on" | "blocked">("idle");
+  const [contactName, setContactName] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactAddress, setContactAddress] = useState("");
 
   const people = adults + bigKids + littleKids;
   const plates = Math.max(1, people);
@@ -95,6 +98,9 @@ function SetupPage() {
           lunch: row.lunch_time?.slice(0, 5) ?? "13:00",
           dinner: row.dinner_time?.slice(0, 5) ?? "20:00",
         });
+        setContactName(row.contact_name ?? "");
+        setContactPhone(row.contact_phone ?? "");
+        setContactAddress(row.contact_address ?? "");
       }
       setPrefilling(false);
     })();
@@ -102,6 +108,24 @@ function SetupPage() {
       alive = false;
     };
   }, [edit, user]);
+
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    supabase
+      .from("profiles")
+      .select("display_name, phone")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!alive || !data) return;
+        setContactName((v) => v || data.display_name || "");
+        setContactPhone((v) => v || data.phone || "");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [user]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -119,6 +143,7 @@ function SetupPage() {
     step === 0 ? people > 0
     : step === 1 ? days !== null
     : step === 2 ? diet !== null
+    : step === 5 ? contactName.trim().length > 1 && contactPhone.trim().length >= 6 && contactAddress.trim().length > 5
     : true;
 
   const allowNotifications = async () => {
@@ -159,8 +184,9 @@ function SetupPage() {
 
       const payload = {
         user_id: user.id,
-        contact_name: profile?.display_name ?? user.email ?? null,
-        contact_phone: profile?.phone ?? null,
+        contact_name: contactName.trim() || profile?.display_name || user.email || null,
+        contact_phone: contactPhone.trim() || profile?.phone || null,
+        contact_address: contactAddress.trim() || null,
         adults,
         big_kids: bigKids,
         little_kids: littleKids,
@@ -173,6 +199,7 @@ function SetupPage() {
         lunch_time: times.lunch,
         dinner_time: times.dinner,
         price_total: subscriptionPrice(plates, days ?? 30),
+        cancel_requested_at: null,
       };
 
       const { error } = editId
@@ -372,6 +399,41 @@ function SetupPage() {
               </div>
             </Question>
           )}
+
+          {step === 5 && (
+            <Question title="Where should we deliver?" sub="We'll share this with your home chef only.">
+              <div className="space-y-2.5">
+                <Field label="Full name">
+                  <Input
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value.slice(0, 100))}
+                    placeholder="Your name"
+                    autoComplete="name"
+                    className="h-11 rounded-[8px] border-line text-[13.5px]"
+                  />
+                </Field>
+                <Field label="Phone number">
+                  <Input
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value.slice(0, 20))}
+                    placeholder="01XXXXXXXXX"
+                    type="tel"
+                    autoComplete="tel"
+                    className="h-11 rounded-[8px] border-line text-[13.5px]"
+                  />
+                </Field>
+                <Field label="Delivery address">
+                  <Input
+                    value={contactAddress}
+                    onChange={(e) => setContactAddress(e.target.value.slice(0, 300))}
+                    placeholder="House, road, area"
+                    autoComplete="street-address"
+                    className="h-11 rounded-[8px] border-line text-[13.5px]"
+                  />
+                </Field>
+              </div>
+            </Question>
+          )}
         </div>
       </main>
 
@@ -512,5 +574,14 @@ function Choice({
         {right && <span className="shrink-0 text-[13px] text-ink-muted">{right}</span>}
       </div>
     </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[12.5px] font-medium text-ink-muted">{label}</span>
+      {children}
+    </label>
   );
 }
