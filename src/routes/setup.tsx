@@ -567,7 +567,7 @@ function Choice({
 }: {
   title: string;
   desc?: string;
-  right?: string;
+  right?: React.ReactNode;
   selected?: boolean;
   disabled?: boolean;
   onClick?: () => void;
