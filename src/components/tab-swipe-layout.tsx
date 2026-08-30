@@ -14,8 +14,7 @@ export const SWIPE_CONFIG = {
 };
 
 function tabIndex(pathname: string): number {
-  if (pathname === "/") return 0;
-  return TAB_ORDER.findIndex((t) => t !== "/" && pathname.startsWith(t));
+  return TAB_ORDER.findIndex((t) => pathname.startsWith(t));
 }
 
 function isInsideHorizontalScroller(el: EventTarget | null, dx: number): boolean {
