@@ -73,7 +73,7 @@ function LandingPage() {
 
       <main className="mx-auto flex min-h-[calc(100vh-65px)] w-full max-w-md flex-col justify-center px-6 py-12">
         <h1 className="font-ui text-[26px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">
-          Sign up to automate your meals forever.
+          Sign in to automate your meals forever.
         </h1>
         <p className="mt-3 text-[15px] leading-[1.55] text-ink-muted">
           Tell us what your household needs. We’ll arrange your everyday meals from a local home chef.
