@@ -15,8 +15,8 @@ import { emailAccountStatus } from "@/lib/auth-status.functions";
 
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    tab: search.tab === "signin" ? ("signin" as const) : ("signup" as const),
+  validateSearch: (search: Record<string, unknown>): { tab?: "signin" | "signup" } => ({
+    tab: search.tab === "signin" ? "signin" : search.tab === "signup" ? "signup" : undefined,
   }),
   head: () => ({
     meta: [
