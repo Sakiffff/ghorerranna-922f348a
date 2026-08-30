@@ -176,19 +176,37 @@ export function EmailAuthForm() {
 
   return (
     <>
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-[8px] bg-surface-muted p-1">
+        {(["login", "signup"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => setMode(m)}
+            aria-pressed={mode === m}
+            className={`h-9 rounded-[6px] text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              mode === m ? "bg-white text-ink shadow-sm" : "text-ink-muted hover:text-ink"
+            }`}
+          >
+            {m === "login" ? "Log in" : "Sign up"}
+          </button>
+        ))}
+      </div>
       <form onSubmit={submit} className="space-y-3">
-        <div className="space-y-1.5">
-          <Label htmlFor="ea-name" className="text-[13px] font-medium text-ink">
-            Your name
-          </Label>
-          <Input
-            id="ea-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Rafiq Ahmed"
-            className="h-11 rounded-[8px]"
-          />
-        </div>
+        {mode === "signup" && (
+          <div className="space-y-1.5">
+            <Label htmlFor="ea-name" className="text-[13px] font-medium text-ink">
+              Your name
+            </Label>
+            <Input
+              id="ea-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Rafiq Ahmed"
+              className="h-11 rounded-[8px]"
+            />
+          </div>
+        )}
+
         <div className="space-y-1.5">
           <Label htmlFor="ea-email" className="text-[13px] font-medium text-ink">
             Email
