@@ -71,26 +71,44 @@ function PlanStatusPage() {
 
   if (loading || busy || !signup) return <BrandedLoader label="Loading your plan…" />;
 
+  const cancelPlan = async () => {
+    if (typeof window !== "undefined" && !window.confirm("Cancel your meal plan? We'll stop matching you with a chef.")) return;
+    setCancelling(true);
+    const { error } = await supabase
+      .from("meal_signups")
+      .update({ cancel_requested_at: new Date().toISOString() })
+      .eq("id", signup.id);
+    setCancelling(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    setCancelled(true);
+    toast.success("Your plan is cancelled. We've let the team know.");
+  };
+
   return (
     <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-white px-6 py-8 font-ui">
       <main className="w-full max-w-sm">
-        <img
-          src={mascot.url}
-          alt=""
-          className="mx-auto h-32 w-32 object-contain"
-          loading="eager"
-        />
+        <div className="flex items-center justify-center gap-2">
+          <img src={logo} alt="" className="h-7 w-7 rounded-[6px] object-contain" />
+          <span className="text-[14px] font-semibold text-ink">GhorerRanna</span>
+        </div>
 
-        <div className="mt-4 text-center">
+        <img src={mascot.url} alt="" className="mx-auto mt-5 h-28 w-28 object-contain" loading="eager" />
+
+        <div className="mt-3 text-center">
           <h1 className="text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
-            You're on our waitlist.
+            {cancelled ? "Your plan is cancelled." : "You're on our waitlist."}
           </h1>
           <p className="mx-auto mt-2 max-w-[280px] text-[14px] leading-[1.55] text-ink-muted">
-            We're still in beta. Connecting you with a local home chef takes a little time.
+            {cancelled
+              ? "You can set your meals up again whenever you're ready."
+              : "We're still in beta. Connecting you with a local home chef takes a little time."}
           </p>
         </div>
 
-        <div className="mt-8 space-y-2">
+        <div className="mt-7 space-y-2">
           <Link to="/setup" search={{ edit: true }} className="block">
             <Button
               variant="outline"
@@ -109,13 +127,25 @@ function PlanStatusPage() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          onClick={() => supabase.auth.signOut().then(() => navigate({ to: "/auth", replace: true }))}
-          className="mt-6 w-full text-center text-[13px] text-ink-subtle transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-        >
-          Sign out
-        </button>
+        <div className="mt-6 flex items-center justify-center gap-4 text-[13px]">
+          {!cancelled && (
+            <button
+              type="button"
+              onClick={cancelPlan}
+              disabled={cancelling}
+              className="text-ink-subtle transition-colors duration-150 hover:text-destructive focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50"
+            >
+              {cancelling ? "Cancelling…" : "Cancel plan"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => supabase.auth.signOut().then(() => navigate({ to: "/auth", replace: true }))}
+            className="text-ink-subtle transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            Sign out
+          </button>
+        </div>
       </main>
     </div>
   );
