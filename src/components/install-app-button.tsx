@@ -174,7 +174,7 @@ export function InstallAppButton({ variant = "header", alwaysShow = false }: { v
       : variant === "quiet"
       ? "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-line bg-white text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       : variant === "text"
-      ? "inline-flex items-center gap-1 text-[12px] text-ink-subtle transition-colors duration-150 hover:text-ink focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+      ? "inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[12px] font-medium text-brand transition-colors duration-150 hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       : "group relative inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-gradient-to-br from-primary via-mango to-turmeric text-cream font-bold text-sm shadow-xl shadow-primary/30 hover:shadow-2xl hover:scale-[1.02] active:scale-95 transition-all";
 
   const showIOSHelp = isIOS();

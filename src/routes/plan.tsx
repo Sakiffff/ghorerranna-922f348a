@@ -12,8 +12,8 @@ import mascot from "@/assets/chef-mascot-thumbsup.png.asset.json";
 import logo from "@/assets/logo.png";
 
 const SOCIALS = {
-  facebook: "https://facebook.com/ghorerranna",
-  instagram: "https://instagram.com/ghorerranna",
+  facebook: "https://www.facebook.com/profile.php?id=61588968040424",
+  instagram: "https://www.instagram.com/ghorerranna_app/",
 };
 
 export const Route = createFileRoute("/plan")({
