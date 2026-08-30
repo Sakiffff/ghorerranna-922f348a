@@ -60,11 +60,13 @@ async function resendConfirmation(email: string) {
  * data in the same place as the old two-tab screen did.
  */
 export function EmailAuthForm() {
+  const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,8 +78,9 @@ export function EmailAuthForm() {
     }
     setBusy(true);
 
-    // 1. Existing account? Sign in.
     const { exists, confirmed } = await accountStatus(cleanEmail);
+
+    // ---- Log in ----
     if (exists) {
       const { error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
@@ -89,6 +92,7 @@ export function EmailAuthForm() {
         return;
       }
       if (!confirmed || (error.message ?? "").toLowerCase().includes("not confirmed")) {
+        setSentTo(cleanEmail);
         toast.error("Please confirm your email first", {
           description: "Click the confirmation link we emailed you, or resend it.",
           action: { label: "Resend email", onClick: () => void resendConfirmation(cleanEmail) },
@@ -108,7 +112,17 @@ export function EmailAuthForm() {
       return;
     }
 
-    // 2. New account.
+    // No account yet — if they were trying to log in, point them to sign up.
+    if (mode === "login") {
+      setBusy(false);
+      setMode("signup");
+      toast.error("No account with that email", {
+        description: "Create one below — it only takes a second.",
+      });
+      return;
+    }
+
+    // ---- Create account ----
     const { data, error } = await supabase.auth.signUp({
       email: cleanEmail,
       password: cleanPassword,
@@ -130,28 +144,69 @@ export function EmailAuthForm() {
       toast.success("Account created — you're in 🍲");
       return;
     }
+    setSentTo(cleanEmail);
     toast.success("Account created! Check your email to confirm.", {
       description: `We emailed a confirmation link to ${cleanEmail}. Check Spam/Promotions too.`,
-      action: { label: "Resend email", onClick: () => void resendConfirmation(cleanEmail) },
       duration: 14000,
     });
   };
 
+  if (sentTo) {
+    return (
+      <div className="space-y-3 text-center">
+        <p className="text-[15px] font-semibold text-ink">Verify your email</p>
+        <p className="text-[13px] leading-[1.5] text-ink-muted">
+          We sent a confirmation link to <span className="font-medium text-ink">{sentTo}</span>. Open it
+          to finish signing in — check Spam/Promotions too.
+        </p>
+        <Button type="button" onClick={() => void resendConfirmation(sentTo)} className={primaryBtn}>
+          Resend email
+        </Button>
+        <button
+          type="button"
+          onClick={() => setSentTo(null)}
+          className="mx-auto block text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+        >
+          Use a different email
+        </button>
+      </div>
+    );
+  }
+
+
   return (
     <>
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-[8px] bg-surface-muted p-1">
+        {(["login", "signup"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => setMode(m)}
+            aria-pressed={mode === m}
+            className={`h-9 rounded-[6px] text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              mode === m ? "bg-white text-ink shadow-sm" : "text-ink-muted hover:text-ink"
+            }`}
+          >
+            {m === "login" ? "Log in" : "Sign up"}
+          </button>
+        ))}
+      </div>
       <form onSubmit={submit} className="space-y-3">
-        <div className="space-y-1.5">
-          <Label htmlFor="ea-name" className="text-[13px] font-medium text-ink">
-            Your name
-          </Label>
-          <Input
-            id="ea-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Rafiq Ahmed"
-            className="h-11 rounded-[8px]"
-          />
-        </div>
+        {mode === "signup" && (
+          <div className="space-y-1.5">
+            <Label htmlFor="ea-name" className="text-[13px] font-medium text-ink">
+              Your name
+            </Label>
+            <Input
+              id="ea-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Rafiq Ahmed"
+              className="h-11 rounded-[8px]"
+            />
+          </div>
+        )}
+
         <div className="space-y-1.5">
           <Label htmlFor="ea-email" className="text-[13px] font-medium text-ink">
             Email
@@ -176,18 +231,20 @@ export function EmailAuthForm() {
             <Label htmlFor="ea-password" className="text-[13px] font-medium text-ink">
               Password
             </Label>
-            <button
-              type="button"
-              onClick={() => setForgotOpen(true)}
-              className="text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
-            >
-              Forgot password?
-            </button>
+            {mode === "login" && (
+              <button
+                type="button"
+                onClick={() => setForgotOpen(true)}
+                className="text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+              >
+                Forgot password?
+              </button>
+            )}
           </div>
           <Input
             id="ea-password"
             type="password"
-            autoComplete="current-password"
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
@@ -200,8 +257,9 @@ export function EmailAuthForm() {
           />
         </div>
         <Button type="submit" disabled={busy} className={primaryBtn}>
-          {busy ? "Please wait…" : "Continue"}
+          {busy ? "Please wait…" : mode === "login" ? "Log in" : "Create account"}
         </Button>
+
       </form>
       <ForgotPasswordDialog open={forgotOpen} onOpenChange={setForgotOpen} initialEmail={sanitizeEmail(email)} />
     </>
