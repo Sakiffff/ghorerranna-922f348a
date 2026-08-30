@@ -42,10 +42,13 @@ const TOTAL_STEPS = 5;
 function SetupPage() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const { edit } = Route.useSearch();
 
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
   const [saving, setSaving] = useState(false);
+  const [editId, setEditId] = useState<string | null>(null);
+  const [prefilling, setPrefilling] = useState(Boolean(edit));
 
   const [adults, setAdults] = useState(1);
   const [bigKids, setBigKids] = useState(0);
@@ -66,11 +69,46 @@ function SetupPage() {
   }, [user, loading, navigate]);
 
   useEffect(() => {
+    if (!edit || !user) return;
+    let alive = true;
+    (async () => {
+      const { data } = await supabase
+        .from("meal_signups")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1);
+      if (!alive) return;
+      const row = data?.[0] as any;
+      if (row) {
+        setEditId(row.id);
+        setAdults(row.adults ?? 1);
+        setBigKids(row.big_kids ?? 0);
+        setLittleKids(row.little_kids ?? 0);
+        setDays(row.duration_days ?? null);
+        setDiet(row.diet ?? null);
+        setAvoid(Array.isArray(row.avoid) ? row.avoid : []);
+        setOtherOn(Boolean(row.avoid_other));
+        setOtherText(row.avoid_other ?? "");
+        setTimes({
+          breakfast: row.breakfast_time?.slice(0, 5) ?? "08:00",
+          lunch: row.lunch_time?.slice(0, 5) ?? "13:00",
+          dinner: row.dinner_time?.slice(0, 5) ?? "20:00",
+        });
+      }
+      setPrefilling(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [edit, user]);
+
+  useEffect(() => {
     if (typeof window === "undefined") return;
     if ("Notification" in window && Notification.permission === "granted") setNotifState("on");
   }, []);
 
-  if (loading || !user) return <BrandedLoader label="Getting your setup ready…" />;
+  if (loading || !user || prefilling) return <BrandedLoader label="Getting your setup ready…" />;
 
   const go = (next: number) => {
     setDir(next > step ? "fwd" : "back");
