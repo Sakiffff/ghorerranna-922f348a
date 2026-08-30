@@ -43,15 +43,15 @@ type Signup = {
   status: string;
 };
 
-function userName(user: { user_metadata?: { name?: string | null } | null; email?: string | null } | null): string {
-  if (!user) return "You";
-  const metaName = user.user_metadata?.name;
-  if (typeof metaName === "string" && metaName.trim()) return metaName.trim();
-  const email = user.email;
-  if (typeof email === "string" && email.includes("@")) {
-    return email.split("@")[0]!;
-  }
-  return "You";
+function userName(
+  user: { user_metadata?: { name?: string | null } | null; email?: string | null } | null,
+  contactName?: string | null,
+): string {
+  const firstOf = (v?: string | null) => {
+    const t = typeof v === "string" ? v.trim() : "";
+    return t ? t.split(/\s+/)[0]! : "";
+  };
+  return firstOf(contactName) || firstOf(user?.user_metadata?.name) || firstOf(user?.email?.split("@")[0]) || "You";
 }
 
 function PlanStatusPage() {
