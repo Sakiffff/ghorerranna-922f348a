@@ -60,6 +60,7 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
     timerRef.current = setTimeout(() => {
       if (finishedRef.current) return;
       finishedRef.current = true;
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
       setBusy(false);
       onUnavailable?.(provider);
     }, 8000);
