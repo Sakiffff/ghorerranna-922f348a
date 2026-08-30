@@ -143,7 +143,7 @@ function PlanStatusPage() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-ink-subtle">
-          <InstallAppButton variant="inline" alwaysShow />
+          <InstallAppButton variant="text" alwaysShow />
           {!cancelled && (
             <button
               type="button"
