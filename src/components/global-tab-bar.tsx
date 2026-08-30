@@ -10,7 +10,7 @@ export function GlobalTabBar() {
   const navigate = useNavigate();
   const loc = useLocation();
   const { user, loading: authLoading } = useAuth();
-  const { cartCount } = useCart();
+  const cartCount = useCartOptional()?.cartCount ?? 0;
   const [, setUnread] = useState(0);
   const [ordersCount, setOrdersCount] = useState(0);
   const [accountBadge, setAccountBadge] = useState(0);
