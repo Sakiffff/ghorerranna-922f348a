@@ -57,6 +57,13 @@
       "when": 1788175954841,
       "tag": "0007_harden_order_and_meal_order_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1788176820818,
+      "tag": "0008_orders_enforce_server_side_totals",
+      "breakpoints": true
     }
   ]
 }
