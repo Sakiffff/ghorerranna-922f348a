@@ -37,12 +37,62 @@ type SocialProvider = "google" | "apple";
 
 type SocialButtonProps = {
   label?: string;
-  onUnavailable?: (provider: SocialProvider) => void;
+  onUnavailable?: (provider: SocialProvider, reason?: string) => void;
 };
 
 const SOCIAL_ATTEMPT_KEY = "gr_social_auth_attempt";
+const BROKER_ORIGIN = "https://oauth.lovable.app";
 
-function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialProvider) => void) {
+/**
+ * The managed sign-in handoff sends the browser to an external broker origin.
+ * Some mobile networks / in-app webviews cannot reach it (ERR_CONNECTION_TIMED_OUT),
+ * which used to leave the button stuck on "Connecting…" and then dump the user on a
+ * browser error page. Probe it first so we can report the real problem instead.
+ */
+async function brokerReachable(timeoutMs = 4000): Promise<boolean> {
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), timeoutMs);
+    await fetch(`${BROKER_ORIGIN}/static/style.css`, {
+      mode: "no-cors",
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    clearTimeout(t);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Fallback that never touches the broker: ask Supabase Auth directly for the
+ * provider authorization URL. This only works when the project has its own
+ * OAuth client id/secret configured; otherwise Supabase answers
+ * "Unsupported provider: missing OAuth secret", which we surface verbatim.
+ */
+async function directProviderSignIn(
+  provider: SocialProvider,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  try {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+        skipBrowserRedirect: true,
+        queryParams: provider === "google" ? { prompt: "select_account" } : undefined,
+      },
+    });
+    if (error) return { ok: false, message: error.message };
+    if (!data?.url) return { ok: false, message: "No authorization URL returned." };
+    window.location.assign(data.url);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, message: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialProvider, reason?: string) => void) {
   const [busy, setBusy] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const finishedRef = useRef(false);
@@ -54,29 +104,40 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
     setBusy(true);
     finishedRef.current = false;
     try { sessionStorage.setItem(SOCIAL_ATTEMPT_KEY, provider); } catch { /* ignore */ }
+
+    const fail = (reason?: string) => {
+      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
+      finishedRef.current = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      setBusy(false);
+      onUnavailable?.(provider, reason);
+    };
+
     // If the managed provider handoff is blocked or unreachable, return the
     // user to the in-app email form instead of leaving them stuck.
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
       if (finishedRef.current) return;
-      finishedRef.current = true;
-      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
-      setBusy(false);
-      onUnavailable?.(provider);
+      fail("Sign-in provider did not respond in time.");
     }, 8000);
 
     try {
+      // Preflight: if the broker origin is unreachable on this network, don't
+      // navigate into a dead page — try the direct provider URL, then report.
+      if (!(await brokerReachable())) {
+        const direct = await directProviderSignIn(provider);
+        if (direct.ok) { finishedRef.current = true; return; }
+        fail(`Login service unreachable on this network (oauth.lovable.app). ${direct.message}`);
+        return;
+      }
+
       const result = await lovable.auth.signInWithOAuth(provider, {
         redirect_uri: `${window.location.origin}/auth/callback`,
         extraParams: provider === "google" ? { prompt: "select_account" } : undefined,
       });
 
       if (result.error) {
-        try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
-        finishedRef.current = true;
-        if (timerRef.current) clearTimeout(timerRef.current);
-        setBusy(false);
-        onUnavailable?.(provider);
+        fail(result.error.message);
         return;
       }
 
@@ -87,11 +148,7 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
       // actually moves forward instead of sitting on "Connecting…".
       const { data } = await supabase.auth.getSession();
       if (!data.session) {
-        try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
-        finishedRef.current = true;
-        if (timerRef.current) clearTimeout(timerRef.current);
-        setBusy(false);
-        onUnavailable?.(provider);
+        fail("Signed in, but no session was returned.");
         return;
       }
       finishedRef.current = true;
@@ -99,16 +156,13 @@ function useOAuth(provider: SocialProvider, onUnavailable?: (provider: SocialPro
       if (timerRef.current) clearTimeout(timerRef.current);
       setBusy(false);
       window.location.assign("/");
-    } catch {
-      try { sessionStorage.removeItem(SOCIAL_ATTEMPT_KEY); } catch { /* ignore */ }
-      finishedRef.current = true;
-      if (timerRef.current) clearTimeout(timerRef.current);
-      setBusy(false);
-      onUnavailable?.(provider);
+    } catch (e) {
+      fail(e instanceof Error ? e.message : String(e));
     }
   };
   return { busy, signIn };
 }
+
 
 export function GoogleSignInButton({ label = "Continue with Google", onUnavailable }: SocialButtonProps) {
   const { busy, signIn } = useOAuth("google", onUnavailable);
