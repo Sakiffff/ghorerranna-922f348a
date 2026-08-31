@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import { LegalHeader } from "./terms";
+import { LegalHeader } from "@/components/legal-legacy";
 import {
   ChefHat,
   Sparkles,

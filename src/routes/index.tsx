@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -61,6 +61,24 @@ function LandingPage() {
       <main className="flex flex-1 items-center justify-center px-6 pb-8">
         <AuthPanel />
       </main>
+
+      <footer className="px-6 pb-6">
+        <nav className="mx-auto flex max-w-sm items-center justify-center gap-4 text-[12px] text-ink-subtle">
+          <Link
+            to="/privacy"
+            className="rounded-[6px] transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            Privacy Policy
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link
+            to="/terms"
+            className="rounded-[6px] transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            Terms of Service
+          </Link>
+        </nav>
+      </footer>
     </div>
   );
 }
