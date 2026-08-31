@@ -294,7 +294,7 @@ function PrivacyPage() {
       <LegalSection title="12. Contact">
         <p>
           For any privacy question, request or complaint — including access, correction or deletion — email{" "}
-          <a href="mailto:hello@ghorerranna.com">hello@ghorerranna.com</a>. GhorerRanna operates in Dhaka,
+          <a href="mailto:ghorerrannaapp@gmail.com">ghorerrannaapp@gmail.com</a>. GhorerRanna operates in Dhaka,
           Bangladesh.
         </p>
       </LegalSection>
