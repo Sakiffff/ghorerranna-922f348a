@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalHeader, LegalHero } from "./terms";
+import { LegalHeader, LegalHero } from "@/components/legal-legacy";
 import {
   Accordion,
   AccordionContent,

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalHeader, LegalHero, Section } from "./terms";
+import { LegalHeader, LegalHero, Section } from "@/components/legal-legacy";
 import {
   Wallet,
   CheckCircle2,
