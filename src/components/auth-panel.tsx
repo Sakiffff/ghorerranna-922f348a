@@ -8,14 +8,17 @@ import mascot from "@/assets/chef-mascot-pan.png.asset.json";
 export function AuthPanel() {
   const [emailOpen, setEmailOpen] = useState(false);
 
-  const showEmailFallback = (provider: "google" | "apple") => {
+  const showEmailFallback = (provider: "google" | "apple", reason?: string) => {
     setEmailOpen(true);
     toast.error(`${provider === "google" ? "Google" : "Apple"} sign-in isn't responding`, {
-      description: "Please log in or sign up with your email instead.",
-      duration: 8000,
+      description: reason
+        ? `${reason} Please log in or sign up with your email instead.`
+        : "Please log in or sign up with your email instead.",
+      duration: 10000,
     });
     window.setTimeout(() => document.getElementById("ea-email")?.focus(), 100);
   };
+
 
   useEffect(() => {
     const recoverFailedSocialAttempt = () => {
