@@ -84,7 +84,7 @@ export function GlobalTabBar() {
   // marketplace tab bar — it only belongs to the legacy experience.
   const hidden =
     loc.pathname === "/" ||
-    ["/auth", "/admin", "/old-admin", "/setup", "/plan", "/chefs", "/rider", "/chef", "/checkout"].some((p) =>
+    ["/auth", "/admin", "/old-admin", "/setup", "/plan", "/chefs", "/rider", "/chef", "/checkout", "/privacy", "/terms"].some((p) =>
       loc.pathname.startsWith(p),
     );
   if (hidden) return null;
