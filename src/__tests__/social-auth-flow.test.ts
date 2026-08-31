@@ -26,10 +26,17 @@ describe("managed social sign-in", () => {
 
   it("cannot leave the sign-in control permanently busy", () => {
     expect(socialButtons).toContain("}, 8000)");
-    expect(socialButtons).toContain("onUnavailable?.(provider)");
+    expect(socialButtons).toContain("onUnavailable?.(provider, reason)");
     expect(socialButtons).toContain("if (result.error)");
     expect(socialButtons).toContain("if (!data.session)");
   });
+
+  it("reports the real reason instead of hanging on the broker", () => {
+    expect(socialButtons).toContain("brokerReachable");
+    expect(socialButtons).toContain("directProviderSignIn");
+    expect(socialButtons).toContain("fail(result.error.message)");
+  });
+
 
   it("opens email authentication when a social provider is unavailable", () => {
     const authPanel = readFileSync(
