@@ -1874,6 +1874,10 @@ export type Database = {
           lunch_time: string | null
           plates_per_day: number
           price_total: number
+          source_platform: string | null
+          source_referrer: string | null
+          source_user_agent: string | null
+          source_utm: string | null
           status: string
           updated_at: string
           user_id: string
@@ -1904,6 +1908,10 @@ export type Database = {
           lunch_time?: string | null
           plates_per_day?: number
           price_total?: number
+          source_platform?: string | null
+          source_referrer?: string | null
+          source_user_agent?: string | null
+          source_utm?: string | null
           status?: string
           updated_at?: string
           user_id: string
@@ -1934,6 +1942,10 @@ export type Database = {
           lunch_time?: string | null
           plates_per_day?: number
           price_total?: number
+          source_platform?: string | null
+          source_referrer?: string | null
+          source_user_agent?: string | null
+          source_utm?: string | null
           status?: string
           updated_at?: string
           user_id?: string
