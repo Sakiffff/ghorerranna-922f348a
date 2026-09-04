@@ -172,14 +172,34 @@ function PlanStatusPage() {
           )}
 
           {live && (
-            <MealFeedback
-              signupId={signup.id}
-              times={{
-                breakfast_time: signup.breakfast_time,
-                lunch_time: signup.lunch_time,
-                dinner_time: signup.dinner_time,
-              }}
-            />
+            <>
+              <MealFeedback
+                signupId={signup.id}
+                times={{
+                  breakfast_time: signup.breakfast_time,
+                  lunch_time: signup.lunch_time,
+                  dinner_time: signup.dinner_time,
+                }}
+              />
+              <a
+                href={SOCIALS.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center justify-center gap-2 rounded-[8px] border border-line bg-white px-4 py-2.5 text-[13px] font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              >
+                <Facebook size={16} strokeWidth={1.8} className="text-brand" />
+                Follow us on Facebook
+              </a>
+              <a
+                href={SOCIALS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-[8px] border border-line bg-white px-4 py-2.5 text-[13px] font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              >
+                <Instagram size={16} strokeWidth={1.8} className="text-brand" />
+                Follow us on Instagram
+              </a>
+            </>
           )}
 
           <Link to="/chefs" className="mt-8 block">
