@@ -17,6 +17,8 @@ const SOCIALS = {
   instagram: "https://www.instagram.com/ghorerranna_app/",
 };
 
+const WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbDd7gq0AgW21Qebn60b";
+
 export const Route = createFileRoute("/plan")({
   head: () => ({
     meta: [
