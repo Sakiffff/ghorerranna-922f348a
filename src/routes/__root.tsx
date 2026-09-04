@@ -169,6 +169,9 @@ function RootComponent() {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false } },
   }));
+  useEffect(() => {
+    captureAttribution();
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
