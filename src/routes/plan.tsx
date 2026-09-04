@@ -181,24 +181,26 @@ function PlanStatusPage() {
                   dinner_time: signup.dinner_time,
                 }}
               />
-              <a
-                href={SOCIALS.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex items-center justify-center gap-2 rounded-[8px] border border-line bg-white px-4 py-2.5 text-[13px] font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <Facebook size={16} strokeWidth={1.8} className="text-brand" />
-                Follow us on Facebook
-              </a>
-              <a
-                href={SOCIALS.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex items-center justify-center gap-2 rounded-[8px] border border-line bg-white px-4 py-2.5 text-[13px] font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <Instagram size={16} strokeWidth={1.8} className="text-brand" />
-                Follow us on Instagram
-              </a>
+              <div className="mt-5 flex items-center justify-center gap-3">
+                <a
+                  href={SOCIALS.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink-subtle shadow-sm transition-colors duration-150 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                >
+                  <Facebook size={18} strokeWidth={1.8} />
+                </a>
+                <a
+                  href={SOCIALS.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink-subtle shadow-sm transition-colors duration-150 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                >
+                  <Instagram size={18} strokeWidth={1.8} />
+                </a>
+              </div>
             </>
           )}
 
