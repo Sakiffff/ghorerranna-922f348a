@@ -11,6 +11,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { toast } from "sonner";
 import { formatBDT } from "@/lib/meal-pricing";
 import { notifyPlanConnected } from "@/lib/plan-live.functions";
+import { adminDeleteUser } from "@/lib/admin.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Check, ChefHat, Radio, Search, Users } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
@@ -242,6 +244,11 @@ function AdminPage() {
         chefs={chefs}
         onClose={() => setOpen(null)}
         onPatch={patch}
+        onDeleted={(id) => {
+          setRows((rs) => rs.filter((r) => r.id !== id));
+          setOpen(null);
+          load();
+        }}
       />
     </div>
   );
@@ -280,12 +287,17 @@ function SignupDetail({
   chefs,
   onClose,
   onPatch,
+  onDeleted,
 }: {
   signup: Signup | null;
   chefs: ChefLite[];
   onClose: () => void;
   onPatch: (id: string, values: Partial<Signup>) => Promise<boolean>;
+  onDeleted: (signupId: string) => void;
 }) {
+  const deleteUserFn = useServerFn(adminDeleteUser);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [notes, setNotes] = useState("");
   const [chefQuery, setChefQuery] = useState("");
   const [liveChefName, setLiveChefName] = useState("");
@@ -297,6 +309,7 @@ function SignupDetail({
     setChefQuery("");
     setLiveChefName(signup?.live_chef_name ?? "");
     setAskLive(false);
+    setConfirmDelete(false);
   }, [signup?.id]);
 
   if (!signup) return null;
@@ -455,6 +468,49 @@ function SignupDetail({
         >
           {signup.is_live ? "Remove from Live Orders" : "Mark as Live Order"}
         </Button>
+
+        <div className="mt-6 border-t border-line pt-4">
+          {confirmDelete ? (
+            <div className="rounded-[10px] border border-red-200 bg-red-50 p-4">
+              <p className="text-[12.5px] text-red-700">
+                This permanently deletes this person&apos;s account and their data. They will have to sign up again.
+              </p>
+              <div className="mt-3 flex gap-2">
+                <Button
+                  disabled={deleting}
+                  onClick={async () => {
+                    setDeleting(true);
+                    try {
+                      await deleteUserFn({ data: { userId: signup.user_id } });
+                      toast.success("User deleted");
+                      onDeleted(signup.id);
+                    } catch (e) {
+                      toast.error(e instanceof Error ? e.message : "Could not delete user");
+                    }
+                    setDeleting(false);
+                  }}
+                  className="h-10 flex-1 rounded-[8px] bg-red-600 text-[13.5px] font-medium text-white transition-colors duration-150 hover:bg-red-700"
+                >
+                  {deleting ? "Deleting…" : "Yes, delete user"}
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setConfirmDelete(false)}
+                  className="h-10 rounded-[8px] border-line text-[13.5px]"
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <button
+              onClick={() => setConfirmDelete(true)}
+              className="w-full rounded-[8px] px-3 py-2 text-[13px] font-medium text-red-600 transition-colors duration-150 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+            >
+              Delete user
+            </button>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
   );
