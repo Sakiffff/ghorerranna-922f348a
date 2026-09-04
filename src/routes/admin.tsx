@@ -51,6 +51,10 @@ type Signup = {
   is_live: boolean;
   admin_notes: string | null;
   live_chef_name: string | null;
+  source_referrer: string | null;
+  source_utm: string | null;
+  source_platform: string | null;
+  source_user_agent: string | null;
   created_at: string;
 };
 
@@ -342,6 +346,9 @@ function SignupDetail({
           <Row k="Lunch" v={fmtTime(signup.lunch_time)} />
           <Row k="Dinner" v={fmtTime(signup.dinner_time)} />
           <Row k="Price" v={formatBDT(signup.price_total)} />
+          <Row k="Came from" v={signup.source_referrer || "Direct / typed link"} />
+          <Row k="Opened in" v={signup.source_platform || "—"} />
+          {signup.source_utm && <Row k="Campaign" v={signup.source_utm} />}
           {signup.live_chef_name && <Row k="Live chef" v={signup.live_chef_name} />}
           <Row k="Signed up" v={new Date(signup.created_at).toLocaleString()} />
         </div>

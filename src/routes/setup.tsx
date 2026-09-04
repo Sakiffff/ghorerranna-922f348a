@@ -11,6 +11,7 @@ import { subscriptionPrice, formatBDT, MEAL_PRICING, householdTier, TIER_LABELS 
 import { ensurePushSubscriptionSaved, iosNeedsInstalledAppForPush, pushSupported } from "@/lib/push-client";
 import { ArrowLeft, Bell, BellRing, Check, Info, Minus, Plus } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { getAttribution } from "@/lib/attribution";
 
 export const Route = createFileRoute("/setup")({
   validateSearch: (search: Record<string, unknown>): { edit?: boolean } =>
@@ -204,9 +205,18 @@ function SetupPage() {
         cancel_requested_at: null,
       };
 
+      const attr = getAttribution();
+      const insertPayload = {
+        ...payload,
+        source_referrer: attr.referrer,
+        source_utm: attr.utm,
+        source_platform: attr.platform,
+        source_user_agent: attr.userAgent,
+      };
+
       const { error } = editId
         ? await supabase.from("meal_signups").update(payload).eq("id", editId)
-        : await supabase.from("meal_signups").insert(payload);
+        : await supabase.from("meal_signups").insert(insertPayload);
       if (error) throw new Error(error.message);
       navigate({ to: "/plan", replace: true });
     } catch (e: any) {
