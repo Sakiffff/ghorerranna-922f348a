@@ -204,4 +204,16 @@ footer{padding-top:36px}footer .w{flex-direction:column;align-items:center;text-
 .ex{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.65rem;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.s .a,.plate em{opacity:1}.swap span:first-child{opacity:0}.swap span+span{opacity:1}.think i,.track i{width:100%}.js .steps li{opacity:1}}
 @media(max-width:640px){.hsub{font-size:.95rem}.hero .join{margin-top:24px}}
+
+/* delivery map */
+.map{position:relative;width:214px;height:186px;margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#f9f1de}.map>svg{display:block;width:214px;height:186px;fill:none}
+.road{stroke:#fff;stroke-width:12}.route{stroke:#F09603;stroke-width:4;stroke-dasharray:7 5;stroke-linejoin:round}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.18)}.pin b{position:absolute;top:31px;font-size:.62rem}
+.chefpin{left:173px;top:21px}.you{left:15px;top:139px}
+.rider{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #F09603;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25);offset-path:path("M188 36 H128 V96 H64 V154 H30");offset-rotate:0deg;offset-anchor:center;offset-distance:0%}.rider svg{width:32px}
+.s.on .rider{animation:ride 3.8s .4s linear forwards}@keyframes ride{to{offset-distance:100%}}
+.who{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.76rem}.who i{font-style:normal;font-size:1.3rem}.who div{flex:1;line-height:1.3}.who b{display:block}.who small{color:var(--mut)}.who>span{font-weight:700;color:#1F7A3A;text-align:right}
+.s.on .who .swap span:first-child,.s.on h3 .swap span:first-child{animation-delay:4s}.s.on .who .swap span+span,.s.on h3 .swap span+span{animation-delay:4.2s}
+.s.on .map~.track i{animation:fill 3.8s .4s linear forwards}.s.on .map~.stages li:nth-child(4){animation-delay:4.2s}
+@media(prefers-reduced-motion:reduce){.rider{offset-distance:55%}}
 [hidden]{display:none!important}
