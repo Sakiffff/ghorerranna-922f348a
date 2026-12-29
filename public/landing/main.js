@@ -9,10 +9,11 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$(".rv").forEach(el => io.observe(el));
 
 const scr = $$(".s"); let i = 0, t;
-const show = n => scr.forEach((s, k) => s.classList.toggle("on", k === n));
+const li = $$(".steps li"), dots = $$(".dots3 i");
+const show = n => [scr, li, dots].forEach(g => g.forEach((el, k) => el.classList.toggle("on", k === n)));
 new IntersectionObserver(([e]) => {
   clearInterval(t);
-  if (e.isIntersecting) { show(i); if (!reduce) t = setInterval(() => { i = (i + 1) % scr.length; show(i); }, 4200); }
+  if (e.isIntersecting) { show(i); if (!reduce) t = setInterval(() => { i = (i + 1) % scr.length; show(i); }, 5500); }
 }, { threshold: .4 }).observe($(".phone"));
 
 // "You're on the waitlist" screen
