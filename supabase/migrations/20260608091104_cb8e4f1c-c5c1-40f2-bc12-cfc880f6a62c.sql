@@ -1,1 +1,0 @@
-ALTER VIEW public.assigned_rider_public SET (security_invoker = on);

@@ -1,1 +1,0 @@
-ALTER TABLE public.order_groups ADD CONSTRAINT order_groups_rider_id_fkey FOREIGN KEY (rider_id) REFERENCES public.riders(id) ON DELETE SET NULL;

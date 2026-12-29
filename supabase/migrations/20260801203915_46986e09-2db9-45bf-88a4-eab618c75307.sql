@@ -1,1 +1,0 @@
-ALTER TABLE public.chefs ADD COLUMN IF NOT EXISTS contact_facebook text;

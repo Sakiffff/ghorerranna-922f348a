@@ -1,1 +1,0 @@
-GRANT SELECT (rider_earning, chef_earning, subtotal) ON public.order_groups TO anon, authenticated;

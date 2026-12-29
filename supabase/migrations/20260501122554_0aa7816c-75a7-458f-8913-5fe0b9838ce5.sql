@@ -1,1 +1,0 @@
-ALTER TABLE public.dishes ADD COLUMN IF NOT EXISTS prep_time_minutes integer;

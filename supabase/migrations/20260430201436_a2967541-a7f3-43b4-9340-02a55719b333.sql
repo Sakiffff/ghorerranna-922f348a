@@ -1,4 +1,0 @@
-ALTER TABLE public.chefs
-  ADD COLUMN IF NOT EXISTS open_time TIME,
-  ADD COLUMN IF NOT EXISTS close_time TIME,
-  ADD COLUMN IF NOT EXISTS order_cutoff_time TIME;

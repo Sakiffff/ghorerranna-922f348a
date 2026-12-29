@@ -10,120 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as CateringRouteImport } from './routes/catering'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as ChefRouteImport } from './routes/chef'
-import { Route as ChefSignupRouteImport } from './routes/chef-signup'
-import { Route as ChefsRouteImport } from './routes/chefs'
-import { Route as CooksRouteImport } from './routes/cooks'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as OffersRouteImport } from './routes/offers'
-import { Route as OldAdminRouteImport } from './routes/old-admin'
-import { Route as OldHomeRouteImport } from './routes/old-home'
-import { Route as OrdersRouteImport } from './routes/orders'
-import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as RiderRouteImport } from './routes/rider'
-import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
-import { Route as ApiPublicHooksChefDailyReminderRouteImport } from './routes/api/public/hooks/chef-daily-reminder'
-import { Route as ApiPublicHooksMealFeedbackRouteImport } from './routes/api/public/hooks/meal-feedback'
-import { Route as ApiPublicHooksMealRemindersRouteImport } from './routes/api/public/hooks/meal-reminders'
-import { Route as ApiPublicRCodeRouteImport } from './routes/api/public/r.$code'
-import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
-import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
-import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CateringRoute = CateringRouteImport.update({
-  id: '/catering',
-  path: '/catering',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChefRoute = ChefRouteImport.update({
-  id: '/chef',
-  path: '/chef',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChefSignupRoute = ChefSignupRouteImport.update({
-  id: '/chef-signup',
-  path: '/chef-signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChefsRoute = ChefsRouteImport.update({
-  id: '/chefs',
-  path: '/chefs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CooksRoute = CooksRouteImport.update({
-  id: '/cooks',
-  path: '/cooks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OffersRoute = OffersRouteImport.update({
-  id: '/offers',
-  path: '/offers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OldAdminRoute = OldAdminRouteImport.update({
-  id: '/old-admin',
-  path: '/old-admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OldHomeRoute = OldHomeRouteImport.update({
-  id: '/old-home',
-  path: '/old-home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrdersRoute = OrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlanRoute = PlanRouteImport.update({
-  id: '/plan',
-  path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -131,309 +23,40 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RefundPolicyRoute = RefundPolicyRouteImport.update({
-  id: '/refund-policy',
-  path: '/refund-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RiderRoute = RiderRouteImport.update({
-  id: '/rider',
-  path: '/rider',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SetupRoute = SetupRouteImport.update({
-  id: '/setup',
-  path: '/setup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthCallbackRoute = AuthCallbackRouteImport.update({
-  id: '/callback',
-  path: '/callback',
-  getParentRoute: () => AuthRoute,
-} as any)
-const ApiPublicHooksChefDailyReminderRoute =
-  ApiPublicHooksChefDailyReminderRouteImport.update({
-    id: '/api/public/hooks/chef-daily-reminder',
-    path: '/api/public/hooks/chef-daily-reminder',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicHooksMealFeedbackRoute =
-  ApiPublicHooksMealFeedbackRouteImport.update({
-    id: '/api/public/hooks/meal-feedback',
-    path: '/api/public/hooks/meal-feedback',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicHooksMealRemindersRoute =
-  ApiPublicHooksMealRemindersRouteImport.update({
-    id: '/api/public/hooks/meal-reminders',
-    path: '/api/public/hooks/meal-reminders',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicRCodeRoute = ApiPublicRCodeRouteImport.update({
-  id: '/api/public/r/$code',
-  path: '/api/public/r/$code',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
-  id: '/lovable/email/auth/preview',
-  path: '/lovable/email/auth/preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
-  id: '/lovable/email/auth/webhook',
-  path: '/lovable/email/auth/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/cart': typeof CartRoute
-  '/catering': typeof CateringRoute
-  '/checkout': typeof CheckoutRoute
-  '/chef': typeof ChefRoute
-  '/chef-signup': typeof ChefSignupRoute
-  '/chefs': typeof ChefsRoute
-  '/cooks': typeof CooksRoute
-  '/faq': typeof FaqRoute
-  '/offers': typeof OffersRoute
-  '/old-admin': typeof OldAdminRoute
-  '/old-home': typeof OldHomeRoute
-  '/orders': typeof OrdersRoute
-  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/rider': typeof RiderRoute
-  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
-  '/auth/callback': typeof AuthCallbackRoute
-  '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
-  '/api/public/hooks/meal-feedback': typeof ApiPublicHooksMealFeedbackRoute
-  '/api/public/hooks/meal-reminders': typeof ApiPublicHooksMealRemindersRoute
-  '/api/public/r/$code': typeof ApiPublicRCodeRoute
-  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
-  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/cart': typeof CartRoute
-  '/catering': typeof CateringRoute
-  '/checkout': typeof CheckoutRoute
-  '/chef': typeof ChefRoute
-  '/chef-signup': typeof ChefSignupRoute
-  '/chefs': typeof ChefsRoute
-  '/cooks': typeof CooksRoute
-  '/faq': typeof FaqRoute
-  '/offers': typeof OffersRoute
-  '/old-admin': typeof OldAdminRoute
-  '/old-home': typeof OldHomeRoute
-  '/orders': typeof OrdersRoute
-  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/rider': typeof RiderRoute
-  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
-  '/auth/callback': typeof AuthCallbackRoute
-  '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
-  '/api/public/hooks/meal-feedback': typeof ApiPublicHooksMealFeedbackRoute
-  '/api/public/hooks/meal-reminders': typeof ApiPublicHooksMealRemindersRoute
-  '/api/public/r/$code': typeof ApiPublicRCodeRoute
-  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
-  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/cart': typeof CartRoute
-  '/catering': typeof CateringRoute
-  '/checkout': typeof CheckoutRoute
-  '/chef': typeof ChefRoute
-  '/chef-signup': typeof ChefSignupRoute
-  '/chefs': typeof ChefsRoute
-  '/cooks': typeof CooksRoute
-  '/faq': typeof FaqRoute
-  '/offers': typeof OffersRoute
-  '/old-admin': typeof OldAdminRoute
-  '/old-home': typeof OldHomeRoute
-  '/orders': typeof OrdersRoute
-  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/rider': typeof RiderRoute
-  '/setup': typeof SetupRoute
   '/terms': typeof TermsRoute
-  '/auth/callback': typeof AuthCallbackRoute
-  '/api/public/hooks/chef-daily-reminder': typeof ApiPublicHooksChefDailyReminderRoute
-  '/api/public/hooks/meal-feedback': typeof ApiPublicHooksMealFeedbackRoute
-  '/api/public/hooks/meal-reminders': typeof ApiPublicHooksMealRemindersRoute
-  '/api/public/r/$code': typeof ApiPublicRCodeRoute
-  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
-  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/account'
-    | '/admin'
-    | '/auth'
-    | '/cart'
-    | '/catering'
-    | '/checkout'
-    | '/chef'
-    | '/chef-signup'
-    | '/chefs'
-    | '/cooks'
-    | '/faq'
-    | '/offers'
-    | '/old-admin'
-    | '/old-home'
-    | '/orders'
-    | '/plan'
-    | '/privacy'
-    | '/refund-policy'
-    | '/reset-password'
-    | '/rider'
-    | '/setup'
-    | '/terms'
-    | '/auth/callback'
-    | '/api/public/hooks/chef-daily-reminder'
-    | '/api/public/hooks/meal-feedback'
-    | '/api/public/hooks/meal-reminders'
-    | '/api/public/r/$code'
-    | '/lovable/email/auth/preview'
-    | '/lovable/email/auth/webhook'
-    | '/lovable/email/queue/process'
+  fullPaths: '/' | '/privacy' | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/account'
-    | '/admin'
-    | '/auth'
-    | '/cart'
-    | '/catering'
-    | '/checkout'
-    | '/chef'
-    | '/chef-signup'
-    | '/chefs'
-    | '/cooks'
-    | '/faq'
-    | '/offers'
-    | '/old-admin'
-    | '/old-home'
-    | '/orders'
-    | '/plan'
-    | '/privacy'
-    | '/refund-policy'
-    | '/reset-password'
-    | '/rider'
-    | '/setup'
-    | '/terms'
-    | '/auth/callback'
-    | '/api/public/hooks/chef-daily-reminder'
-    | '/api/public/hooks/meal-feedback'
-    | '/api/public/hooks/meal-reminders'
-    | '/api/public/r/$code'
-    | '/lovable/email/auth/preview'
-    | '/lovable/email/auth/webhook'
-    | '/lovable/email/queue/process'
-  id:
-    | '__root__'
-    | '/'
-    | '/account'
-    | '/admin'
-    | '/auth'
-    | '/cart'
-    | '/catering'
-    | '/checkout'
-    | '/chef'
-    | '/chef-signup'
-    | '/chefs'
-    | '/cooks'
-    | '/faq'
-    | '/offers'
-    | '/old-admin'
-    | '/old-home'
-    | '/orders'
-    | '/plan'
-    | '/privacy'
-    | '/refund-policy'
-    | '/reset-password'
-    | '/rider'
-    | '/setup'
-    | '/terms'
-    | '/auth/callback'
-    | '/api/public/hooks/chef-daily-reminder'
-    | '/api/public/hooks/meal-feedback'
-    | '/api/public/hooks/meal-reminders'
-    | '/api/public/r/$code'
-    | '/lovable/email/auth/preview'
-    | '/lovable/email/auth/webhook'
-    | '/lovable/email/queue/process'
+  to: '/' | '/privacy' | '/terms'
+  id: '__root__' | '/' | '/privacy' | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountRoute: typeof AccountRoute
-  AdminRoute: typeof AdminRoute
-  AuthRoute: typeof AuthRouteWithChildren
-  CartRoute: typeof CartRoute
-  CateringRoute: typeof CateringRoute
-  CheckoutRoute: typeof CheckoutRoute
-  ChefRoute: typeof ChefRoute
-  ChefSignupRoute: typeof ChefSignupRoute
-  ChefsRoute: typeof ChefsRoute
-  CooksRoute: typeof CooksRoute
-  FaqRoute: typeof FaqRoute
-  OffersRoute: typeof OffersRoute
-  OldAdminRoute: typeof OldAdminRoute
-  OldHomeRoute: typeof OldHomeRoute
-  OrdersRoute: typeof OrdersRoute
-  PlanRoute: typeof PlanRoute
   PrivacyRoute: typeof PrivacyRoute
-  RefundPolicyRoute: typeof RefundPolicyRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
-  RiderRoute: typeof RiderRoute
-  SetupRoute: typeof SetupRoute
   TermsRoute: typeof TermsRoute
-  ApiPublicHooksChefDailyReminderRoute: typeof ApiPublicHooksChefDailyReminderRoute
-  ApiPublicHooksMealFeedbackRoute: typeof ApiPublicHooksMealFeedbackRoute
-  ApiPublicHooksMealRemindersRoute: typeof ApiPublicHooksMealRemindersRoute
-  ApiPublicRCodeRoute: typeof ApiPublicRCodeRoute
-  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
-  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
-  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -445,151 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/catering': {
-      id: '/catering'
-      path: '/catering'
-      fullPath: '/catering'
-      preLoaderRoute: typeof CateringRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chef': {
-      id: '/chef'
-      path: '/chef'
-      fullPath: '/chef'
-      preLoaderRoute: typeof ChefRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chef-signup': {
-      id: '/chef-signup'
-      path: '/chef-signup'
-      fullPath: '/chef-signup'
-      preLoaderRoute: typeof ChefSignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chefs': {
-      id: '/chefs'
-      path: '/chefs'
-      fullPath: '/chefs'
-      preLoaderRoute: typeof ChefsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cooks': {
-      id: '/cooks'
-      path: '/cooks'
-      fullPath: '/cooks'
-      preLoaderRoute: typeof CooksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/offers': {
-      id: '/offers'
-      path: '/offers'
-      fullPath: '/offers'
-      preLoaderRoute: typeof OffersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/old-admin': {
-      id: '/old-admin'
-      path: '/old-admin'
-      fullPath: '/old-admin'
-      preLoaderRoute: typeof OldAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/old-home': {
-      id: '/old-home'
-      path: '/old-home'
-      fullPath: '/old-home'
-      preLoaderRoute: typeof OldHomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders': {
-      id: '/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/plan': {
-      id: '/plan'
-      path: '/plan'
-      fullPath: '/plan'
-      preLoaderRoute: typeof PlanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refund-policy': {
-      id: '/refund-policy'
-      path: '/refund-policy'
-      fullPath: '/refund-policy'
-      preLoaderRoute: typeof RefundPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rider': {
-      id: '/rider'
-      path: '/rider'
-      fullPath: '/rider'
-      preLoaderRoute: typeof RiderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/setup': {
-      id: '/setup'
-      path: '/setup'
-      fullPath: '/setup'
-      preLoaderRoute: typeof SetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -599,117 +82,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/callback': {
-      id: '/auth/callback'
-      path: '/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof AuthCallbackRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/api/public/hooks/chef-daily-reminder': {
-      id: '/api/public/hooks/chef-daily-reminder'
-      path: '/api/public/hooks/chef-daily-reminder'
-      fullPath: '/api/public/hooks/chef-daily-reminder'
-      preLoaderRoute: typeof ApiPublicHooksChefDailyReminderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/meal-feedback': {
-      id: '/api/public/hooks/meal-feedback'
-      path: '/api/public/hooks/meal-feedback'
-      fullPath: '/api/public/hooks/meal-feedback'
-      preLoaderRoute: typeof ApiPublicHooksMealFeedbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/meal-reminders': {
-      id: '/api/public/hooks/meal-reminders'
-      path: '/api/public/hooks/meal-reminders'
-      fullPath: '/api/public/hooks/meal-reminders'
-      preLoaderRoute: typeof ApiPublicHooksMealRemindersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/r/$code': {
-      id: '/api/public/r/$code'
-      path: '/api/public/r/$code'
-      fullPath: '/api/public/r/$code'
-      preLoaderRoute: typeof ApiPublicRCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/auth/preview': {
-      id: '/lovable/email/auth/preview'
-      path: '/lovable/email/auth/preview'
-      fullPath: '/lovable/email/auth/preview'
-      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/auth/webhook': {
-      id: '/lovable/email/auth/webhook'
-      path: '/lovable/email/auth/webhook'
-      fullPath: '/lovable/email/auth/webhook'
-      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/queue/process': {
-      id: '/lovable/email/queue/process'
-      path: '/lovable/email/queue/process'
-      fullPath: '/lovable/email/queue/process'
-      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
-interface AuthRouteChildren {
-  AuthCallbackRoute: typeof AuthCallbackRoute
-}
-
-const AuthRouteChildren: AuthRouteChildren = {
-  AuthCallbackRoute: AuthCallbackRoute,
-}
-
-const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountRoute: AccountRoute,
-  AdminRoute: AdminRoute,
-  AuthRoute: AuthRouteWithChildren,
-  CartRoute: CartRoute,
-  CateringRoute: CateringRoute,
-  CheckoutRoute: CheckoutRoute,
-  ChefRoute: ChefRoute,
-  ChefSignupRoute: ChefSignupRoute,
-  ChefsRoute: ChefsRoute,
-  CooksRoute: CooksRoute,
-  FaqRoute: FaqRoute,
-  OffersRoute: OffersRoute,
-  OldAdminRoute: OldAdminRoute,
-  OldHomeRoute: OldHomeRoute,
-  OrdersRoute: OrdersRoute,
-  PlanRoute: PlanRoute,
   PrivacyRoute: PrivacyRoute,
-  RefundPolicyRoute: RefundPolicyRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
-  RiderRoute: RiderRoute,
-  SetupRoute: SetupRoute,
   TermsRoute: TermsRoute,
-  ApiPublicHooksChefDailyReminderRoute: ApiPublicHooksChefDailyReminderRoute,
-  ApiPublicHooksMealFeedbackRoute: ApiPublicHooksMealFeedbackRoute,
-  ApiPublicHooksMealRemindersRoute: ApiPublicHooksMealRemindersRoute,
-  ApiPublicRCodeRoute: ApiPublicRCodeRoute,
-  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
-  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
-  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

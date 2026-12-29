@@ -1,1 +1,0 @@
-ALTER TABLE public.riders ADD COLUMN IF NOT EXISTS service_zones text[] NOT NULL DEFAULT '{}'::text[];
