@@ -221,3 +221,10 @@ footer{padding-top:36px}footer .w{flex-direction:column;align-items:center;text-
 @media(prefers-reduced-motion:reduce){.ip .a{opacity:1}.rider{offset-distance:55%}.js .steps li{opacity:1}}
 [hidden]{display:none!important}
 .pic .em{height:60%;object-fit:contain}.sheet>div:not(.track){flex:1;min-width:0}.sheet h4{font-size:.8rem}
+/* Learn more: pause, dip down, pause */
+@keyframes nudge{
+  0%,60%,100%{translate:0 0}
+  80%{translate:0 8px}
+}
+.hero .more{animation:nudge 3s ease-in-out 1.5s infinite}
+@media(prefers-reduced-motion:reduce){.hero .more{animation:none}}
