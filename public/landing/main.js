@@ -9,20 +9,22 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$(".rv").forEach(el => io.observe(el));
 
 const scr = $$(".s"); let i = 0, t;
-const li = $$(".steps li"), dots = $$(".none");
+const li = $$(".steps li"), all = Array.from(scr), ip = $(".ip"), DUR = [4500, 6500, 4300, 4300, 4800];
 let sw;
 const show = n => {
   clearTimeout(sw);
   // Fade the old screen out completely before the next one appears.
-  const wait = Array.from(scr).some(s => s.classList.contains("go")) && !scr[n].classList.contains("on") ? 320 : 0;
-  scr.forEach((s, k) => { if (k !== n) s.classList.remove("on"); });
-  li.forEach((el, k) => el.classList.toggle("on", k === n));
-  sw = setTimeout(() => scr.forEach((s, k) => { s.classList.toggle("go", k === n); s.classList.toggle("on", k === n); }), wait);
+  const wait = all.some(s => s.classList.contains("go")) && !all[n].classList.contains("on") ? 320 : 0;
+  all.forEach((s, k) => { if (k !== n) s.classList.remove("on"); });
+  li.forEach((el, k) => el.classList.toggle("on", k === Math.min(n, 2)));
+  sw = setTimeout(() => {
+    all.forEach((s, k) => { s.classList.toggle("go", k === n); s.classList.toggle("on", k === n); });
+    $(".bar9 b").textContent = all[n].dataset.t;
+    ip.classList.toggle("night", all[n].classList.contains("night"));
+  }, wait);
 };
-new IntersectionObserver(([e]) => {
-  clearInterval(t);
-  if (e.isIntersecting) { show(i); if (!reduce) t = setInterval(() => { i = (i + 1) % scr.length; show(i); }, 5500); }
-}, { threshold: .4 }).observe($(".ip"));
+const play = () => { show(i); if (!reduce) t = setTimeout(() => { i = (i + 1) % all.length; play(); }, DUR[i]); };
+new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) play(); }, { threshold: .4 }).observe(ip);
 
 // "You're on the waitlist" screen
 function showDone(email) { $("#em").textContent = email || "—"; $("#done").hidden = false; document.body.style.overflow = "hidden"; }
