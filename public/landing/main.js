@@ -10,10 +10,18 @@ $$(".rv").forEach(el => io.observe(el));
 
 const scr = $$(".s"); let i = 0, t;
 const li = $$(".steps li"), dots = $$(".none");
-const show = n => [scr, li, dots].forEach(g => g.forEach((el, k) => el.classList.toggle("on", k === n)));
+let sw;
+const show = n => {
+  clearTimeout(sw);
+  // Fade the old screen out completely before the next one appears.
+  const wait = Array.from(scr).some(s => s.classList.contains("go")) && !scr[n].classList.contains("on") ? 320 : 0;
+  scr.forEach((s, k) => { if (k !== n) s.classList.remove("on"); });
+  li.forEach((el, k) => el.classList.toggle("on", k === n));
+  sw = setTimeout(() => scr.forEach((s, k) => { s.classList.toggle("go", k === n); s.classList.toggle("on", k === n); }), wait);
+};
 new IntersectionObserver(([e]) => {
   clearInterval(t);
-  if (e.isIntersecting) { show(i); if (!reduce) t = setInterval(() => { i = (i + 1) % scr.length; show(i); }, 5000); }
+  if (e.isIntersecting) { show(i); if (!reduce) t = setInterval(() => { i = (i + 1) % scr.length; show(i); }, 5500); }
 }, { threshold: .4 }).observe($(".ip"));
 
 // "You're on the waitlist" screen
