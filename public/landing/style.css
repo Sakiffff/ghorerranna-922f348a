@@ -238,3 +238,5 @@ footer{padding-top:36px}footer .w{flex-direction:column;align-items:center;text-
 .s.go .love{animation-delay:.4s}.s.go .no{animation-delay:1.3s}.s.go .time{animation-delay:2.2s}
 .res h3{white-space:normal}
 [hidden]{display:none!important}
+/* left-align the note under the email box */
+.hero .wl .note{align-self:stretch;width:100%;text-align:left;padding:0 16px;box-sizing:border-box}
