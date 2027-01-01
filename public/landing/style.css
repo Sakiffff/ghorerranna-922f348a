@@ -9,7 +9,7 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:64px
 :focus-visible{outline:3px solid var(--o);outline-offset:3px}
 .hero{text-align:center;padding:clamp(40px,8vw,84px) 0 20px}
 .mas{width:min(210px,50vw);height:auto;margin:0 auto 6px;display:block}
-h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0 auto 18px;max-width:14ch}
+h1,h2.big9{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0 auto 18px;max-width:14ch}
 .sub{font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--mut);max-width:34rem;margin:0 auto 30px}
 .wl{display:flex;gap:8px;max-width:520px;margin:0 auto;flex-wrap:wrap}.wl input{flex:1 1 200px;min-width:0;font:inherit;padding:15px 18px;border:1.5px solid var(--ln);border-radius:14px;background:#fff}
 .wl input:focus{border-color:var(--o);outline:none;box-shadow:0 0 0 4px rgba(240,150,3,.18)}
@@ -43,14 +43,14 @@ details{border-bottom:1px solid var(--ln);padding:18px 0}summary{cursor:pointer;
 .cta{text-align:center}.cta .sub{margin-bottom:26px}
 footer{background:var(--o);color:#fff;overflow:hidden;padding-top:46px}footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;font-weight:600}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .big{font-size:clamp(3rem,15.5vw,13rem);font-weight:800;letter-spacing:-.06em;line-height:.8;margin:40px 0 -.12em;text-align:center;white-space:nowrap;color:#fff}
-.legal{max-width:720px;margin:0 auto;padding:50px 22px 90px}.legal h1{font-size:2.4rem;max-width:none;margin:0 0 6px}.legal h2{font-size:1.2rem;margin:34px 0 8px;letter-spacing:-.01em}.legal p,.legal li{color:#3d372f}.legal .d{color:var(--mut)}
+.legal{max-width:720px;margin:0 auto;padding:50px 22px 90px}.legal h1,h2.big9{font-size:2.4rem;max-width:none;margin:0 0 6px}.legal h2{font-size:1.2rem;margin:34px 0 8px;letter-spacing:-.01em}.legal p,.legal li{color:#3d372f}.legal .d{color:var(--mut)}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.f{opacity:1}.bar i{width:78%}.js .rv{opacity:1;transform:none}}
 
 nav{border-bottom:0}.login{background:var(--o);color:#fff;border:0;padding:11px 22px}.login:hover{background:var(--od)}
 .hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 22px 30px}
 .mark{width:84px;height:84px;border-radius:22px;margin:6px 0 clamp(26px,5vh,48px);box-shadow:0 14px 30px rgba(240,150,3,.3)}
-.hero h1{font-size:clamp(2.4rem,6.3vw,5.4rem);font-weight:600;letter-spacing:-.04em;line-height:1.08;max-width:13em;margin:0}
+.hero h1,h2.big9{font-size:clamp(2.4rem,6.3vw,5.4rem);font-weight:600;letter-spacing:-.04em;line-height:1.08;max-width:13em;margin:0}
 .av{display:inline-block;width:.86em;height:.86em;border-radius:50%;overflow:hidden;background:#FFE3B3;vertical-align:-.1em;margin:0 .04em}.av img{width:100%;height:100%;object-fit:cover;display:block}
 .em{height:.82em;width:.82em;vertical-align:-.08em;margin-left:.06em}
 .join{width:min(510px,100%);margin-top:clamp(40px,9vh,96px)}.lab{color:var(--mut);font-size:1.1rem;margin:0 0 20px}
@@ -66,7 +66,7 @@ nav .w{height:58px}
 .login{font-size:.95rem;padding:10px 20px}
 .hero{position:relative;min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);padding:clamp(10px,3vh,30px) 22px 90px;justify-content:flex-start}
 .mark{width:clamp(56px,9vh,84px);height:clamp(56px,9vh,84px);border-radius:22%;margin:0 0 clamp(18px,4.5vh,44px);box-shadow:0 10px 24px rgba(240,150,3,.28)}
-.hero h1{font-size:clamp(1.9rem,min(4.4vw,8.6vh),5.25rem);line-height:1.1;letter-spacing:-.035em;font-weight:600;max-width:12.5em}
+.hero h1,h2.big9{font-size:clamp(1.9rem,min(4.4vw,8.6vh),5.25rem);line-height:1.1;letter-spacing:-.035em;font-weight:600;max-width:12.5em}
 .av{width:.95em;height:.95em}.em{width:.75em;height:.75em}
 .join{margin-top:clamp(24px,8vh,74px);width:min(510px,100%)}
 .lab{font-size:1.1rem;margin:0 0 clamp(12px,2.8vh,24px)}
@@ -83,7 +83,7 @@ nav .w{max-width:none;height:64px;padding:0 clamp(16px,6.8vw,104px)}
 .login{height:36px;padding:0 17px;display:inline-flex;align-items:center;font-size:.92rem}
 .hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:13px 22px 80px}
 .mascot{height:88px;width:auto;margin:0 0 30px}
-.hero h1{font-size:clamp(1.9rem,min(4.4vw,9vh),4.2rem);text-wrap:balance;max-width:13em}
+.hero h1,h2.big9{font-size:clamp(1.9rem,min(4.4vw,9vh),4.2rem);text-wrap:balance;max-width:13em}
 .join{width:min(408px,100%);margin-top:56px}
 .lab{font-size:1rem;margin:0 0 14px}
 .hero .wl,.cta .wl{gap:10px;max-width:408px;margin-left:auto;margin-right:auto}
@@ -146,7 +146,7 @@ nav .w{max-width:none;height:64px;padding:0 clamp(16px,6.8vw,104px)}
 .w{padding:0 20px}nav .w{height:60px;padding:0 20px}
 .hero{min-height:calc(100svh - 60px);padding:20px 20px 84px}
 .hero .mascot{height:128px;margin:0 0 14px}
-.hero h1{font-size:clamp(1.9rem,8.8vw,2.6rem);line-height:1.14;max-width:11.5em}
+.hero h1,h2.big9{font-size:clamp(1.9rem,8.8vw,2.6rem);line-height:1.14;max-width:11.5em}
 .join{margin-top:32px}
 .hero .wl input,.cta .wl input,.btn{height:52px}
 section{padding:56px 0}
@@ -228,3 +228,13 @@ footer{padding-top:36px}footer .w{flex-direction:column;align-items:center;text-
 }
 .hero .more{opacity:1;animation:nudge 3s ease-in-out 1.5s infinite}
 @media(prefers-reduced-motion:reduce){.hero .more{animation:none}}
+/* centred demo */
+.demo{display:block;text-align:center}h2.big9{margin:0 auto 40px;max-width:15em;text-align:center;text-wrap:balance}
+.ip h3{font-size:1.7rem;text-align:center;line-height:1.2;margin:10px 0 22px}
+.tc{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;text-align:center;box-shadow:0 8px 24px #0000000d}
+.tc small{font-size:.8rem!important;font-weight:600;margin-bottom:10px}.tc>div{display:flex;justify-content:center;gap:7px}
+.tc span{padding:10px 14px;border-radius:99px;font-weight:700;font-size:.95rem}.time span{padding:10px;font-size:.85rem;background:#FFF1D6;color:#9a5b00;white-space:nowrap}
+.love span{background:#E4F6E9;color:#1F7A3A}.no span{background:#FDE8E6;color:#C4281C;text-decoration:line-through}
+.s.go .love{animation-delay:.4s}.s.go .no{animation-delay:1.3s}.s.go .time{animation-delay:2.2s}
+.res h3{white-space:normal}
+[hidden]{display:none!important}
