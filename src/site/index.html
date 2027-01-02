@@ -89,5 +89,8 @@
 <div class="tp" id="t-legal" hidden><div class="cd"><a class="rw" href="/privacy" target="_blank" rel="noopener">Privacy Policy<svg class="ic" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="rw" href="/terms" target="_blank" rel="noopener">Terms of Service<svg class="ic" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
 </div></div></div>
 </div>
+<script>localStorage.removeItem("gr_waitlisted");
+addEventListener("submit",e=>{const f=e.target.closest("form.wl");if(!f)return;e.preventDefault();e.stopImmediatePropagation();location.href="/app?email="+encodeURIComponent(f.email.value)},true);
+addEventListener("click",e=>{if(e.target.closest("nav .btn")){e.preventDefault();e.stopImmediatePropagation();location.href="/app?login"}},true);</script>
 <script src="/landing/main.js"></script>
 </body></html>
